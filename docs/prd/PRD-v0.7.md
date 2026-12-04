@@ -2,7 +2,7 @@
 
 Status: Draft v0.7 · Date: 2026-12-04 · Owner: founder (solo, hobby) · Previous: [v0.6](PRD-v0.6.md)
 
-> v0.7 removes the founder's own checking work (§20): there is no in-person `visit` source and no monthly accuracy re-check. Every fact needs a link. Everything else is unchanged from v0.6, whose decisions on the v0.5 reviews are kept in §19. Items marked **[verify in M1]** depend on a tool's behaviour that hasn't been checked yet.
+> v0.7 removes the founder's own checking work (§20): there is no in-person `visit` source and no monthly accuracy re-check. Every fact needs a link. It also asks for location only when "Near me" is tapped (§8 F1). Everything else is unchanged from v0.6, whose decisions on the v0.5 reviews are kept in §19. Items marked **[verify in M1]** depend on a tool's behaviour that hasn't been checked yet.
 
 ---
 
@@ -107,9 +107,9 @@ Every route starts with a language prefix: `/en/` or `/ja/` (§10).
 ## 8. Feature rules
 
 ### F1 — Cafe list and sorting
-- **First visit:** the site asks for location.
-  - Granted → SC-01 sorted by distance from the user.
-  - Denied, error or still loading after 5 s → SC-02 station picker.
+- **Location is asked for only when the user taps "Near me"**, never on page load (decided 2026-12-04, §20). Until then SC-01 is sorted by station.
+  - Granted → SC-01 sorted by distance from the user, with each cafe's distance shown.
+  - Denied, error or no answer within 10 s → the list stays sorted by station, with a short note that location is off.
 - **Distance:** straight-line, computed on the device, shown in metres (e.g. "350 m"). Coordinates never leave the device.
 - **By station:** each cafe belongs to **one station**: the nearest covered station, computed at build time and stored as `station_id`. Within a station, cafes are sorted by distance from the station.
 - Sort choice and selected station are kept in the URL: `?sort=near` or `?st={station_id}`.
@@ -176,7 +176,7 @@ See §10.
 - Research plan: [research/chains.md](../research/chains.md).
 
 ### F10 — Map (added 2026-11-27)
-- **Where:** above the cafe list on SC-01. On a phone it takes about 40% of the screen height; the list follows below.
+- **Where:** above the cafe list on SC-01. On a phone it takes about 28% of the screen height (170–280 px), so two cafe rows fit on the first screen; the list follows below. From 1100 px wide the list is on the left and the map stays on the right (04-ui).
 - **Library and tiles:** Leaflet with OpenStreetMap tiles. Attribution is always visible ([ADR-0007](../adr/0007-map-leaflet-osm.md)).
 - **Markers:** one per listed cafe. Each marker is coloured and shaped by espresso status, using the same tokens and icons as the badges (02-design §2.3).
 - **Tapping a marker:** opens a small popup with the cafe name, its espresso badge and a "Details" link to SC-03.
@@ -190,7 +190,7 @@ See §10.
 | Situation | Shown |
 |---|---|
 | No cafe within **1.5 km** of the user (incl. outside Japan) | "No cafes near you yet. Nearest covered station: {name} ({distance})" + link to SC-02 |
-| Location denied or failed | SC-02 station picker |
+| Location denied or failed (after tapping "Near me") | List stays sorted by station, with a note that location is off |
 | All results filtered out | "No cafes match these filters" + one **Clear all filters** button |
 | Offline, nothing cached | Offline screen |
 
@@ -396,5 +396,7 @@ Also fixed: §9 and §11 now say four sheets; goals renumbered (G1–G3).
 |---|---|---|
 | 1 | The founder won't visit cafes to check them. (2026-12-04) | §6: the `visit` source type is removed. §9: `source_url` is required for every row. |
 | 2 | There is no monthly re-check of old entries. (2026-12-04) | §12: the accuracy metric (10 oldest re-checked each month) is removed. §9: the accuracy unit is removed. The "Checked over a year ago" note (§6) stays, and "Was it as listed?" (F6) is the only accuracy signal. |
+
+| 3 | Location is asked for only when "Near me" is tapped, not on the first visit. (2026-12-04, plan 04-ui) | §8 F1 and F8: the list starts sorted by station; a denied or failed location keeps it that way with a note. §8 F10: map height and desktop layout follow 04-ui. |
 
 Unchanged: the founder still reviews correction-form submissions (F5) and runs the M0 tests (§14).

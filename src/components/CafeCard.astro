@@ -1,8 +1,10 @@
 ---
-// Cafe card (docs/plans/02-design.md §2.4). The whole card is one link, so any tap opens the cafe.
+// Cafe row on the list (docs/plans/04-ui.md §2). The whole row is one link, so any tap opens the cafe.
+// The data-* attributes feed the list script (sorting, filtering, map highlight).
 import MethodList from './MethodList.astro';
 import type { Lang } from '../lib/codes.ts';
 import { espressoMethods, otherMethods, type Cafe } from '../lib/load-data.ts';
+import { markerStatus } from '../lib/map.ts';
 
 interface Props {
   lang: Lang;
@@ -15,33 +17,82 @@ interface Props {
 }
 
 const { lang, cafe, href, stationName, stationLabel, chainNote } = Astro.props;
+const other: Lang = lang === 'en' ? 'ja' : 'en';
+const methodCodes = cafe.methods.map((m) => m.code).join(' ');
 ---
-<a class="cafe-card" data-cafe-id={cafe.id} href={href}>
-  <span class="cafe-name">{cafe.name[lang]}</span>
-  <MethodList lang={lang} methods={espressoMethods(cafe)} kind="espresso" />
-  <MethodList lang={lang} methods={otherMethods(cafe).slice(0, 2)} kind="other" />
-  {chainNote && <span class="cafe-note" data-chain-note>{chainNote}</span>}
-  <span class="cafe-station">{stationLabel}: {stationName}</span>
+<a class="cafe-card" data-cafe-id={cafe.id} href={href} data-status={markerStatus(cafe)} data-lat={cafe.lat} data-lng={cafe.lng} data-methods={methodCodes}>
+  <span class="cafe-head">
+    <span class="cafe-name">{cafe.name[lang]}</span>
+    <span class="cafe-alt" lang={other}>{cafe.name[other]}</span>
+  </span>
+  <span class="cafe-line">
+    <MethodList lang={lang} methods={espressoMethods(cafe)} kind="espresso" />
+    <span class="cafe-meta">
+      <span class="cafe-station"><span class="sr-only">{stationLabel}: </span>{stationName}</span>
+      <span class="cafe-distance" data-distance></span>
+    </span>
+  </span>
+  <span class="cafe-extra">
+    <MethodList lang={lang} methods={otherMethods(cafe).slice(0, 2)} kind="other" />
+    {chainNote && <span class="cafe-note" data-chain-note>{chainNote}</span>}
+  </span>
+  <span class="cafe-arrow" aria-hidden="true">→</span>
 </a>
 
 <style>
   .cafe-card {
+    position: relative;
     display: grid;
     gap: var(--space-2);
-    min-height: var(--tap);
-    padding: var(--space-4);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    padding: var(--space-3) var(--space-8) var(--space-3) var(--space-2);
+    margin: 0 calc(-1 * var(--space-2));
+    border-bottom: 1px solid var(--border);
     color: var(--text);
     text-decoration: none;
+    transition: background-color 0.15s;
   }
-  .cafe-card:hover { border-color: var(--accent); }
+  .cafe-card:hover,
+  .cafe-card[data-active='true'] {
+    background: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  }
+  .cafe-card[data-active='true'] { box-shadow: inset 3px 0 0 var(--accent); }
+  .cafe-head { display: grid; gap: 2px; }
   .cafe-name {
     font-size: var(--text-lg);
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
-  .cafe-station { color: var(--text-muted); font-size: var(--text-sm); }
+  .cafe-alt { color: var(--text-muted); font-size: var(--text-sm); }
+  /* Status pill and station on one line, so a phone fits two rows under the map (04-ui §4). */
+  .cafe-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+  .cafe-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+  /* Other methods and chain notes: on the cafe page always; on the list only where there's room. */
+  .cafe-extra { display: none; gap: var(--space-2); }
+  @media (min-width: 600px) {
+    .cafe-extra { display: grid; }
+  }
+  .cafe-station { font-weight: 600; }
+  .cafe-distance { color: var(--text-muted); }
+  .cafe-distance:empty { display: none; }
   .cafe-note { color: var(--text-muted); font-size: var(--text-sm); }
+  .cafe-arrow {
+    position: absolute;
+    right: var(--space-2);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: var(--text-lg);
+  }
+  .cafe-card :global(.methods) { margin: 0; }
 </style>

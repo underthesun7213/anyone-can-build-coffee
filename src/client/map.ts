@@ -80,6 +80,7 @@ export function initMap(el: HTMLElement) {
   const tiles = L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map);
   tiles.on('tileerror', () => showFailure(el));
 
+  const markers = new Map<string, L.Marker>();
   for (const point of points) {
     const icon = L.divIcon({
       html: markerHtml(point.status),
@@ -88,10 +89,32 @@ export function initMap(el: HTMLElement) {
       iconAnchor: [MARKER_SIZE / 2, MARKER_SIZE / 2],
       popupAnchor: [0, -MARKER_SIZE / 2],
     });
-    L.marker([point.lat, point.lng], { icon, keyboard: true, title: point.name, alt: point.name })
+    const marker = L.marker([point.lat, point.lng], { icon, keyboard: true, title: point.name, alt: point.name })
       .bindPopup(popupHtml(point, lang, detailsLabel))
       .addTo(map);
+    // Marker -> list: highlight the row (src/client/list.ts).
+    marker.on('click', () => window.dispatchEvent(new CustomEvent('cafe:select', { detail: { id: point.id } })));
+    markers.set(point.id, marker);
   }
+
+  // List -> marker: lift the hovered or focused cafe's marker.
+  let lifted: L.Marker | undefined;
+  window.addEventListener('cafe:focus', (e) => {
+    const id = (e as CustomEvent<{ id: string | null }>).detail.id;
+    lifted?.getElement()?.classList.remove('is-active');
+    lifted?.setZIndexOffset(0);
+    lifted = id ? markers.get(id) : undefined;
+    lifted?.getElement()?.classList.add('is-active');
+    lifted?.setZIndexOffset(1000);
+  });
+  // Filter: show only the markers of the cafes still in the list.
+  window.addEventListener('cafe:filter', (e) => {
+    const ids = new Set((e as CustomEvent<{ ids: string[] }>).detail.ids);
+    for (const [id, marker] of markers) {
+      if (ids.has(id)) marker.addTo(map);
+      else marker.remove();
+    }
+  });
 
   const showHint = makeHint(el);
   const wheelHint = (isMac ? el.dataset.hintWheelMac : el.dataset.hintWheel) ?? '';

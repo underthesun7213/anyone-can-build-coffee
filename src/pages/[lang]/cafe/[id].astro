@@ -1,10 +1,15 @@
 ---
+// Cafe page (docs/plans/04-ui.md §2): a status block first (what machine, who says so, when),
+// then directions, how they brew, and where they are.
 import Base from '../../../layouts/Base.astro';
 import MethodList from '../../../components/MethodList.astro';
-import { LANGS, type Lang } from '../../../lib/codes.ts';
+import { LANGS, METHOD_LABELS, SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
 import { espressoMethods, loadSiteData, otherMethods } from '../../../lib/load-data.ts';
 import { withBase } from '../../../lib/lang.ts';
 import { isWebUrl } from '../../../lib/validate.ts';
+import { markerStatus } from '../../../lib/map.ts';
+import { formatDate } from '../../../lib/list.ts';
+import { iconSvg } from '../../../lib/icons.ts';
 import { t } from '../../../i18n/strings.ts';
 
 export function getStaticPaths() {
@@ -21,19 +26,42 @@ const chain = cafe.chainId ? chains.find((c) => c.id === cafe.chainId) : undefin
 const other: Lang = lang === 'en' ? 'ja' : 'en';
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${cafe.lat},${cafe.lng}`;
 const otherList = otherMethods(cafe);
+const status = markerStatus(cafe);
+// The method behind the headline status, for its source and checked date.
+const lead = espressoMethods(cafe).find((m) => m.code === status) ?? espressoMethods(cafe)[0];
+const sourceUrl = lead && isWebUrl(lead.sourceUrl) ? lead.sourceUrl : undefined;
+const sourceLine = lead
+  ? t(lang, 'sourceChecked', { source: SOURCE_LABELS[lead.source][lang], date: formatDate(lead.checkedAt, lang) })
+  : '';
 ---
 <Base lang={lang} title={cafe.name[lang]} rest={`cafe/${cafe.id}/`}>
-  <h1>{cafe.name[lang]}</h1>
-  <p class="muted" lang={other}>{cafe.name[other]}</p>
+  <p class="back-row"><a class="tap back" href={withBase(base, `${lang}/`)}>← {t(lang, 'backToList')}</a></p>
 
-  <section class="block" data-section="espresso">
-    <h2 class="sr-only">{t(lang, 'espresso')}</h2>
+  <h1>{cafe.name[lang]}</h1>
+  <p class="alt-name" lang={other}>{cafe.name[other]}</p>
+
+  <section class={`status-hero status-${status}`} data-section="espresso" aria-labelledby="status-heading">
+    <h2 id="status-heading" class="eyebrow">{t(lang, 'espressoStatus')}</h2>
+    <p class="status-big">
+      <Fragment set:html={iconSvg(status, 28, 'status-icon')} />
+      <span>{METHOD_LABELS[status][lang]}</span>
+    </p>
     <MethodList lang={lang} methods={espressoMethods(cafe)} kind="espresso" />
+    {sourceLine && (
+      <p class="status-source" data-source={lead!.source}>
+        {sourceUrl ? <a href={sourceUrl}>{sourceLine}</a> : sourceLine}
+      </p>
+    )}
   </section>
+
+  <p class="actions">
+    <a class="tap button button-primary directions" href={directions}>{t(lang, 'directions')}</a>
+    {cafe.cafeUrl && isWebUrl(cafe.cafeUrl) && <a class="tap button" href={cafe.cafeUrl}>{t(lang, 'website')}</a>}
+  </p>
 
   {otherList.length > 0 && (
     <section class="block" data-section="other">
-      <h2>{t(lang, 'otherMethods')}</h2>
+      <h2>{t(lang, 'howTheyBrew')}</h2>
       <MethodList lang={lang} methods={otherList} kind="other" />
     </section>
   )}
@@ -42,22 +70,55 @@ const otherList = otherMethods(cafe);
     <p class="chain-note" data-chain-id={chain.id}>{t(lang, 'chainStore')}: {chain.name[lang]}. {chain.note[lang]}</p>
   )}
 
-  <dl class="facts">
-    <dt>{t(lang, 'station')}</dt>
-    <dd>{station?.name[lang]}</dd>
-    <dt>{t(lang, 'address')}</dt>
-    <dd>{cafe.address[lang] || cafe.address[other]}</dd>
-  </dl>
-
-  <p class="actions">
-    {cafe.cafeUrl && isWebUrl(cafe.cafeUrl) && <a class="tap button" href={cafe.cafeUrl}>{t(lang, 'website')}</a>}
-    <a class="tap button" href={directions}>{t(lang, 'directions')}</a>
-  </p>
-  <p><a class="tap back" href={withBase(base, `${lang}/`)}>{t(lang, 'backToList')}</a></p>
+  <section class="block">
+    <h2>{t(lang, 'findThem')}</h2>
+    <dl class="facts">
+      <dt>{t(lang, 'station')}</dt>
+      <dd>{station?.name[lang]}</dd>
+      <dt>{t(lang, 'address')}</dt>
+      <dd>{cafe.address[lang] || cafe.address[other]}</dd>
+    </dl>
+  </section>
 </Base>
 
 <style>
-  .block { margin: var(--space-4) 0; }
+  .back-row { margin: 0 0 var(--space-4); }
+  .back { padding-left: 0; justify-content: flex-start; color: var(--text-muted); text-decoration: none; font-size: var(--text-sm); font-weight: 600; }
+  .back:hover { color: var(--text); }
+  h1 { margin: 0; }
+  .alt-name { margin: var(--space-1) 0 var(--space-5); color: var(--text-muted); }
+
+  .status-hero {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .status-espresso_semi { border-left: 6px solid var(--pin-semi); }
+  .status-espresso_auto { border-left: 6px solid var(--pin-auto); }
+  .status-espresso_none { border-left: 6px solid var(--pin-none); }
+  .status-hero .eyebrow { margin: 0; }
+  .status-big {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .status-big :global(.status-icon) { flex: none; }
+  .status-hero :global(.methods) { margin: 0; }
+  .status-source { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
+  .status-source a { color: inherit; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0; }
+  .directions { flex: 1 1 12rem; }
+  .block { margin: var(--space-6) 0; }
+  .block h2 { margin: 0 0 var(--space-3); }
   .chain-note {
     padding: var(--space-3);
     border-left: 3px solid var(--border);
@@ -68,10 +129,8 @@ const otherList = otherMethods(cafe);
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: var(--space-2) var(--space-4);
-    margin: var(--space-6) 0;
+    margin: 0;
   }
   .facts dt { color: var(--text-muted); font-size: var(--text-sm); }
   .facts dd { margin: 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .back { padding-left: 0; justify-content: flex-start; }
 </style>

@@ -34,7 +34,7 @@ describe('map markers', () => {
     }
     const css = readFileSync('src/styles/map.css', 'utf8');
     for (const s of ['semi', 'auto', 'none']) {
-      expect(css).toMatch(new RegExp(`\\.map-marker\\.badge-espresso_${s}\\s*\\{[^}]*var\\(--status-${s}-bg\\)`));
+      expect(css).toMatch(new RegExp(`\\.map-marker\\.badge-espresso_${s}\\s*\\{[^}]*var\\(--pin-${s}\\)`)); // solid pin fills (04-ui)
     }
     // A cafe with both machines shows semi, the stronger badge.
     const roastery = listed.find((c) => c.id === 'sample-roastery')!;

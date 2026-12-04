@@ -1,6 +1,6 @@
 # 데이터 검증 규칙 — 배포 전 빌드 게이트
 
-- 상태: 제안됨 · 작성일: 2026-11-20 · 근거: [PRD v0.6](../prd/PRD-v0.6.md) §5, §6, §7, §8, §9, §10, §13
+- 상태: 제안됨 · 작성일: 2026-11-20 · 근거: [PRD v0.7](../prd/PRD-v0.7.md) §5, §6, §7, §8, §9, §10, §13
 - 관련: [ADR-0002](../adr/0002-four-sheet-data-model-and-csv-build.md) (시트 4개·CSV 빌드), [ADR-0003](../adr/0003-coordinates-from-osm-not-google.md) (좌표), [tech-stack.md](tech-stack.md) §5
 
 **현행 (2026-11-27):** `scripts/validate-data.ts`가 §4.1–§4.8의 **오류(E) 규칙**을 구현했다([계획 01](../plans/01-skeleton.md)). 경고(W) 규칙, §4.9 빌드 후 확인, `astro check`는 아직 없다. 이 문서는 그 나머지까지 포함한 **명세**다.
@@ -42,7 +42,7 @@ flowchart TD
 **출력 형식**: 첫 오류에서 멈추지 않고 모든 문제를 모아 한 번에 보여 준다. 한 줄에 하나씩, 시트 이름 · **시트의 행 번호**(헤더 = 1행) · 열 · 값 · 규칙 ID · 메시지를 적는다. 예:
 
 ```
-E  V-M06  methods!14  source_url  ""  source_url is required unless source_type is "visit"
+E  V-M06  methods!14  source_url  ""  "source_url" is required
 W  V-CA11 cafes!9     lat,lng     35.70,139.80  1,820 m from nearest station "shibuya" (> 1,500 m)
 ```
 
@@ -116,12 +116,12 @@ W  V-CA11 cafes!9     lat,lng     35.70,139.80  1,820 m from nearest station "sh
 | V-M02 | E | `cafe_id`는 `cafes.id`에, `chain_id`는 `chains.id`에 존재한다 | §9 |
 | V-M03 | E | `cafe_id`가 가리키는 카페의 `chain_id`는 비어 있다. **체인 매장은 자기 방식 행을 가질 수 없다** | §5, §9, F3, §19 #4 |
 | V-M04 | E | `method`는 §5의 코드 9개 중 하나다: `espresso_semi`, `espresso_auto`, `espresso_none`, `hand_drip`, `siphon`, `french_press`, `aeropress`, `batch_brew`, `premade` | §5 |
-| V-M05 | E | `source_type`은 §6의 코드 5개 중 하나다: `cafe_site`, `cafe_social`, `owner`, `visit`, `third_party` | §6 |
-| V-M06 | E | `source_type`이 `visit`가 아니면 `source_url`이 있다. `visit`이면 비어 있어도 된다 | §6, §9 |
+| V-M05 | E | `source_type`은 §6의 코드 4개 중 하나다: `cafe_site`, `cafe_social`, `owner`, `third_party` | §6 |
+| V-M06 | E | `source_url`이 있다. 모든 출처 유형에 필요하다(PRD v0.7에서 `visit` 삭제) | §6, §9 |
 | V-M07 | W | `source_url_2`는 있는데 `source_url`이 비어 있다 | §9 |
 | V-M08 | E | `checked_at`이 있다(형식은 V-C02) | §6, §9 |
 | V-M09 | E | 같은 대상(카페 또는 체인)에 같은 `method`가 두 번 이상 나온다 | §5 |
-| V-M10 | W | `checked_at`이 빌드일 기준 12개월보다 오래됐다. 페이지에 "Checked over a year ago"가 표시된다. 재확인 후보 목록으로 출력한다 | §6, §12 정확도 재확인 |
+| V-M10 | W | `checked_at`이 빌드일 기준 12개월보다 오래됐다. 페이지에 "Checked over a year ago"가 표시된다 | §6 |
 
 ### 4.6 에스프레소 상태 (시트 간 규칙)
 
@@ -171,7 +171,7 @@ PRD는 "모든 카페는 에스프레소 상태를 가진다"(§5)고 하면서,
 
 ## 6. 범위 밖
 
-- 링크가 실제로 살아 있는지(HTTP 요청)는 확인하지 않는다. 빌드가 외부 사이트에 의존하게 되기 때문이다. 필요하면 월 1회 수동으로 확인한다(§12 정확도 재확인과 함께).
+- 링크가 실제로 살아 있는지(HTTP 요청)는 확인하지 않는다. 빌드가 외부 사이트에 의존하게 되기 때문이다. 정기 수동 확인도 하지 않는다(PRD v0.7 §20).
 - 출처가 정말 그 사실을 뒷받침하는지는 사람이 판단한다.
 - 체인 정의(일본 내 5개 매장 이상, §5)는 시트에 근거 열이 없어 기계로 확인할 수 없다.
 

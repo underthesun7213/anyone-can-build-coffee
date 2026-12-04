@@ -38,7 +38,6 @@ export const SOURCE_LABELS = {
   cafe_site: { en: 'Cafe website', ja: '公式サイト' },
   cafe_social: { en: "Cafe's post", ja: '店舗の投稿' },
   owner: { en: 'From the cafe', ja: '店舗からの情報' },
-  visit: { en: 'Seen in person', ja: '現地で確認' },
   third_party: { en: 'Article', ja: '記事' },
 } satisfies Record<string, Label>;
 

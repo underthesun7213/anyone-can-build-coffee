@@ -40,7 +40,7 @@ Basis: [PRD v0.6](../prd/PRD-v0.6.md) §7, §9, §10, §11 · [ADR-0001](../adr/
 *You write this section yourself.* Written from the founder's answers on 2026-11-27.
 
 **Data validation**
-- When a required field is empty, validation should fail. Required fields: a cafe's `id`, `name_en`, `name_ja`, `lat` and `lng`; a method's `source_url` unless its `source_type` is `visit`.
+- When a required field is empty, validation should fail. Required fields: a cafe's `id`, `name_en`, `name_ja`, `lat` and `lng`; a method's `source_url` (every source type needs one since PRD v0.7).
 - When a method, source or status code is not in the PRD §5, §6 or §9 lists (e.g. `espreso_semi`), validation should fail.
 - When an active independent cafe or a chain has no espresso status, or has `espresso_none` together with `espresso_semi` or `espresso_auto`, validation should fail.
 - When a `cafe_id`, `chain_id`, `moved_to` or `station_id` points to an id that doesn't exist, validation should fail.

@@ -2,7 +2,7 @@
 
 Status: **draft by Claude, for the founder to rewrite in their own words.** In the class format this document is the founder's reasoning, so the reasons below are proposals, not decisions.
 
-Source of the features: [PRD v0.6](prd/PRD-v0.6.md) §7 (screens) and §8 (F1–F10).
+Source of the features: [PRD v0.7](prd/PRD-v0.7.md) §7 (screens) and §8 (F1–F10).
 
 ## How to choose
 
@@ -31,7 +31,7 @@ Pick what a coffee person standing in Shibuya, Omotesando or Harajuku needs firs
 | 6 | **SC-05** About, privacy and OSM credit | `plans/about-page.md` | Needed before the public launch (M2): the privacy notice, how sources work, attribution. |
 | 7 | **Data from the sheet** (fetch script, Google Sheet) | `plans/sheet-to-csv.md` | Replaces the sample CSVs with real cafes. Needed before launch, after the screens are settled. |
 | 8 | **F5** Correction form | `plans/correction-form.md` | Lets cafes and visitors fix data. Needs the Google Form, which the founder sets up. |
-| 9 | **F6** "Was it as listed?" + GoatCounter | `plans/was-it-as-listed.md` | The accuracy metric. Needs the analytics account. |
+| 9 | **F6** "Was it as listed?" + GoatCounter | `plans/was-it-as-listed.md` | The only accuracy signal, since there is no monthly re-check (PRD v0.7 §20). Needs the analytics account. |
 | 10 | **F7** Shareable list (SC-04) | `plans/shareable-list.md` | The PRD puts it in M2, with the launch posts. |
 
 Small items with no plan of their own: the light PWA (manifest plus a network-first service worker, without map tiles), the validation warning rules, and `astro check` in CI. Each goes with the nearest feature that needs it.

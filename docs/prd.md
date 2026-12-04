@@ -1,6 +1,6 @@
 # PRD — Coffee brewing finder, Japan (working name)
 
-Status: Draft v0.7 · Date: 2026-12-04 · Owner: founder (solo, hobby) · Previous: [v0.6](PRD-v0.6.md)
+Status: Draft v0.7 · Date: 2026-12-04 · Owner: founder (solo, hobby) · Previous versions: [docs/prd/](prd/) (v0.1–v0.6) · Council reviews: [docs/reviews/](reviews/)
 
 > v0.7 removes the founder's own checking work (§20): there is no in-person `visit` source and no monthly accuracy re-check. Every fact needs a link. It also asks for location only when "Near me" is tapped (§8 F1). Everything else is unchanged from v0.6, whose decisions on the v0.5 reviews are kept in §19. Items marked **[verify in M1]** depend on a tool's behaviour that hasn't been checked yet.
 
@@ -37,7 +37,7 @@ Coffee people living in or visiting Japan who want espresso-based coffee made on
 
 **Non-goals (v1):** monetization · machine brands or models · store-by-store exceptions at chain stores · grades or "verified" labels · iced or seasonal menus · roast level · reviews, ratings, ordering · interiors, desserts · station pages for search.
 
-**Map (moved into v1, 2026-11-27):** the list page (SC-01) shows a map of the listed cafes above the list, with markers coloured by espresso status. See F10 and [ADR-0007](../adr/0007-map-leaflet-osm.md).
+**Map (moved into v1, 2026-11-27):** the list page (SC-01) shows a map of the listed cafes above the list, with markers coloured by espresso status. See F10 and [ADR-0007](adr/0007-map-leaflet-osm.md).
 
 ## 5. Brewing taxonomy
 
@@ -62,7 +62,7 @@ A cafe can have several methods. Each method has a code, used in the data, filte
   - Does not serve them → `espresso_none`. This applies even if it sells lattes or other milk drinks made with espresso. Mention those in the chain note or cafe note.
 - **Examples:**
   - Tully's Coffee is `espresso_semi`.
-  - Doutor is `espresso_none` + `batch_brew`. Its main coffee is machine drip, and it serves no espresso or Americano. Some stores also sell lattes, which its chain note says ([research/chains-data-a.md](../research/chains-data-a.md) §2).
+  - Doutor is `espresso_none` + `batch_brew`. Its main coffee is machine drip, and it serves no espresso or Americano. Some stores also sell lattes, which its chain note says ([research/chains-data-a.md](research/chains-data-a.md) §2).
 - **Curation order:** cafes that make espresso on a machine are researched and added first.
 - `premade` is recorded **only when known**. It appears on the detail page and has no filter.
 - Batch brew hold time is not tracked.
@@ -173,11 +173,11 @@ See §10.
   - One line: "This describes the chain as a whole; individual stores are not checked." / 「チェーン全体の情報です。店舗ごとの違いは確認していません。」
   - Stores of that chain in the covered area, linking to SC-03
 - **Scope in v1:** chains with at least one store in the launch area. More chains Later.
-- Research plan: [research/chains.md](../research/chains.md).
+- Research plan: [research/chains.md](research/chains.md).
 
 ### F10 — Map (added 2026-11-27)
 - **Where:** above the cafe list on SC-01. On a phone it takes about 28% of the screen height (170–280 px), so two cafe rows fit on the first screen; the list follows below. From 1100 px wide the list is on the left and the map stays on the right (04-ui).
-- **Library and tiles:** Leaflet with OpenStreetMap tiles. Attribution is always visible ([ADR-0007](../adr/0007-map-leaflet-osm.md)).
+- **Library and tiles:** Leaflet with OpenStreetMap tiles. Attribution is always visible ([ADR-0007](adr/0007-map-leaflet-osm.md)).
 - **Markers:** one per listed cafe. Each marker is coloured and shaped by espresso status, using the same tokens and icons as the badges (02-design §2.3).
 - **Tapping a marker:** opens a small popup with the cafe name, its espresso badge and a "Details" link to SC-03.
 - **Initial view:** fits all listed cafes.
@@ -314,9 +314,9 @@ The second number answers the reviewers' guess that almost every cafe here has a
 - ≥ 20% of the 30 cafes have an unclear espresso status.
 - ≥ 50 opens from outside the founder's circle **and** ≥ 5 unprompted requests.
 
-**5. Google Ask Maps test.** Ask Google Maps' natural-language feature the espresso questions this product answers, check its answers against cafe websites, and record its weaknesses. Use Ask Maps as part of "find on Google" in the uncertainty test. Plan and criteria: [research/google-ask-maps.md](../research/google-ask-maps.md). The result decides whether the product has a real difference and whether the §15 "someone else solves it" condition should cover natural-language answers, not only filters.
+**5. Google Ask Maps test.** Ask Google Maps' natural-language feature the espresso questions this product answers, check its answers against cafe websites, and record its weaknesses. Use Ask Maps as part of "find on Google" in the uncertainty test. Plan and criteria: [research/google-ask-maps.md](research/google-ask-maps.md). The result decides whether the product has a real difference and whether the §15 "someone else solves it" condition should cover natural-language answers, not only filters.
 
-**6. Chain list.** List the chains with stores in the launch area and start the chain guide research ([research/chains.md](../research/chains.md)). This doesn't affect the go rule.
+**6. Chain list.** List the chains with stores in the launch area and start the chain guide research ([research/chains.md](research/chains.md)). This doesn't affect the go rule.
 
 Early in M0/M1, also choose the station data source and confirm the GoatCounter items marked **[verify in M1]**.
 
@@ -372,7 +372,7 @@ No deadlines. **M0 and M1 run at the same time.** M2 (public launch) starts only
 |---|---|---|
 | 1 | The original question is "I want coffee made on an espresso machine." | §1 one line and §2 restate it. |
 | 2 | Espresso-based coffee comes first. | §5: espresso status is required for every cafe (new code `espresso_none`); other methods are secondary. Cafes with espresso machines are researched first. §7–§8: espresso status leads the list card, the detail page and the filter bar. |
-| 3 | Chain vs. independent is not a main axis, but a guide to the chains across Japan would help. | §5, §8: the "Hide chains" filter is removed. New F9 chain guide and SC-06 screen; new `chains` sheet; chain stores can show the chain's typical methods. Research: [research/chains.md](../research/chains.md). |
+| 3 | Chain vs. independent is not a main axis, but a guide to the chains across Japan would help. | §5, §8: the "Hide chains" filter is removed. New F9 chain guide and SC-06 screen; new `chains` sheet; chain stores can show the chain's typical methods. Research: [research/chains.md](research/chains.md). |
 
 The v0.4 handoff answers in §17 still apply, except that the chain flag (`chain`) became `chain_id`.
 

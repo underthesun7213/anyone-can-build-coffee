@@ -2,7 +2,7 @@
 
 Status: **draft by Claude, for the founder to rewrite in their own words.** In the class format this document is the founder's reasoning, so the reasons below are proposals, not decisions.
 
-Source of the features: [PRD v0.7](prd/PRD-v0.7.md) §7 (screens) and §8 (F1–F10).
+Source of the features: [PRD v0.7](prd.md) §7 (screens) and §8 (F1–F10).
 
 ## How to choose
 

@@ -15,7 +15,7 @@ Status: 조사 완료 (초안) · 확인일: 2026-11-27
 | chain | JA name | stores in Japan | in launch area? | espresso status | confidence | main source |
 |---|---|---|---|---|---|---|
 | Starbucks | スターバックス コーヒー | 2,116 (2025-03말, 라이선스 점포 포함) | 있음 (예: 東急プラザ表参道オモカド店) | `espresso_auto` (Reserve 일부 점포는 예외) | high | [공식 PR 2014 (Mastrena)](https://kyodonewsprwire.jp/release/201409173739) |
-| Doutor Coffee Shop | ドトールコーヒーショップ | 1,077 (2026-10말) | 있음 (예: 原宿店) | `espresso_auto` + `batch_brew` (일부 매장은 에스프레소 대신 진한 드립, 공식) | medium | [공식 taste/steam](https://www.doutor.co.jp/dcs/taste/steam.html), [공식 カフェ・モカ](https://www.doutor.co.jp/app/dcs/menu/detail/2118.html) + 2차 출처 |
+| Doutor Coffee Shop | ドトールコーヒーショップ | 1,077 (2026-10말) | 있음 (예: 原宿店) | `espresso_none` + `batch_brew` (2026-11-27 창업자 결정: 에스프레소·아메리카노 없음, 일부 매장은 라떼 등) | medium | [공식 taste/steam](https://www.doutor.co.jp/dcs/taste/steam.html), [공식 カフェ・モカ](https://www.doutor.co.jp/app/dcs/menu/detail/2118.html) + 2차 출처 |
 | Excelsior Caffé | エクセルシオール カフェ | 131 (2026-10말) | 있음 (예: 渋谷 神南1-20-12) | `espresso_semi` | medium | [공식 채용 LP](https://upro.work/exc/lp), [공식 taste](https://www.doutor.co.jp/exc/taste/) |
 | Tully's Coffee | タリーズコーヒー | 약 850 (2026-10 보도자료) | 있음 (예: 渋谷ファイヤー通り店) | `espresso_semi` | high | [공식 エスプレッソへのこだわり](https://www.tullys.co.jp/quality/brand/espresso/) |
 | Komeda's Coffee | コメダ珈琲店 | 그룹 1,158 (2026-06말, 해외·타 브랜드 포함) | 있음 (예: 渋谷宮益坂上店) | `espresso_none` | medium | 메뉴 2차 출처, [코메다 블로그](https://komeda-sankaku.com/announcements/nmu0pvkb8ijv0tqd) |
@@ -142,7 +142,7 @@ Status: 조사 완료 (초안) · 확인일: 2026-11-27
   - 공식 메뉴에 エスプレッソ 단품이 있고, カフェラテ는 "深煎りのエスプレッソ" 에 폼드 밀크를 맞춘 음료로 소개된다 ([공식 HOT DRINK](https://c-united.co.jp/veloce/products/hotdrink/)). 에스프레소 머신이 있는 것은 확실하다. `espresso_none` 은 아니다.
   - 머신 종류는 확인하지 못했다. 공식 "こだわり" 페이지에도 기재가 없다 ([kodawari](https://c-united.co.jp/veloce/kodawari/)).
   - 2차 근거: 아르바이트 체험기에 자동으로 끝나는 것은 "ブレンドコーヒーのみ" 이고, 라테는 에스프레소를 컵에 내린 뒤 밀크를 직접 거품 낸다고 적혀 있다 ([t-news](https://www.tnews.jp/baito/ranking/places?company=640), 2016~2019년 근무 후기).
-  - 판단: 수작업 스티밍은 세미오토 쪽을 시사한다. 하지만 전자동 에스프레소에 수동 스팀 완드를 같이 쓰는 경우와 구분되지 않는다. 그래서 **low**. 현장 확인이 필요하다.
+  - 판단: 수작업 스티밍은 세미오토 쪽을 시사한다. 하지만 전자동 에스프레소에 수동 스팀 완드를 같이 쓰는 경우와 구분되지 않는다. 그래서 **low**. 공식 자료나 기사로 더 확인해야 한다.
 - **기타 추출 방식:** 블렌드는 자동 머신 추출이다(위 t-news). 그 밖의 정보는 없다.
 - **알려진 점:** 저가 셀프서비스 체인이다. 수도권 역 앞과 오피스가에 많고, 흡연석이 있는 점포가 많은 것으로 알려져 있다 **[추정, 미확인]**.
 
@@ -169,8 +169,8 @@ Status: 조사 완료 (초안) · 확인일: 2026-11-27
 
 1. **Starbucks 2026년 점포 수:** 공식으로 확인한 최신치는 2,116점(2025-03말)뿐이다. 2026년 기준 공식 수치가 필요하면 회사 개요 페이지를 직접 확인해야 한다. 검색 요약에 나온 "2,160점(2026-03말)"은 원문으로 확인하지 못했다. "日本事業売却" 보도([livedoor](https://news.livedoor.com/article/detail/31898923/))도 내용을 확인하지 못했다. 운영사가 바뀌면 운영사 필드를 갱신해야 한다.
 2. **Starbucks Reserve 점포 처리:** 체인 기본값은 `espresso_auto` 이다. Reserve 점포(세미오토 머신 보고 있음)를 점포 단위로 `espresso_semi` 로 덮어쓸지 정해야 한다.
-3. **Doutor 에스프레소 머신 종류:** 공식 자료는 "도토루 사양 머신" 이라고만 쓴다. 현장 확인(버튼식인지, 포터필터·탬핑이 있는지)으로 medium을 high로 올릴 수 있다.
-4. **Excelsior 점포별 편차:** 자동 머신만 쓰는 점포가 있다는 오래된 증언이 있다. 런치 지역 점포를 현장에서 확인해야 한다.
+3. **Doutor 에스프레소 머신 종류:** 공식 자료는 "도토루 사양 머신" 이라고만 쓴다. 버튼식인지, 포터필터·탬핑이 있는지 보여 주는 공식 자료나 기사·사진이 있으면 medium을 high로 올릴 수 있다.
+4. **Excelsior 점포별 편차:** 자동 머신만 쓰는 점포가 있다는 오래된 증언이 있다. 체인 정보를 따르므로(PRD v0.6 §19 #4) 점포별 차이는 다루지 않는다.
 5. **Veloce, Pronto:** 둘 다 low다. 런치 지역 점포(渋谷二丁目店, 青山店)에서 직접 보고 확정하는 것을 권한다.
 6. **Komeda:** 공식 메뉴 페이지가 JS 렌더링이라 읽지 못했다. 에스프레소 메뉴가 정말 없는지 공식 메뉴로 재확인해야 한다. komeda-sankaku.com이 공식 사이트인지도 확인하지 못했다.
 7. **런치 지역 점포 수:** 모든 체인을 공식 스토어 로케이터가 아니라 서드파티 목록(食べログ, MapFan, ぐるなび, トクバイ)으로 확인했다. 정확한 점포 수와 영업 여부는 공식 로케이터로 재확인해야 한다.

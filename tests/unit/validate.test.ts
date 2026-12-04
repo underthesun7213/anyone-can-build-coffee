@@ -31,11 +31,10 @@ describe('data validation', () => {
       breakIt(t);
       expect(errorsOf(t).length).toBeGreaterThan(0);
     }
-    // A "visit" source needs no link.
+    // Every source type needs a link; "visit" was removed in PRD v0.7.
     const visit = sample();
     visit.methods[0].source_type = 'visit';
-    visit.methods[0].source_url = '';
-    expect(errorsOf(visit)).toEqual([]);
+    expect(errorsOf(visit).length).toBeGreaterThan(0);
   });
 
   it('fails when a method, source or status code is unknown', () => {

@@ -185,8 +185,8 @@ export function validate(
     }
     oneOf('methods', i, 'method', m.method, METHOD_CODES);
     oneOf('methods', i, 'source_type', m.source_type, SOURCE_CODES);
-    if (m.source_type && m.source_type !== 'visit' && !m.source_url) {
-      err('methods', rowNo(i), 'source_url', '"source_url" is required unless source_type is "visit"');
+    if (!m.source_url) {
+      err('methods', rowNo(i), 'source_url', '"source_url" is required');
     }
     checkDate('methods', i, 'checked_at', m.checked_at);
   });

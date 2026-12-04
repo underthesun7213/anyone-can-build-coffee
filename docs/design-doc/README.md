@@ -48,6 +48,7 @@ data/*.csv ──► scripts/validate-data.ts ──► astro build ──► di
 | [0005](../adr/0005-static-site-generator-astro.md) | Astro, static output, no UI framework | Proposed |
 | [0006](../adr/0006-hosting-github-pages.md) | GitHub Pages + GitHub Actions | Approved 2026-11-27 |
 | [0007](../adr/0007-map-leaflet-osm.md) | Leaflet with OpenStreetMap tiles | Approved 2026-11-27 |
+| [0008](../adr/0008-supabase-auth-and-user-data.md) | Supabase for Google login and per-user data (RLS); cafes stay in CSV | Approved 2026-12-04; plan [05-accounts](../plans/05-accounts.md) |
 
 Why each was chosen over the alternatives: [architecture/tech-stack.md](../architecture/tech-stack.md).
 

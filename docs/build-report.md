@@ -34,12 +34,13 @@ A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae 
 | Desktop split: list and map highlight each other | In review | 04-ui, #12 |
 | F8 Empty states | Partly: 404, "no cafes match", location off | 01-skeleton, 04-ui |
 | SC-02 Station picker | Not built | — |
-| F5 Correction form, F6 "Was it as listed?" | Not built | — |
+| F5 Corrections | Built as signed-in submissions (05-accounts) | 05-accounts |
+| F6 "Was it as listed?" | Not built | — |
 | F7 Shareable list | Not built | — |
 | F9 Chain guide | Not built (research done) | — |
-| SC-05 About and privacy notice (APPI) | Not built | — |
+| SC-05 About and privacy notice (APPI) | Built (first version) | [05-accounts](plans/05-accounts.md) |
 | PWA and offline screen | Not built | — |
-| Login and per-user data with row-level security | Not built; needs a decision | [design-doc §7](design-doc/README.md#7-open-items) |
+| Google sign-in, My list, cafe submissions and admin review, with RLS | Built; goes live once the Supabase project and secrets are set | [05-accounts](plans/05-accounts.md), ADR-0008 |
 | Real cafe data (25–30 independent cafes) | Being collected; the site still shows sample data | `docs/research/cafe-data/` (staged) |
 
 "In review" means the work is in an open pull request that has passed CI but isn't on `main` yet. They merge in the order #9 → #10 → #11 → #12.

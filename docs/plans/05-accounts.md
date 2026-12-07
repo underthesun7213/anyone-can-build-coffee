@@ -52,14 +52,15 @@ Status: decided, ready to build · Decision record: [ADR-0008](../adr/0008-supab
 
 1. When a person isn't signed in, the list, map and cafe pages work as before, and nothing on them needs Supabase. If the Supabase project is paused, only the sign-in, My list and submission features stop.
 2. When a person taps "Sign in with Google" on the live site, they come back signed in. The header shows that they're signed in and offers "Sign out".
-3. When a signed-in person taps Save on a cafe row or a cafe page, the cafe appears on My list, and it's still there after signing in on another device. Unsave removes it.
+3. When a signed-in person taps Save on a cafe page, the cafe appears on My list, and it's still there after signing in on another device. Unsave removes it.
 4. When user B asks the database for user A's saved cafes or submissions, B gets nothing. B also can't add, change or delete rows as A. This is shown by tests against a local Supabase in CI.
 5. When a signed-in person sends the submission form, they choose "new cafe" or "correction". A source link (http or https), a cafe name, and a station or address are required. The form says what's missing, and the database rejects a bad row even when the form is bypassed (tested).
 6. When a submission is still pending, its sender can edit or delete it. Once it's accepted or rejected, they can't. Nobody but an admin can change a submission's status (tested).
 7. When a person taps "Delete my account", their saved cafes, submissions and login are removed.
-8. When the repository and `dist/` are searched, no key is found. The URL and the public key come from repository secrets at build time, and the service role key appears nowhere (tested).
+8. When the repository is searched, no key is found. The URL and the public key reach the built site only from repository secrets at build time, and the service role key appears nowhere in the site (tested).
 9. When a person opens About, they read in English and Japanese what is stored (Google account email and id, saved cafes, submissions), why, for how long, and how to delete it (APPI).
-- Test count before: 49 . Test count when done: about 63 (one or more tests for each line above; lines 2 and 3 are also checked by hand on the live site). If building shows a test is needed that isn't listed, add it, name it here, and update this number.
+- Test count before: 49 . Test count when done: 71 (61 in `npm test`, 10 database tests in `npm run test:db`; lines 2 and 3 are also checked by hand on the live site). If building shows a test is needed that isn't listed, add it, name it here, and update this number.
+- Built (2026-12-06): Save sits on the cafe page and My list, not on list rows, because a list row is one link and a button can't sit inside a link. Added on the way: a test that a crafted `?next=` after sign-in can't send people to another site.
 
 ## 4. Not in this plan
 

@@ -28,6 +28,12 @@ Three lines for each plan: what the change does · one decision that was mine, n
 - **My decision:**
 - **What I did not expect:**
 
+## 05-accounts
+
+- **What it does:** browsing stays open to everyone. Signing in with Google lets a person save cafes to My list and send a new cafe or a correction. Each person can change or delete only their own saved cafes and pending submissions, and only an admin accepts or rejects; the database enforces this with RLS and checks every field. About explains what is stored under APPI, and "Delete my account" removes it all.
+- **My decision:**
+- **What I did not expect:**
+
 ## Journal
 
 One entry a week, in my own words: what I did, what I decided, what I'm stuck on.
@@ -51,9 +57,7 @@ Checked against the course rubric on 2026-12-04, against the files on `main` and
 | # | What | Done when |
 |---|---|---|
 | 1 | Merge #9 → #10 → #11 → #12 and deploy | The live site shows the map, the new UI and PRD v0.7; plans 03–04 are on `main` |
-| 2 | Login and per-user data with row-level security | Sign-in works on the live site; per-user rows have an RLS policy `user_id = auth.uid()`; a test shows user B can't read user A's rows; keys only in environment variables |
-| 3 | Privacy notice under APPI (SC-05 About) | The About page says, in EN and JA, what is collected, why, how long it's kept and how to delete it |
-| 4 | Input checks for anything a user types | Checked in the browser and in the database, with tests |
+| 2 | Turn on accounts: Supabase project (Tokyo), Google OAuth client, two Actions secrets | Sign-in works on the live site (code and tests done in plan 05) |
 | 5 | Architecture pass: names and dead code | No unused code; names match across data, code, CSS and tests; noted in the design doc |
 | 6 | Brainstorming and the press release | Both in `docs/` |
 | 7 | Tracker: my two lines for each plan, and the weekly journal | Every plan and every week filled in, in my own words |

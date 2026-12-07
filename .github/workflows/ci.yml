@@ -21,3 +21,22 @@ jobs:
         run: npx astro build
       - name: Test
         run: npm test
+
+  # The RLS and input rules (plan 05-accounts, Done when 4-7), tested against a local
+  # Supabase started from supabase/ with Docker. No hosted project or key is used.
+  db:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Start local Supabase
+        run: npx supabase start
+      - name: Database tests
+        run: npm run test:db
+      - name: Stop local Supabase
+        if: always()
+        run: npx supabase stop --no-backup

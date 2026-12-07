@@ -1,0 +1,50 @@
+---
+// My list (plan 05-accounts, Done when 3): the signed-in person's saved cafes.
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../lib/codes.ts';
+import { cafeIndex } from '../../lib/cafe-index.ts';
+import { jsonForScript } from '../../lib/map.ts';
+import { t } from '../../i18n/strings.ts';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const base = import.meta.env.BASE_URL;
+---
+<Base lang={lang} title={t(lang, 'myListTitle')} rest="my-list/">
+  <div class="my-list" data-my-list data-state="loading">
+    <h1>{t(lang, 'myListTitle')}</h1>
+    <p class="muted" data-when="loading">{t(lang, 'loading')}</p>
+    <p class="notice-box" data-when="off" hidden>{t(lang, 'authOff')}</p>
+    <p data-when="signed-out" hidden>
+      {t(lang, 'myListSignIn')}
+      <a class="button button-primary tap" href="../account/" data-sign-in-link>{t(lang, 'navSignIn')}</a>
+    </p>
+    <p class="muted" data-when="empty" hidden>{t(lang, 'myListEmpty')}</p>
+    <p class="notice-box error" data-error hidden role="alert"></p>
+    <ol class="saved" data-saved data-when="list" hidden></ol>
+  </div>
+  <script type="application/json" id="cafe-index" set:html={jsonForScript(cafeIndex(lang, base))} />
+</Base>
+
+<script>
+  import '../../client/my-list.ts';
+</script>
+
+<style>
+  .muted { color: var(--text-muted); }
+  .notice-box { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); }
+  .saved { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+  .saved :global(li) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .saved :global(.saved-link) { flex: 1; display: grid; gap: var(--space-1); min-height: var(--tap); color: var(--text); text-decoration: none; }
+  .saved :global(.saved-name) { font-size: var(--text-lg); font-weight: 700; }
+  .saved :global(.saved-meta) { color: var(--text-muted); font-size: var(--text-sm); }
+</style>

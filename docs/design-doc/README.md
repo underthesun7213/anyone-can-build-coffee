@@ -30,6 +30,7 @@ data/*.csv ──► scripts/validate-data.ts ──► astro build ──► di
 | Loading | `src/lib/tables.ts`, `src/lib/load-data.ts` | Parses the CSVs once and joins them: cafes with their methods, chain stores with their chain's methods, nearest station. |
 | Pages | `src/pages/[lang]/index.astro`, `src/pages/[lang]/cafe/[id].astro`, `src/pages/404.astro`, `src/pages/index.astro` | Static pages in `/en/` and `/ja/` (PRD §10). The root page sends people to their language. |
 | Shared UI | `src/layouts/Base.astro`, `src/components/` | Header with the language switch, status badges, method chips, cafe rows. |
+| Accounts (ADR-0008) | `supabase/migrations/`, `src/lib/supabase.ts`, `src/lib/submission.ts`, `src/client/account.ts`, `my-list.ts`, `submit.ts`, `save-button.ts`, pages `account`, `my-list`, `submit`, `about` | Google sign-in through Supabase. Tables `saved_cafes`, `submissions`, `admins` with RLS on every one: each person reads and changes only their own rows; only admins review. Input is checked in the form and again by `CHECK` constraints. Public pages don't load Supabase. |
 | Client scripts | `src/client/list.ts`, `src/client/map.ts` | Near me sort (location asked only on tap), filter dialog, Leaflet map, and the row ↔ marker highlight through `cafe:focus` / `cafe:select` / `cafe:filter` window events. |
 | Pure logic | `src/lib/list.ts`, `src/lib/map.ts`, `src/lib/geo.ts`, `src/lib/lang.ts` | Everything the client scripts decide, kept free of the DOM so it can be unit-tested. |
 | Strings | `src/i18n/strings.ts`, `src/lib/codes.ts` | Every UI string and code label in EN and JA, in one place. |
@@ -59,6 +60,7 @@ Why each was chosen over the alternatives: [architecture/tech-stack.md](../archi
 | Suite | Files | Checks |
 |---|---|---|
 | Unit | `tests/unit/` | Validator rules, language routing, map logic (bounds, markers, gestures, escaping), list logic (distance sort, filter, dates) |
+| Database | `tests/db/` | RLS and `CHECK` rules against a local Supabase (`npm run test:db`; CI job `db`) |
 | Build | `tests/build/` | The built HTML in `dist/`: both languages, espresso first, chain notes, map markup, design tokens and contrast table, the 04-ui layout rules |
 
 Each plan's "Done when" lines have a matching test; plans list the test count before and after.
@@ -69,14 +71,14 @@ Each plan's "Done when" lines have a matching test; plans list the test count be
 
 ## 6. Security and privacy
 
-- **No user accounts and no personal data stored today.** Location is used only in the browser to sort the list (PRD F1).
-- **No secrets** in the repository; the site needs none yet.
+- **Accounts:** Google sign-in; the only personal data is the Google email and id, saved cafes and submissions, protected by RLS (ADR-0008). "Delete my account" removes all of it. The privacy notice is on the About page (APPI).
+- **Secrets:** none in the repository (tested). The public Supabase URL and key come from Actions secrets at build time; the service role key is used only in the dashboard and in local tests.
+- **Location** is used only in the browser to sort the list (PRD F1).
 - **Untrusted text:** cafe names in the map data are escaped before they go into the page (`jsonForScript`, `escapeHtml` in `src/lib/map.ts`).
 - **Links:** source and cafe links must be `http(s)` (validator), so data can't inject `javascript:` links.
 
 ## 7. Open items
 
-- **Login and per-user data with row-level security.** Needed by the course rubric. It changes ADR-0001 (no backend): a hosted database with auth (e.g. Supabase) would hold one per-user feature, such as a saved "My list" (PRD F7). Needs a founder decision, then its own ADR and plan.
-- **Privacy notice under APPI** (PRD SC-05), required once any personal data is stored.
+- **Accounts go live** once the founder creates the Supabase project (Tokyo region), the Google OAuth client and the two Actions secrets ([plan 05](../plans/05-accounts.md)).
 - **Real cafe data** replacing the samples (being collected; staged under `docs/research/cafe-data/` for review).
 - PWA, offline screen, GoatCounter, correction form (F5), "Was it as listed?" (F6), chain guide (F9): in the PRD, not built.

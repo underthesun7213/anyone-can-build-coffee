@@ -31,6 +31,11 @@ jobs:
         run: npm run validate
       - name: Build
         run: npx astro build
+        env:
+          # Public by design (RLS guards the data, ADR-0008). Set in the repository's
+          # Actions secrets. Without them the site builds with sign-in turned off.
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
       - name: Test
         run: npm test
       - uses: actions/upload-pages-artifact@v3

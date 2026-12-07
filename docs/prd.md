@@ -95,6 +95,9 @@ Every route starts with a language prefix: `/en/` or `/ja/` (§10).
 | SC-04 | **Shared list** | `/{lang}/list?c={ids}` | Read-only list from a share link (F7) |
 | SC-05 | **About** | `/{lang}/about` | How sources work, privacy notice (analytics tool, Google Form, APPI), OSM attribution, "add a cafe" form link, data last updated |
 | SC-06 | **Chain guide** | `/{lang}/chains` and `/{lang}/chains/{chain_id}` | List of chains; one page per chain (F9) |
+| SC-07 | **My list** | `/{lang}/my-list` | The signed-in person's saved cafes (§20 #4) |
+| SC-08 | **Send a cafe or a correction** | `/{lang}/submit` | One form for a new cafe or a correction; sign-in required (§20 #4) |
+| SC-09 | **Account** | `/{lang}/account` | Sign in with Google, my submissions and their state, admin review, delete my account (§20 #4) |
 | — | **404** | any unknown route | Link back to SC-01 |
 | — | **Offline** | shown by the service worker | "You're offline" when nothing is cached |
 
@@ -398,5 +401,7 @@ Also fixed: §9 and §11 now say four sheets; goals renumbered (G1–G3).
 | 2 | There is no monthly re-check of old entries. (2026-12-04) | §12: the accuracy metric (10 oldest re-checked each month) is removed. §9: the accuracy unit is removed. The "Checked over a year ago" note (§6) stays, and "Was it as listed?" (F6) is the only accuracy signal. |
 
 | 3 | Location is asked for only when "Near me" is tapped, not on the first visit. (2026-12-04, plan 04-ui) | §8 F1 and F8: the list starts sorted by station; a denied or failed location keeps it that way with a note. §8 F10: map height and desktop layout follow 04-ui. |
+
+| 4 | Browsing stays open; signing in with Google is needed only to save cafes (My list) and to send a cafe or a correction. Each person can add, edit and delete only their own; only an admin accepts submissions. Cafe data stays in CSV. (2026-12-04, [ADR-0008](adr/0008-supabase-auth-and-user-data.md), [plan 05](plans/05-accounts.md)) | §7: SC-07 to SC-09 added. F5 moves from the Google Form to signed-in submissions. §11: a hosted database for user data only. |
 
 Unchanged: the founder still reviews correction-form submissions (F5) and runs the M0 tests (§14).

@@ -20,7 +20,21 @@ Status: Draft v0.7 · Date: 2026-12-04 · Owner: founder (solo, hobby) · Previo
 
 **Where it started:** the founder wants to drink coffee made on an espresso machine, 3–5 times a week. Finding out whether a cafe makes espresso on a machine — and what kind — takes 30+ minutes across maps, Instagram and reviews.
 
-**Evidence:** none yet beyond the founder. The one outside interview (a casual drinker) said it "wasn't a big problem." M0 (§14) decides whether to launch publicly and keep building.
+**Evidence (updated 2026-12-08):**
+- **Interviews:** 1 of 3. The one outside interview (a casual drinker) said it "wasn't a big problem."
+- **Reddit question post** (r/coffeejp, 2026-12-04, no link to the site): "Which coffee chains in Japan actually serve espresso?" Details: [research/reddit-reaction.md](research/reddit-reaction.md).
+  - 11 different people answered: 13 comments from others in the first 3 days.
+  - Counted over the same 3 days, only 5 of the subreddit's last 90 posts drew more. That is the 94th percentile (92nd among text posts).
+  - The score stayed at 0–2. Question posts there draw answers, not votes.
+- **Existing threads** (9, read 2026-12-04, [research/reddit-outreach.md](research/reddit-outreach.md) §6): espresso visitors, mostly from Australia, New Zealand and Europe, say Japan defaults to drip and espresso has to be hunted down. Others reply that good espresso exists if you know where to go.
+- **What this shows:** the question "where can I get espresso?" is real and draws answers.
+- **What it doesn't show:**
+  - That people would use this site. Nobody asked for a list or a site, so the "unprompted requests" count in §14 is still 0.
+  - How much it hurts. Nobody rated the pain, and Reddit answers don't replace the interviews.
+  - The people who answered chose to answer, so they are not a fair sample.
+- **What people asked about:** whether a place serves espresso at all, and which chains do (Starbucks came up most). Nobody in the post or the 9 threads chose a cafe by semi- vs fully automatic machine. This supports making "espresso machine or not" the main question (§5; to be decided in plan 08).
+
+M0 (§14) decides whether to launch publicly and keep building.
 
 ## 3. Users
 
@@ -320,6 +334,19 @@ The second number answers the reviewers' guess that almost every cafe here has a
 **5. Google Ask Maps test.** Ask Google Maps' natural-language feature the espresso questions this product answers, check its answers against cafe websites, and record its weaknesses. Use Ask Maps as part of "find on Google" in the uncertainty test. Plan and criteria: [research/google-ask-maps.md](research/google-ask-maps.md). The result decides whether the product has a real difference and whether the §15 "someone else solves it" condition should cover natural-language answers, not only filters.
 
 **6. Chain list.** List the chains with stores in the launch area and start the chain guide research ([research/chains.md](research/chains.md)). This doesn't affect the go rule.
+
+**M0 status (2026-12-08):**
+
+| Test | Status |
+|---|---|
+| 1. Interviews | 1 of 3 done. Pain rating "not a big problem" (casual drinker). |
+| 2. Uncertainty test | Done ([research/cafe-data/README.md](research/cafe-data/README.md)): 31 of 36 candidates (86%) had no findable espresso status (≥ 20% passes). 11 of the 31 clearly serve espresso but don't say which machine. If the question becomes "machine or not", about 20 of 36 (56%) stay unclear, which still passes. Not timed at 2 minutes exactly. |
+| 3. List test | Not started. The Reddit post asked a question without a list, so it doesn't count. |
+| 4. Names | Not started. |
+| 5. Ask Maps | Plan written ([research/google-ask-maps.md](research/google-ask-maps.md)), not run. |
+| Extra: Reddit question post | Done. Strong answer rate (94th percentile), 0 requests for a list or site. See §2. |
+
+The go rule is unchanged. The Reddit result is supporting evidence for test 1's question, not a pass.
 
 Early in M0/M1, also choose the station data source and confirm the GoatCounter items marked **[verify in M1]**.
 

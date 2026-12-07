@@ -216,7 +216,7 @@ Four sheets in one spreadsheet — `cafes`, `chains`, `methods`, `stations` — 
 | `moved_to` | `id` of the new entry when `moved` |
 | `chain_id` | → `chains.id`; empty for independent cafes |
 | `cafe_url`, `social_url` | Optional |
-| `internal_note` | Not shown on the site, but public in the CSV and repo (decided 2026-11-27). Write only what may be public. |
+| `internal_note` | Not shown on the site. Kept in the admin-only table `cafe_notes` (since §20 #5). |
 
 **`chains`** — one row per chain
 
@@ -265,7 +265,7 @@ Station source chosen in M1: OSM, MLIT 国土数値情報, or ekidata.jp, after 
 
 ## 11. Technical approach
 
-- **Build:** spreadsheet → four CSVs → static site generator → free static hosting on a subdomain of the founder's personal domain.
+- **Build:** four tables in Supabase → Astro pages rendered on request by a Cloudflare Worker → the founder's subdomain `espresso-japan.juha.dev` (changed in v0.7, §20 #5).
 - **Light PWA:** web manifest for "add to home screen". The service worker is **network first**: it serves cached pages only when offline.
 - **Analytics:** **GoatCounter** (cookie-less), because it records custom events, used by F6 and directions clicks **[verify in M1]**.
   - Founder's own browser excluded with GoatCounter's opt-out.
@@ -403,5 +403,7 @@ Also fixed: §9 and §11 now say four sheets; goals renumbered (G1–G3).
 | 3 | Location is asked for only when "Near me" is tapped, not on the first visit. (2026-12-04, plan 04-ui) | §8 F1 and F8: the list starts sorted by station; a denied or failed location keeps it that way with a note. §8 F10: map height and desktop layout follow 04-ui. |
 
 | 4 | Browsing stays open; signing in with Google is needed only to save cafes (My list) and to send a cafe or a correction. Each person can add, edit and delete only their own; only an admin accepts submissions. Cafe data stays in CSV. (2026-12-04, [ADR-0008](adr/0008-supabase-auth-and-user-data.md), [plan 05](plans/05-accounts.md)) | §7: SC-07 to SC-09 added. F5 moves from the Google Form to signed-in submissions. §11: a hosted database for user data only. |
+
+| 5 | Cafe data moves from CSV into the database, and the site moves to Cloudflare on the founder's own subdomain, rendering pages when they are visited. (2026-12-07, [ADR-0009](adr/0009-cafe-data-in-supabase-on-cloudflare.md), [plan 06](plans/06-cafes-in-db.md)) | §9: the four sheets are database tables with the same columns. §11: hosting and build. Decision 4's "cafe data stays in CSV" no longer holds. |
 
 Unchanged: the founder still reviews correction-form submissions (F5) and runs the M0 tests (§14).

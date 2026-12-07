@@ -1,12 +1,12 @@
 // Done when — UI (docs/plans/04-ui.md §4): what the built pages and their styles contain.
-// Reads dist/, so run `npm run build` first (`npm run check`). The look in a real browser
+// Reads the pages saved by tests/support/global-setup.ts. The look in a real browser
 // (first screen, split view, highlight) is checked in the preview as well.
 
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { page } from './helpers.ts';
 
-const page = (p: string) => readFileSync(join(process.cwd(), 'dist', p), 'utf8');
 const src = (p: string) => readFileSync(join(process.cwd(), p), 'utf8');
 const listPage = src('src/pages/[lang]/index.astro');
 

@@ -1,11 +1,11 @@
 // A small index of the listed cafes, embedded as JSON in the account pages
 // (My list, submit), so the browser can show names, status and links for saved
-// cafe ids without another request. Built from the same CSVs as the list page.
+// cafe ids without another request. Built from the same data as the list page.
 
 import type { Lang } from './codes.ts';
 import { STATUS_SHORT, type EspressoStatus } from './icons.ts';
 import { withBase } from './lang.ts';
-import { loadSiteData } from './load-data.ts';
+import type { SiteData } from './load-data.ts';
 import { markerStatus } from './map.ts';
 
 export interface CafeIndexEntry {
@@ -17,8 +17,7 @@ export interface CafeIndexEntry {
   href: string;
 }
 
-export function cafeIndex(lang: Lang, base: string): CafeIndexEntry[] {
-  const { cafes, stations } = loadSiteData();
+export function cafeIndex({ cafes, stations }: SiteData, lang: Lang, base: string): CafeIndexEntry[] {
   const stationName = new Map(stations.map((s) => [s.id, s.name[lang]]));
   return cafes
     .filter((c) => c.status === 'active')

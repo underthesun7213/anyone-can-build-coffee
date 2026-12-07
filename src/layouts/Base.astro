@@ -4,7 +4,6 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import type { Lang } from '../lib/codes.ts';
 import { langPath, LANG_STORAGE_KEY, withBase } from '../lib/lang.ts';
-import { loadSiteData } from '../lib/load-data.ts';
 import { t } from '../i18n/strings.ts';
 
 interface Props {
@@ -14,12 +13,13 @@ interface Props {
   rest: string;
   /** Full-width main area (the list page's list + map split). */
   wide?: boolean;
+  /** Latest checked date of the cafe data, on pages that read it. */
+  lastUpdated?: string;
 }
 
-const { lang, title, rest, wide = false } = Astro.props;
+const { lang, title, rest, wide = false, lastUpdated } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const other: Lang = lang === 'en' ? 'ja' : 'en';
-const { lastUpdated } = loadSiteData();
 ---
 <!doctype html>
 <html lang={lang}>
@@ -46,7 +46,7 @@ const { lastUpdated } = loadSiteData();
       <slot />
     </main>
     <footer class="site-footer">
-      <p>{t(lang, 'dataUpdated', { date: lastUpdated })}</p>
+      {lastUpdated && <p>{t(lang, 'dataUpdated', { date: lastUpdated })}</p>}
       <p><a href={withBase(base, `${lang}/about/`)}>{t(lang, 'navAbout')}</a></p>
     </footer>
     <script is:inline define:vars={{ key: LANG_STORAGE_KEY, lang }}>

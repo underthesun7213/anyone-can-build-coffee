@@ -1,11 +1,11 @@
 # Build report
 
 - Status: draft, as of 2026-12-04 · Compiles the PRD, plans, design doc, tests and tracker into one view
-- Live site: <https://underthesun7213.github.io/anyone-can-build-coffee/> (shows `main`; see "In review" below)
+- Live site: <https://espresso-japan.juha.dev> (Cloudflare Workers, after the setup in [plan 06 §6](plans/06-cafes-in-db.md); the old GitHub Pages address redirects there)
 
 ## 1. The product in one paragraph
 
-A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae (Harajuku). It answers one question first: does this cafe make espresso on a machine, and is it semi-automatic or fully automatic? Every fact links to its source and shows when it was checked. It's a static Astro site on GitHub Pages, built from four CSV sheets that are validated before every build ([design doc](design-doc/README.md)).
+A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae (Harajuku). It answers one question first: does this cafe make espresso on a machine, and is it semi-automatic or fully automatic? Every fact links to its source and shows when it was checked. It's an Astro site on Cloudflare Workers that reads four Supabase tables when a page is visited; the data rules are database constraints ([design doc](design-doc/README.md)).
 
 ## 2. How it was made
 
@@ -16,7 +16,7 @@ A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae 
 | Design | Stack and data checks, 7 ADRs, design system | [design-doc/](design-doc/README.md) |
 | Build | One plan per piece of work, each with "Done when" lines from the founder's answers | [plans/](plans/) |
 | Test | Each "Done when" line has an automated test; CI runs validation, build and tests on every PR | [design-doc §4](design-doc/README.md#4-testing) |
-| Release | `main` deploys to GitHub Pages | [design-doc §5](design-doc/README.md#5-deployment) |
+| Release | `main` is built and deployed by Cloudflare; cafe data changes need no deploy | [design-doc §5](design-doc/README.md#5-deployment) |
 | Log | Decisions and weekly journal | [tracker.md](tracker.md) |
 
 ## 3. Feature list

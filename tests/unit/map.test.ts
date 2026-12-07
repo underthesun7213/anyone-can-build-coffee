@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildSiteData } from '../../src/lib/load-data.ts';
-import { readTables } from '../../src/lib/tables.ts';
+import { readFixture } from '../support/fake-supabase.ts';
 import { ICON_NAME } from '../../src/lib/icons.ts';
 import {
   ATTRIBUTION,
@@ -21,9 +21,9 @@ import {
   wheelAction,
 } from '../../src/lib/map.ts';
 
-const data = buildSiteData(readTables().tables);
+const data = buildSiteData(readFixture() as never);
 const listed = data.cafes.filter((c) => c.status === 'active');
-const points = mapPoints(listed, 'en', (c) => `/anyone-can-build-coffee/en/cafe/${c.id}/`);
+const points = mapPoints(listed, 'en', (c) => `/en/cafe/${c.id}/`);
 
 describe('map markers', () => {
   it("draws markers whose colour and icon match the cafe's espresso badge", () => {
@@ -48,9 +48,9 @@ describe('map markers', () => {
     expect(en).toContain(`badge-${p.status}`);
     expect(en).toContain(`href="${p.href}"`);
     expect(en).toContain('hreflang="en"');
-    const jaPoint = mapPoints(listed, 'ja', (c) => `/anyone-can-build-coffee/ja/cafe/${c.id}/`)[0];
+    const jaPoint = mapPoints(listed, 'ja', (c) => `/ja/cafe/${c.id}/`)[0];
     const ja = popupHtml(jaPoint, 'ja', '詳しく見る');
-    expect(ja).toContain('/anyone-can-build-coffee/ja/cafe/');
+    expect(ja).toContain('/ja/cafe/');
     expect(ja).toContain('詳しく見る');
   });
 

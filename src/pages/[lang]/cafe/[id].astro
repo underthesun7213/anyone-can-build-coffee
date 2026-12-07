@@ -3,24 +3,25 @@
 // then directions, how they brew, and where they are.
 import Base from '../../../layouts/Base.astro';
 import MethodList from '../../../components/MethodList.astro';
-import { LANGS, METHOD_LABELS, SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
-import { espressoMethods, loadSiteData, otherMethods } from '../../../lib/load-data.ts';
-import { withBase } from '../../../lib/lang.ts';
-import { isWebUrl } from '../../../lib/validate.ts';
+import { METHOD_LABELS, SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
+import { espressoMethods, otherMethods } from '../../../lib/load-data.ts';
+import { getSiteData } from '../../../lib/site-data.ts';
+import { langParam, withBase } from '../../../lib/lang.ts';
+import { isWebUrl } from '../../../lib/url.ts';
 import { markerStatus } from '../../../lib/map.ts';
 import { formatDate } from '../../../lib/list.ts';
 import { iconSvg } from '../../../lib/icons.ts';
 import { t } from '../../../i18n/strings.ts';
 
-export function getStaticPaths() {
-  const { cafes } = loadSiteData();
-  return LANGS.flatMap((lang) => cafes.map((cafe) => ({ params: { lang, id: cafe.id } })));
-}
-
-const lang = Astro.params.lang as Lang;
+// Rendered on each request from the database (ADR-0009). An unknown id is a 404 (plan 06 Done when 5).
+const lang = langParam(Astro.params.lang);
+if (!lang) return Astro.rewrite('/404/');
 const base = import.meta.env.BASE_URL;
-const { cafes, chains, stations } = loadSiteData();
-const cafe = cafes.find((c) => c.id === Astro.params.id)!;
+const { cafes, chains, stations, lastUpdated } = await getSiteData();
+const found = cafes.find((c) => c.id === Astro.params.id);
+if (!found) return Astro.rewrite('/404/');
+const cafe = found;
+Astro.response.headers.set('Cache-Control', 'public, max-age=60');
 const station = stations.find((s) => s.id === cafe.stationId);
 const chain = cafe.chainId ? chains.find((c) => c.id === cafe.chainId) : undefined;
 const other: Lang = lang === 'en' ? 'ja' : 'en';
@@ -34,7 +35,7 @@ const sourceLine = lead
   ? t(lang, 'sourceChecked', { source: SOURCE_LABELS[lead.source][lang], date: formatDate(lead.checkedAt, lang) })
   : '';
 ---
-<Base lang={lang} title={cafe.name[lang]} rest={`cafe/${cafe.id}/`}>
+<Base lang={lang} title={cafe.name[lang]} rest={`cafe/${cafe.id}/`} lastUpdated={lastUpdated}>
   <p class="back-row"><a class="tap back" href={withBase(base, `${lang}/`)}>← {t(lang, 'backToList')}</a></p>
 
   <h1>{cafe.name[lang]}</h1>

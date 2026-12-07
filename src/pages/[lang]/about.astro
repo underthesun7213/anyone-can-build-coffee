@@ -7,6 +7,9 @@ import { LANGS, type Lang } from '../../lib/codes.ts';
 import { withBase } from '../../lib/lang.ts';
 import { t } from '../../i18n/strings.ts';
 
+// No cafe data on this page, so it is built once (ADR-0009).
+export const prerender = true;
+
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
 }
@@ -31,7 +34,7 @@ const updated = '2026-12-06';
         <ul>
           <li><strong>Your location</strong> is used only inside your browser, when you tap "Near me", to sort the list. It is never sent to us.</li>
           <li><strong>The map</strong> loads its images from OpenStreetMap's servers, which see your IP address like any website you visit.</li>
-          <li><strong>Hosting:</strong> the site is served by GitHub Pages, which keeps its own server logs.</li>
+          <li><strong>Hosting:</strong> the site is served by Cloudflare, which keeps its own server logs. The cafe data is read from Supabase (Tokyo region); that request comes from Cloudflare, not from your browser.</li>
           <li><strong>Your language choice</strong> is kept in your browser (localStorage) so the site opens in the same language next time.</li>
         </ul>
 
@@ -65,7 +68,7 @@ const updated = '2026-12-06';
         <ul>
           <li><strong>位置情報</strong>は「近い順」を押したときに、ブラウザの中だけで一覧の並べ替えに使います。運営者には送られません。</li>
           <li><strong>地図</strong>の画像は OpenStreetMap のサーバーから読み込まれ、通常のウェブサイトと同様に IP アドレスが相手に伝わります。</li>
-          <li><strong>ホスティング</strong>は GitHub Pages で、GitHub がサーバーログを保存します。</li>
+          <li><strong>ホスティング</strong>は Cloudflare で、Cloudflare がサーバーログを保存します。カフェのデータは Supabase（東京リージョン）から読み込みますが、その通信は Cloudflare から行われ、あなたのブラウザからではありません。</li>
           <li><strong>表示言語</strong>は次回も同じ言語で開くよう、ブラウザ（localStorage）に保存します。</li>
         </ul>
 

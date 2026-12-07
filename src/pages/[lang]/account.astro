@@ -5,6 +5,9 @@ import Base from '../../layouts/Base.astro';
 import { LANGS, type Lang } from '../../lib/codes.ts';
 import { t } from '../../i18n/strings.ts';
 
+// No cafe data on this page, so it is built once (ADR-0009).
+export const prerender = true;
+
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
 }

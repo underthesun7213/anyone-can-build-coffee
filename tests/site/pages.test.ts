@@ -1,22 +1,12 @@
 // Done when — Languages, Pages and the 404 (docs/plans/01-skeleton.md §3).
-// These read the built site in dist/, so run `npm run build` first (`npm run check` does both).
+// These read the pages saved by tests/support/global-setup.ts (the Worker against the sample data).
 
-import { beforeAll, describe, expect, it } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { readTables } from '../../src/lib/tables.ts';
+import { describe, expect, it } from 'vitest';
+import { fixture, page, statusOf } from './helpers.ts';
 
-const DIST = join(process.cwd(), 'dist');
-const BASE = '/anyone-can-build-coffee';
-const page = (path: string) => readFileSync(join(DIST, path), 'utf8');
+const BASE = '';
 const cafeIdsIn = (html: string) => [...html.matchAll(/data-cafe-id="([^"]+)"/g)].map((m) => m[1]);
 const methodsIn = (html: string) => [...html.matchAll(/data-method="([^"]+)"/g)].map((m) => m[1]);
-
-beforeAll(() => {
-  if (!existsSync(join(DIST, 'en', 'index.html'))) {
-    throw new Error('dist/ is missing. Run `npm run build` before these tests (or `npm run check`).');
-  }
-});
 
 describe('languages and addresses', () => {
   it('lists the same cafes on /en/ and /ja/, with page text in that language', () => {
@@ -60,9 +50,8 @@ describe('pages', () => {
   });
 
   it("shows a chain store's chain methods", () => {
-    const { tables } = readTables();
     for (const [store, chain] of [['sample-tullys-shibuya', 'tullys'], ['sample-doutor-harajuku', 'doutor']]) {
-      const expected = tables.methods.filter((m) => m.chain_id === chain).map((m) => m.method).sort();
+      const expected = fixture.methods.filter((m) => m.chain_id === chain).map((m) => String(m.method)).sort();
       const html = page(`en/cafe/${store}/index.html`);
       expect(methodsIn(html).sort()).toEqual(expected);
       expect(html).toContain(`data-chain-id="${chain}"`);
@@ -71,11 +60,25 @@ describe('pages', () => {
 });
 
 describe('not found', () => {
-  it('shows a 404 in both languages with a link to the list', () => {
+  it('answers 404 for an unknown cafe or language, in both languages with a link to the list', () => {
+    expect(statusOf('/en/cafe/no-such-cafe/')).toBe(404);
+    expect(statusOf('/xx/')).toBe(404);
+    expect(page('en/cafe/no-such-cafe/index.html')).toContain('Page not found');
     const html = page('404.html');
     expect(html).toContain('Page not found');
     expect(html).toContain('ページが見つかりません');
     expect(html).toContain(`href="${BASE}/en/"`);
     expect(html).toContain(`href="${BASE}/ja/"`);
+  });
+});
+
+describe('old address', () => {
+  it('sends GitHub Pages visitors to the same page on the new subdomain (plan 06 Done when 7)', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const file of ['index.html', '404.html']) {
+      const html = readFileSync(`github-pages-redirect/${file}`, 'utf8');
+      expect(html).toContain(String.raw`location.pathname.replace(/^\/anyone-can-build-coffee/, '')`);
+      expect(html).toContain("location.replace('https://espresso-japan.juha.dev' + rest");
+    }
   });
 });

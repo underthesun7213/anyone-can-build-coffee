@@ -34,6 +34,12 @@ Three lines for each plan: what the change does · one decision that was mine, n
 - **My decision:**
 - **What I did not expect:**
 
+## 06-cafes-in-db
+
+- **What it does:** cafe data moved from four CSV files into Supabase tables, with the data rules as database constraints, and the site moved from GitHub Pages to Cloudflare Workers at espresso-japan.juha.dev. Pages read the tables when they are visited, so an admin's change shows within about a minute with no deploy. The old address redirects to the new one. The first real data is in: 5 independent cafes and 19 chain stores around the three stations.
+- **My decision:**
+- **What I did not expect:**
+
 ## Journal
 
 One entry a week, in my own words: what I did, what I decided, what I'm stuck on.

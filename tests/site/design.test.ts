@@ -1,13 +1,13 @@
 // Done when — design basics (docs/plans/02-design.md §3). The badge and card
-// tests read the built site in dist/, so run `npm run build` first (`npm run check`).
+// tests read the pages saved by tests/support/global-setup.ts.
 
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { page } from './helpers.ts';
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
-const page = (p: string) => read(join('dist', p));
 const tokensCss = read('src/styles/tokens.css');
 const [lightCss, darkCss = ''] = tokensCss.split('@media (prefers-color-scheme: dark)');
 const colourTokens = (css: string) => [...css.matchAll(/--([a-z-]+):\s*#[0-9a-fA-F]{3,8}\s*;/g)].map((m) => m[1]);
@@ -104,7 +104,7 @@ describe('phone and language', () => {
       expect(cards.length).toBeGreaterThan(0);
       for (const [, tag, id, href] of cards) {
         expect(tag).toBe('a');
-        expect(href).toBe(`/anyone-can-build-coffee/${lang}/cafe/${id}/`);
+        expect(href).toBe(`/${lang}/cafe/${id}/`);
       }
     }
   });

@@ -2,19 +2,20 @@
 // Send a new cafe or a correction (plan 05-accounts, Done when 5). One form for both kinds.
 // Needs sign-in; the checks are in src/lib/submission.ts and again in the database.
 import Base from '../../layouts/Base.astro';
-import { LANGS, METHOD_LABELS, type Lang } from '../../lib/codes.ts';
+import { METHOD_LABELS } from '../../lib/codes.ts';
 import { cafeIndex } from '../../lib/cafe-index.ts';
+import { getSiteData } from '../../lib/site-data.ts';
+import { langParam } from '../../lib/lang.ts';
 import { jsonForScript } from '../../lib/map.ts';
 import { LIMITS } from '../../lib/submission.ts';
 import { t } from '../../i18n/strings.ts';
 
-export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
-}
-
-const lang = Astro.params.lang as Lang;
+// Rendered on each request: it embeds the current cafe index (ADR-0009).
+const lang = langParam(Astro.params.lang);
+if (!lang) return Astro.rewrite('/404/');
+const siteData = await getSiteData();
 const base = import.meta.env.BASE_URL;
-const cafes = cafeIndex(lang, base);
+const cafes = cafeIndex(siteData, lang, base);
 ---
 <Base lang={lang} title={t(lang, 'submitTitle')} rest="submit/">
   <div class="submit" data-submit data-state="loading">

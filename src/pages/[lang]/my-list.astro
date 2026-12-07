@@ -1,16 +1,16 @@
 ---
 // My list (plan 05-accounts, Done when 3): the signed-in person's saved cafes.
 import Base from '../../layouts/Base.astro';
-import { LANGS, type Lang } from '../../lib/codes.ts';
 import { cafeIndex } from '../../lib/cafe-index.ts';
+import { getSiteData } from '../../lib/site-data.ts';
+import { langParam } from '../../lib/lang.ts';
 import { jsonForScript } from '../../lib/map.ts';
 import { t } from '../../i18n/strings.ts';
 
-export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
-}
-
-const lang = Astro.params.lang as Lang;
+// Rendered on each request: it embeds the current cafe index (ADR-0009).
+const lang = langParam(Astro.params.lang);
+if (!lang) return Astro.rewrite('/404/');
+const siteData = await getSiteData();
 const base = import.meta.env.BASE_URL;
 ---
 <Base lang={lang} title={t(lang, 'myListTitle')} rest="my-list/">
@@ -26,7 +26,7 @@ const base = import.meta.env.BASE_URL;
     <p class="notice-box error" data-error hidden role="alert"></p>
     <ol class="saved" data-saved data-when="list" hidden></ol>
   </div>
-  <script type="application/json" id="cafe-index" set:html={jsonForScript(cafeIndex(lang, base))} />
+  <script type="application/json" id="cafe-index" set:html={jsonForScript(cafeIndex(siteData, lang, base))} />
 </Base>
 
 <script>

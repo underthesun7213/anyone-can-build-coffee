@@ -3,10 +3,8 @@
 
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { readTables } from '../../src/lib/tables.ts';
+import { fixture, page } from './helpers.ts';
 
-const page = (p: string) => readFileSync(join(process.cwd(), 'dist', p), 'utf8');
 const cardIds = (html: string) => [...html.matchAll(/class="cafe-card"[^>]*data-cafe-id="([^"]+)"/g)].map((m) => m[1]);
 const mapData = (html: string) =>
   JSON.parse(html.match(/<script type="application\/json" id="map-data">([\s\S]*?)<\/script>/)![1]) as Array<{
@@ -17,7 +15,7 @@ const mapData = (html: string) =>
 
 describe('map on the list page', () => {
   it('has one marker point per listed cafe, at its coordinates', () => {
-    const byId = new Map(readTables().tables.cafes.map((c) => [c.id, c]));
+    const byId = new Map(fixture.cafes.map((c) => [String(c.id), c]));
     for (const lang of ['en', 'ja']) {
       const html = page(`${lang}/index.html`);
       const points = mapData(html);

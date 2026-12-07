@@ -1,15 +1,12 @@
 // Done when 1, 2, 3, 8 and 9 (docs/plans/05-accounts.md): what the built pages and the
-// repository contain. Reads dist/, so run `npm run build` first (`npm run check`).
+// repository contain. Reads the pages saved by tests/support/global-setup.ts.
 // The database rules themselves are tested in tests/db (local Supabase).
 
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-const DIST = join(process.cwd(), 'dist');
-const page = (p: string) => readFileSync(join(DIST, p), 'utf8');
-const asset = (src: string) => readFileSync(join(DIST, src.replace('/anyone-can-build-coffee/', '')), 'utf8');
+import { asset, CLIENT, page, SITE, statusOf } from './helpers.ts';
 
 /** Every script a page loads up front: its <script src> files and their static imports. */
 function staticScripts(html: string): string[] {
@@ -43,13 +40,14 @@ describe('account pages', () => {
   it('exist in both languages, with My list and sign-in in every header and About in every footer', () => {
     for (const lang of ['en', 'ja']) {
       for (const p of ['account', 'my-list', 'submit', 'about']) {
-        expect(existsSync(join(DIST, lang, p, 'index.html')), `${lang}/${p}`).toBe(true);
+        expect(statusOf(`/${lang}/${p}/`), `${lang}/${p}`).toBe(200);
+        expect(existsSync(join(SITE, lang, p, 'index.html'))).toBe(true);
       }
       for (const p of ['index.html', 'cafe/sample-roastery/index.html', 'about/index.html']) {
         const html = page(`${lang}/${p}`);
-        expect(html).toContain(`href="/anyone-can-build-coffee/${lang}/my-list/"`);
-        expect(html).toMatch(new RegExp(`href="/anyone-can-build-coffee/${lang}/account/"[^>]*data-account-link`));
-        expect(html).toContain(`href="/anyone-can-build-coffee/${lang}/about/"`);
+        expect(html).toContain(`href="/${lang}/my-list/"`);
+        expect(html).toMatch(new RegExp(`href="/${lang}/account/"[^>]*data-account-link`));
+        expect(html).toContain(`href="/${lang}/about/"`);
       }
     }
   });
@@ -60,7 +58,7 @@ describe('account pages', () => {
     const cafe = page('en/cafe/sample-roastery/index.html');
     expect(cafe).toMatch(/<button[^>]*data-save-cafe="sample-roastery"[^>]*hidden/);
     expect(cafe).toContain('data-save-sign-in');
-    expect(cafe).toContain('href="/anyone-can-build-coffee/en/submit/?cafe=sample-roastery"');
+    expect(cafe).toContain('href="/en/submit/?cafe=sample-roastery"');
     const submit = page('en/submit/index.html');
     expect(submit).toMatch(/name="kind" value="new_cafe"/);
     expect(submit).toMatch(/name="kind" value="correction"/);
@@ -90,12 +88,13 @@ describe('secrets', () => {
       expect(text, f).not.toMatch(/eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\./); // a JWT (anon or service role key)
       expect(text, f).not.toMatch(/sb_(secret|publishable)_[A-Za-z0-9_-]{10,}/);
     }
-    const builtJs = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.js'));
-    for (const f of builtJs) expect(readFileSync(join(DIST, '_astro', f), 'utf8'), f).not.toMatch(/service_role|sb_secret_/);
+    const builtJs = readdirSync(join(CLIENT, '_astro')).filter((f) => f.endsWith('.js'));
+    for (const f of builtJs) expect(readFileSync(join(CLIENT, '_astro', f), 'utf8'), f).not.toMatch(/service_role|sb_secret_[A-Za-z0-9_-]{10,}/);
     // The browser client reads only the two PUBLIC_ values.
     const client = readFileSync('src/lib/supabase.ts', 'utf8');
     expect(client).toContain('import.meta.env.PUBLIC_SUPABASE_URL');
     expect(client).toContain('import.meta.env.PUBLIC_SUPABASE_ANON_KEY');
-    expect(readFileSync('.github/workflows/deploy.yml', 'utf8')).toMatch(/PUBLIC_SUPABASE_ANON_KEY:\s*\$\{\{\s*secrets\.PUBLIC_SUPABASE_ANON_KEY\s*\}\}/);
+    // They are set as build variables in Cloudflare (ADR-0009), never written in the Worker config.
+    expect(readFileSync('wrangler.jsonc', 'utf8')).not.toMatch(/SUPABASE|"vars"/);
   });
 });

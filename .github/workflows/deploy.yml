@@ -1,11 +1,13 @@
-name: deploy
+name: redirect-old-address
 
-# Push to main, or run by hand: the same checks as ci, then publish to GitHub Pages
-# (ADR-0006). If validation, the build or a test fails, the deploy job never runs
-# and the live site stays as it was.
+# The site itself is built and deployed by Cloudflare from this repository
+# (Workers Builds, ADR-0009). GitHub Pages only keeps the old address
+# (underthesun7213.github.io/anyone-can-build-coffee/...) sending people to the
+# same page on espresso-japan.juha.dev (plan 06 Done when 7).
 on:
   push:
     branches: [main]
+    paths: [github-pages-redirect/**, .github/workflows/deploy.yml]
   workflow_dispatch:
 
 permissions:
@@ -18,36 +20,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Validate data
-        run: npm run validate
-      - name: Build
-        run: npx astro build
-        env:
-          # Public by design (RLS guards the data, ADR-0008). Set in the repository's
-          # Actions secrets. Without them the site builds with sign-in turned off.
-          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
-          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
-      - name: Test
-        run: npm test
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github-pages-redirect
       - id: deployment
         uses: actions/deploy-pages@v4

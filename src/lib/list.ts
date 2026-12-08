@@ -30,7 +30,7 @@ export function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(1)} km`;
 }
 
-export type EspressoFilter = 'all' | 'any' | 'semi';
+export type EspressoFilter = 'all' | 'yes';
 
 export interface FilterRow {
   status: EspressoStatus;
@@ -38,12 +38,11 @@ export interface FilterRow {
 }
 
 /**
- * Espresso filter: all cafes, any espresso machine, or semi-automatic only.
+ * Espresso filter (plan 08): all cafes, or only cafes with an espresso machine.
  * Method chips: the cafe must have every chosen method.
  */
 export function matchesFilter(row: FilterRow, espresso: EspressoFilter, methods: string[]): boolean {
-  if (espresso === 'any' && row.status === 'espresso_none') return false;
-  if (espresso === 'semi' && row.status !== 'espresso_semi') return false;
+  if (espresso === 'yes' && row.status !== 'espresso_machine') return false;
   return methods.every((m) => row.methods.includes(m));
 }
 

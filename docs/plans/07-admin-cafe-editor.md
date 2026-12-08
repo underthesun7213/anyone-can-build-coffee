@@ -50,6 +50,7 @@ Status: draft, waiting for the founder Â· Follows [plan 06](06-cafes-in-db.md) Â
 1. When an admin opens a cafe page, they see "Edit". Anyone else sees no edit link, and the form page shows "Admins only" with nothing loaded.
 2. When an admin taps "Apply in editor" on a correction, the form opens with that cafe's current values and the submission's text shown beside it. Saving updates the live page within 2 minutes and marks the submission accepted with the admin's note.
 3. When an admin starts from a new-cafe submission, the form has the name and location filled in. Saving adds the cafe, and it appears on the list.
+3a. The status picker offers the plan 08 codes: espresso machine (type not known), semi-automatic, fully automatic, no espresso machine.
 4. When the form has a bad value (missing name, coordinates outside Japan, a non-http link, "no machine" together with a machine), it says which field before sending. If it is sent anyway, the database refuses it and nothing is half saved (tested).
 5. When someone who isn't an admin calls `admin_save_cafe`, nothing changes (tested).
 6. When an admin opens the account page, cafes with no espresso status are listed with a link to edit each.

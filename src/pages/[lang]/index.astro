@@ -117,8 +117,7 @@ const headlineEm = t(lang, 'headlineEm');
         <legend>{t(lang, 'espressoSetup')}</legend>
         <div class="segmented">
           <label><input type="radio" name="espresso" value="all" checked /><span>{t(lang, 'filterAll')}</span></label>
-          <label><input type="radio" name="espresso" value="any" /><span>{t(lang, 'filterAny')}</span></label>
-          <label><input type="radio" name="espresso" value="semi" /><span>{t(lang, 'filterSemi')}</span></label>
+          <label><input type="radio" name="espresso" value="yes" /><span>{t(lang, 'filterYes')}</span></label>
         </div>
       </fieldset>
       {filterMethods.length > 0 && (
@@ -305,9 +304,9 @@ const headlineEm = t(lang, 'headlineEm');
     cursor: pointer;
   }
   .check-chips input:checked + span {
-    background: var(--status-semi-bg);
-    border-color: var(--status-semi-bg);
-    color: var(--status-semi-text);
+    background: var(--status-machine-bg);
+    border-color: var(--status-machine-bg);
+    color: var(--status-machine-text);
   }
   .segmented input:focus-visible + span,
   .check-chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }

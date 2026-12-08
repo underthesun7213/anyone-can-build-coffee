@@ -1,16 +1,18 @@
 # PRD — Coffee brewing finder, Japan (working name)
 
-Status: Draft v0.7 · Date: 2026-12-04 · Owner: founder (solo, hobby) · Previous versions: [docs/prd/](prd/) (v0.1–v0.6) · Council reviews: [docs/reviews/](reviews/)
+Status: Draft v0.8 · Date: 2026-12-08 · Owner: founder (solo, hobby) · Previous versions: [docs/prd/](prd/) (v0.1–v0.6) · Council reviews: [docs/reviews/](reviews/)
 
+> v0.8 makes "is there an espresso machine?" the main question; semi- and fully automatic become a detail (§21, [plan 08](plans/08-espresso-machine-or-not.md)).
+>
 > v0.7 removes the founder's own checking work (§20): there is no in-person `visit` source and no monthly accuracy re-check. Every fact needs a link. It also asks for location only when "Near me" is tapped (§8 F1). Everything else is unchanged from v0.6, whose decisions on the v0.5 reviews are kept in §19. Items marked **[verify in M1]** depend on a tool's behaviour that hasn't been checked yet.
 
 ---
 
 ## 1. Brief
 
-**One line.** Coffee people in Japan can find cafes that make espresso-based coffee on an espresso machine — semi-automatic or fully automatic — before they go.
+**One line.** Coffee people in Japan can find cafes where they can get espresso made on an espresso machine, before they go.
 
-**What it is.** A bilingual (English / Japanese) list of cafes, by distance or by station, plus a guide to the coffee chains found across Japan. It answers one question first: *does this cafe make espresso on a machine, and is it semi-automatic or fully automatic?* It does not record machine brands or models. Other brewing methods (hand drip, siphon and so on) are recorded too, as secondary information. Every fact shows its source and when it was checked.
+**What it is.** A bilingual (English / Japanese) list of cafes, by distance or by station, plus a guide to the coffee chains found across Japan. It answers one question first: *can you get espresso made on an espresso machine here?* When a source says whether the machine is semi-automatic or fully automatic, the cafe page shows that too. It does not record machine brands or models. Other brewing methods (hand drip, siphon and so on) are recorded too, as secondary information. Every fact shows its source and when it was checked.
 
 **What it is not.** Not a review site, not a "we visited every cafe" guide, not a ratings, ordering, interior, dessert or photo guide.
 
@@ -32,7 +34,7 @@ Status: Draft v0.7 · Date: 2026-12-04 · Owner: founder (solo, hobby) · Previo
   - That people would use this site. Nobody asked for a list or a site, so the "unprompted requests" count in §14 is still 0.
   - How much it hurts. Nobody rated the pain, and Reddit answers don't replace the interviews.
   - The people who answered chose to answer, so they are not a fair sample.
-- **What people asked about:** whether a place serves espresso at all, and which chains do (Starbucks came up most). Nobody in the post or the 9 threads chose a cafe by semi- vs fully automatic machine. This supports making "espresso machine or not" the main question (§5; to be decided in plan 08).
+- **What people asked about:** whether a place serves espresso at all, and which chains do (Starbucks came up most). Nobody in the post or the 9 threads chose a cafe by semi- vs fully automatic machine. So "espresso machine or not" became the main question (§5, §21).
 
 M0 (§14) decides whether to launch publicly and keep building.
 
@@ -46,7 +48,7 @@ Coffee people living in or visiting Japan who want espresso-based coffee made on
 
 **Goals (v1)**
 - G1. People outside the founder's circle use it to choose a cafe.
-- G2. Every listed cafe says whether it makes espresso on a machine, and whether that machine is semi-automatic or fully automatic, with a source and a date. Other brewing methods are added when found.
+- G2. Every listed cafe says whether you can get espresso made on an espresso machine there, with a source and a date. The machine type (semi-automatic or fully automatic) is added when a source names it. Other brewing methods are added when found.
 - G3. Every chain with a store in the launch area has a chain guide entry.
 
 **Non-goals (v1):** monetization · machine brands or models · store-by-store exceptions at chain stores · grades or "verified" labels · iced or seasonal menus · roast level · reviews, ratings, ordering · interiors, desserts · station pages for search.
@@ -59,8 +61,9 @@ A cafe can have several methods. Each method has a code, used in the data, filte
 
 | Group | Code | EN label | JA label |
 |---|---|---|---|
-| Espresso | `espresso_semi` | Semi-automatic espresso (incl. lever) | セミオート / レバー式エスプレッソ |
-| Espresso | `espresso_auto` | Fully automatic espresso | 全自動エスプレッソ |
+| Espresso | `espresso_machine` | Espresso machine (type not known) | エスプレッソマシンあり |
+| Espresso | `espresso_semi` | Espresso machine · semi-automatic (incl. lever) | エスプレッソマシンあり・セミオート / レバー式 |
+| Espresso | `espresso_auto` | Espresso machine · fully automatic | エスプレッソマシンあり・全自動 |
 | Espresso | `espresso_none` | No espresso machine (filter / drip) | エスプレッソマシンなし（フィルター / ドリップ） |
 | Hand-brewed | `hand_drip` | Hand drip / pour-over | ハンドドリップ |
 | Hand-brewed | `siphon` | Siphon | サイフォン |
@@ -69,10 +72,11 @@ A cafe can have several methods. Each method has a code, used in the data, filte
 | Machine-brewed | `batch_brew` | Drip machine / batch brew | マシンドリップ / バッチブリュー |
 | Pre-made | `premade` | Pre-made or packaged | 作り置き / パック |
 
-- **Priority:** the Espresso group is primary. Every listed cafe must have its espresso status recorded: `espresso_semi`, `espresso_auto` or `espresso_none`. For a chain store, the chain's status is its status (F9). The other groups are secondary: recorded when found, never required.
-- **What is recorded:** only the type (semi-automatic, fully automatic, or none). Brands and models are not recorded. 
+- **Priority:** the Espresso group is primary. Every listed cafe must have its espresso status recorded: `espresso_machine`, `espresso_semi`, `espresso_auto` or `espresso_none`. For a chain store, the chain's status is its status (F9). The other groups are secondary: recorded when found, never required.
+- **What is shown first (v0.8):** machine or no machine. The badge, the map colours and the filter use only that. `espresso_semi` and `espresso_auto` show as "Espresso machine", with the type as a detail line on the cafe page.
+- **What is recorded:** the type when a source names it (semi-automatic or fully automatic); otherwise `espresso_machine`. `espresso_machine` is never listed together with a known type. Brands and models are not recorded.
 - **Which status (decided 2026-11-27):** what counts is whether the cafe **serves espresso or an Americano**.
-  - Serves them, made on a semi-automatic machine → `espresso_semi`. Made on a fully automatic machine → `espresso_auto`.
+  - Serves them, made on an espresso machine → `espresso_machine`. If a source says the machine is semi-automatic → `espresso_semi`; fully automatic → `espresso_auto`.
   - Does not serve them → `espresso_none`. This applies even if it sells lattes or other milk drinks made with espresso. Mention those in the chain note or cafe note.
 - **Examples:**
   - Tully's Coffee is `espresso_semi`.
@@ -119,7 +123,7 @@ Every route starts with a language prefix: `/en/` or `/ja/` (§10).
 
 **Global:** the header also links to the chain guide (SC-06).
 
-**List card (SC-01, SC-04):** cafe name, station and distance, the **espresso status first** (semi-automatic / fully automatic / no espresso machine), then up to 2 more method chips, and the chain name if it is a chain store.
+**List card (SC-01, SC-04):** cafe name, station and distance, the **espresso status first** (espresso machine / no espresso machine), then up to 2 more method chips, and the chain name if it is a chain store.
 
 ## 8. Feature rules
 
@@ -133,7 +137,7 @@ Every route starts with a language prefix: `/en/` or `/ja/` (§10).
 
 ### F2 — Filters
 - **All filters are off by default.**
-- **Espresso group** (choose one or neither): "Any espresso" (`espresso_semi` or `espresso_auto`) or "Hand-made espresso only" (`espresso_semi`). A cafe with both a semi-automatic and a fully automatic machine passes "Hand-made espresso only".
+- **Espresso** (v0.8): one choice, "Serves espresso". It keeps cafes with any machine code (`espresso_machine`, `espresso_semi`, `espresso_auto`). There is no semi-automatic-only filter.
 - **Hand-brewed group** (any number): Hand drip, Siphon, French press, AeroPress. Within the group, **OR**: the cafe needs at least one of the chosen methods.
 - A chain store is filtered by its chain's methods.
 - The Espresso group is shown first in the filter bar. Other groups sit behind "More methods".
@@ -183,7 +187,7 @@ See §10.
 - **SC-06 list:** chains sorted by number of stores in the launch area, then by name. Each row shows the chain's espresso status.
 - **Chain page:**
   - Name (EN / JA) and official website
-  - Espresso status: whether espresso-based drinks are made on a machine, and what kind
+  - Espresso status: whether you can get espresso made on a machine, and the machine type when a source names it
   - Other typical methods
   - A short note on what the chain is known for (e.g. drip-focused, food-focused)
   - Each fact with a source, link and date, as in §6
@@ -434,3 +438,11 @@ Also fixed: §9 and §11 now say four sheets; goals renumbered (G1–G3).
 | 5 | Cafe data moves from CSV into the database, and the site moves to Cloudflare on the founder's own subdomain, rendering pages when they are visited. (2026-12-07, [ADR-0009](adr/0009-cafe-data-in-supabase-on-cloudflare.md), [plan 06](plans/06-cafes-in-db.md)) | §9: the four sheets are database tables with the same columns. §11: hosting and build. Decision 4's "cafe data stays in CSV" no longer holds. |
 
 Unchanged: the founder still reviews correction-form submissions (F5) and runs the M0 tests (§14).
+
+## 21. Founder decisions in v0.8
+
+| # | Decision | What changed |
+|---|---|---|
+| 1 | The main question is "is there an espresso machine?", not semi- vs fully automatic. (2026-12-07/08, [plan 08](plans/08-espresso-machine-or-not.md); evidence in §2) | §1, §4 G2, §5: new code `espresso_machine`; semi and auto stay as a detail on the cafe page. §7 list card and F2: two states and one "Serves espresso" filter. F5: the form asks Yes / No / Not sure. |
+| 2 | "Yes" still means espresso or an Americano is on the menu; a latte alone doesn't count, so Doutor stays `espresso_none`. (2026-12-08) | §5 unchanged. |
+

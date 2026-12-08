@@ -98,7 +98,7 @@ describe('sizes', () => {
   it('takes its colours from the v0 look', () => {
     const tokens = src('src/styles/tokens.css');
     const light = tokens.slice(0, tokens.indexOf('@media'));
-    const v0 = { bg: '#f5f3ed', text: '#24251f', 'text-muted': '#66675f', border: '#d9d8ce', accent: '#b34b32', 'status-semi-bg': '#286149' };
+    const v0 = { bg: '#f5f3ed', text: '#24251f', 'text-muted': '#66675f', border: '#d9d8ce', accent: '#b34b32', 'status-machine-bg': '#286149' };
     for (const [token, hex] of Object.entries(v0)) expect(light, token).toMatch(new RegExp(`--${token}:\\s*${hex};`));
   });
 });

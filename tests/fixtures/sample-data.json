@@ -130,6 +130,23 @@
       "chain_id": "doutor",
       "cafe_url": "",
       "social_url": ""
+    },
+    {
+      "id": "sample-coffee-stand",
+      "name_en": "Sample Coffee Stand",
+      "name_ja": "サンプル コーヒースタンド",
+      "address_en": "3-3 Jingumae, Shibuya (sample)",
+      "address_ja": "渋谷区神宮前3-3（サンプル）",
+      "lat": 35.668,
+      "lng": 139.706,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": null,
+      "cafe_url": "https://example.com/",
+      "social_url": ""
     }
   ],
   "methods": [
@@ -242,6 +259,26 @@
       "source_url": "https://www.doutor.co.jp/dcs/taste/steam.html",
       "source_url_2": "",
       "checked_at": "2026-11-27"
+    },
+    {
+      "id": 12,
+      "cafe_id": "sample-coffee-stand",
+      "chain_id": null,
+      "method": "espresso_machine",
+      "source_type": "third_party",
+      "source_url": "https://example.com/menu",
+      "source_url_2": "",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "id": 13,
+      "cafe_id": "sample-coffee-stand",
+      "chain_id": null,
+      "method": "hand_drip",
+      "source_type": "third_party",
+      "source_url": "https://example.com/menu",
+      "source_url_2": "",
+      "checked_at": "2026-12-08"
     }
   ]
 }

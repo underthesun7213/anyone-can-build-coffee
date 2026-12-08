@@ -2,7 +2,6 @@
 // Send a new cafe or a correction (plan 05-accounts, Done when 5). One form for both kinds.
 // Needs sign-in; the checks are in src/lib/submission.ts and again in the database.
 import Base from '../../layouts/Base.astro';
-import { METHOD_LABELS } from '../../lib/codes.ts';
 import { cafeIndex } from '../../lib/cafe-index.ts';
 import { getSiteData } from '../../lib/site-data.ts';
 import { langParam } from '../../lib/lang.ts';
@@ -64,9 +63,8 @@ const cafes = cafeIndex(siteData, lang, base);
         <label for="f-espresso">{t(lang, 'fieldEspresso')}</label>
         <select id="f-espresso" name="espresso">
           <option value="">{t(lang, 'espressoUnknown')}</option>
-          <option value="espresso_semi">{METHOD_LABELS.espresso_semi[lang]}</option>
-          <option value="espresso_auto">{METHOD_LABELS.espresso_auto[lang]}</option>
-          <option value="espresso_none">{METHOD_LABELS.espresso_none[lang]}</option>
+          <option value="espresso_machine">{t(lang, 'espressoYes')}</option>
+          <option value="espresso_none">{t(lang, 'espressoNo')}</option>
         </select>
         <p class="field-error" data-error-for="espresso"></p>
       </div>

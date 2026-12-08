@@ -44,8 +44,7 @@
   transition: transform 0.15s;
 }
 /* Pins use solid --pin-* fills (changed by 04-ui): pale pill colours vanish on map tiles. */
-.map-marker.badge-espresso_semi { background: var(--pin-semi); }
-.map-marker.badge-espresso_auto { background: var(--pin-auto); }
+.map-marker.badge-espresso_machine { background: var(--pin-machine); }
 .map-marker.badge-espresso_none { background: var(--pin-none); }
 /* The cafe hovered or focused in the list. */
 .is-active .map-marker {
@@ -73,8 +72,7 @@
   font-size: var(--text-sm);
   font-weight: 700;
 }
-.map-popup .badge-espresso_semi { background: var(--status-semi-bg); color: var(--status-semi-text); }
-.map-popup .badge-espresso_auto { background: var(--status-auto-bg); color: var(--status-auto-text); }
+.map-popup .badge-espresso_machine { background: var(--status-machine-bg); color: var(--status-machine-text); }
 .map-popup .badge-espresso_none { background: var(--status-none-bg); color: var(--status-none-text); }
 .map-popup-link {
   display: inline-flex;

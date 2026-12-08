@@ -5,7 +5,8 @@
 export const SUBMISSION_KINDS = ['new_cafe', 'correction'] as const;
 export type SubmissionKind = (typeof SUBMISSION_KINDS)[number];
 
-export const ESPRESSO_VALUES = ['espresso_semi', 'espresso_auto', 'espresso_none'] as const;
+// The form offers machine / none / not sure (plan 08); semi and auto stay valid for older rows.
+export const ESPRESSO_VALUES = ['espresso_machine', 'espresso_semi', 'espresso_auto', 'espresso_none'] as const;
 
 export const LIMITS = { cafeName: 120, location: 200, details: 2000, sourceUrl: 500 } as const;
 

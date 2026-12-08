@@ -1,7 +1,7 @@
 // Done when 5 (docs/plans/05-accounts.md): the form's input checks match the database's.
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { checkSubmission, LIMITS, toSubmissionRow } from '../../src/lib/submission.ts';
+import { checkSubmission, ESPRESSO_VALUES, LIMITS, toSubmissionRow } from '../../src/lib/submission.ts';
 
 const ok = {
   kind: 'new_cafe',
@@ -61,7 +61,7 @@ describe('submission checks', () => {
     expect(sql).toContain(`char_length(details) <= ${LIMITS.details}`);
     expect(sql).toContain(`char_length(source_url) <= ${LIMITS.sourceUrl}`);
     expect(sql).toContain(`kind in ('new_cafe', 'correction')`);
-    expect(sql).toContain(`espresso in ('espresso_semi', 'espresso_auto', 'espresso_none')`);
+    expect(sql).toContain(`espresso in (${ESPRESSO_VALUES.map((v) => `'${v}'`).join(', ')})`);
     // Every table the site writes to has RLS on.
     for (const table of ['admins', 'saved_cafes', 'submissions']) {
       expect(sql).toContain(`alter table public.${table} enable row level security;`);

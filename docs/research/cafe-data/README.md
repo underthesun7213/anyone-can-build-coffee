@@ -55,10 +55,10 @@ Meikyoku Kissa Lion is `espresso_none` because the cafe's own hot and cold drink
 - **Meikyoku Kissa Lion (名曲喫茶ライオン):** `espresso_none`, from the cafe's own menu.
 
 **Excluded: status unknown** (the cafe serves espresso, but no page says what kind of machine)
-- **The Local:** Espresso and Americano are on its own menu. Brian's Coffee Spot (2017) mentions "the business end of the espresso machine" but no brand. Its other methods (V60/Kalita hand drip, "Quick Brew" bulk brew) are documented but were not recorded, because the cafe has no status.
-- **PELLS coffee & bar / PELLS coffee stand:** espresso drinks per a 2018 article, no machine named. Open status unclear; pells.jp failed with a TLS error.
-- **Valley Park Stand** (MIYASHITA PARK): Americano on the menu (rurubu, updated 2026-05). The page shows only "a coffee machine", unnamed.
-- **虎へび珈琲** (Shibuya PARCO 3F): espresso from ¥400 (fashionsnap, 2023). No machine named.
+- **The Local:** Espresso and Americano are on its own menu. Brian's Coffee Spot (2017) mentions "the business end of the espresso machine" but no brand. Its other methods (V60/Kalita hand drip, "Quick Brew" bulk brew) are documented but were not recorded, because the cafe has no status. **2026-12-08: still left out (open status unclear).** Its own site still shows the menu at 渋谷2-10-15, but its newest date is a 2022 copyright and it has no news posts. No Tabelog listing was found. Wanderlog shows "Temporarily Closed" at a different address (神宮前5-30-3 2F), with a newest review from January 2023.
+- **PELLS coffee & bar / PELLS coffee stand:** espresso drinks per a 2018 article, no machine named. Open status unclear; pells.jp failed with a TLS error. **2026-12-08: still left out (open status unclear).** pells.jp is now a parked domain, and pells.com redirects to a domain-for-sale page. No Tabelog listing and no page from 2023 or later were found.
+- **Valley Park Stand** (MIYASHITA PARK): Americano on the menu (rurubu, updated 2026-05). The page shows only "a coffee machine", unnamed. **Added 2026-12-08 as `espresso_machine`** (third_party, rurubu). Open per Tabelog, with visits up to 2026-11.
+- **虎へび珈琲** (Shibuya PARCO 3F): espresso from ¥400 (fashionsnap, 2023). No machine named. **Added 2026-12-08 as `espresso_machine`** (third_party, fashionsnap 2023). Open per Tabelog, with reviews up to 2026-12. PARCO announced a new Torahebi chocolate format (虎へび可可) for late March 2026. Whether it changed this shop is not known.
 - **Coffeebar cocoti (Double Tall):** no machine or menu found; the menu page returned 404.
 
 **Excluded: status unknown** (no espresso information at all, or the cafe is not coffee-focused)
@@ -83,7 +83,7 @@ Meikyoku Kissa Lion is `espresso_none` because the cafe's own hot and cold drink
 - **Gramercy Coffee** (南青山3-7-2): had a La Marzocco Linea PB, with paper drip, French press and AeroPress (Square Townsquare, 2015). Its domain gramercycoffee.jp no longer resolves, and no page from 2023 or later was found. **Please check whether it is still open.** If it is, it can be added as `espresso_semi`.
 
 **Excluded: status unknown**
-- **HIGUMA Doughnuts × Coffee Wrights:** Americano and espresso drinks on the menu; no machine named.
+- **HIGUMA Doughnuts × Coffee Wrights:** Americano and espresso drinks on the menu; no machine named. **Added 2026-12-08 as `espresso_machine`.** Source: third_party, middleclass.sg 2022, which lists an Americano at ¥470. It is still listed on coffee-wrights.jp, and Tabelog shows visits up to 2026-11. Coffee Wrights has 3 shops, but HIGUMA Doughnuts has about 5 or more, so check whether this shop should count as a chain store.
 - **Latte Art Mania Tokyo:** a latte-only menu, so it might be `espresso_none` under PRD §5, but no full official menu was found. It is near Gaienmae, at about 760–800 m.
 - **Little Pool Coffee, 珈琲舎 表参道, Friend in Hand, Number A, ON SUNDAYS:** no espresso or machine information. 珈琲舎 表参道 may be a brand of Giraud with other shops.
 - **whyte:** a hair salon with a small café; not a coffee shop.
@@ -105,12 +105,12 @@ Meikyoku Kissa Lion is `espresso_none` because the cafe's own hot and cold drink
 - **The Roastery by Nozy Coffee:** `espresso_semi`, `french_press` (from its own site) and `hand_drip`. Its espresso, Americano and latte are confirmed by Time Out Japan.
 
 **Excluded: status unknown** (the cafe serves espresso, but no machine is named)
-- **Chop Coffee:** 2 shops.
-- **Double Tall Cafe Harajuku:** open per doubletall.com.
-- **No Free Coffee.**
-- **NOA Coffee:** espresso and "American coffee" are on its own menu.
-- **Be A Good Neighbor Coffee Kiosk:** may have moved from 千駄ヶ谷3-51-6 to 5-6-7, which may be outside 800 m.
-- **the deck coffee & pie.**
+- **Chop Coffee:** 2 shops. **2026-12-08: still left out (no readable menu).** Both shops are open per Tabelog. The Cat Street shop is 神宮前5-11-13, and the Omotesando roastery is 5-44-12. No menu that names espresso or an Americano was found on the cafe's own site, Tabelog or the articles. Espresso and Americano appear only in Tabelog review titles.
+- **Double Tall Cafe Harajuku:** open per doubletall.com. **2026-12-08: left out as a chain.** Its own July 2026 menu (PDF) lists espresso and an Americano. But doubletall.com lists 4 own shops plus 6 franchise shops, so the brand is a chain under PRD (5 or more shops). It needs a `chains` row before its stores can be added.
+- **No Free Coffee.** **Added 2026-12-08 as `espresso_machine`** (third_party, fashionsnap 2023 opening article: espresso ¥660). Open per Tabelog, with visits up to 2026-08. No official site was readable.
+- **NOA Coffee:** espresso and "American coffee" are on its own menu. **Added 2026-12-08 as `espresso_machine`** (cafe_site, noacafe.jp/harajuku/menu). Only the espresso line was counted, because アメリカンコーヒー may be weak drip coffee, not an Americano. It has 4 shops, so it is not a chain.
+- **Be A Good Neighbor Coffee Kiosk:** may have moved from 千駄ヶ谷3-51-6 to 5-6-7, which may be outside 800 m. **2026-12-08: still left out (no readable menu).** It has not moved: the official site lists the kiosk at 3-51-6 and a separate ROASTER stand at 5-6-7. No readable menu names espresso or an Americano. Uber Eats returned 403, and the Bento review returned 404.
+- **the deck coffee & pie.** **Added 2026-12-08 as `espresso_machine` and `french_press`** (cafe_site, thedeckcoffeeandpie.com/coffee: espresso ¥360, French press +¥100). Open per Tabelog, with visits up to 2026-10. It is at 千駄ヶ谷3-53-17, about 665 m from Meiji-jingumae.
 
 **Excluded: status unknown** (little information, or not coffee-focused)
 - **sorama** (latte only on Tabelog), **Latte Pocket** (3D latte art), **Hiroman's Coffee** (soda), **Christie** (tea), **Good Town Doughnuts** (Tabelog suspended its listing).

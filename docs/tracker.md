@@ -34,6 +34,12 @@ Three lines for each plan: what the change does · one decision that was mine, n
 - **My decision:**
 - **What I did not expect:**
 
+## 08-espresso-machine-or-not
+
+- **What it does:** the first question is now "is there an espresso machine?". Cards, map markers and the filter show two states (machine / no machine); semi- or fully automatic appears as a detail line on the cafe page only when a source names it. A new code, `espresso_machine`, lets a cafe that clearly serves espresso be listed without knowing the machine type, which added 6 cafes. The submit form asks Yes / No / Not sure.
+- **My decision:**
+- **What I did not expect:**
+
 ## 06-cafes-in-db
 
 - **What it does:** cafe data moved from four CSV files into Supabase tables, with the data rules as database constraints, and the site moved from GitHub Pages to Cloudflare Workers at espresso-japan.juha.dev. Pages read the tables when they are visited, so an admin's change shows within about a minute with no deploy. The old address redirects to the new one. The first real data is in: 5 independent cafes and 19 chain stores around the three stations.

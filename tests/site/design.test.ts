@@ -20,10 +20,10 @@ function badgesIn(html: string) {
 }
 
 describe('espresso status badges', () => {
-  it('gives each of the three statuses its own text, icon and colour', () => {
+  it('gives each of the two statuses its own text, icon and colour (plan 08)', () => {
     const html = page('en/index.html') + page('en/cafe/sample-roastery/index.html');
     const found = new Map(badgesIn(html).map((b) => [b.status, b.body]));
-    expect([...found.keys()].sort()).toEqual(['espresso_auto', 'espresso_none', 'espresso_semi']);
+    expect([...found.keys()].sort()).toEqual(['espresso_machine', 'espresso_none']);
 
     const icons = new Set<string>();
     const texts = new Set<string>();
@@ -31,15 +31,15 @@ describe('espresso status badges', () => {
       icons.add(body.match(/data-icon="([^"]+)"/)![1]);
       texts.add(body.match(/class="badge-text"[^>]*>([^<]+)/)![1].trim());
     }
-    expect(icons.size).toBe(3);
-    expect(texts.size).toBe(3);
+    expect(icons.size).toBe(2);
+    expect(texts.size).toBe(2);
 
     // Each status has its own colour tokens, with different values.
     const value = (name: string) => lightCss.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]+)`))![1];
-    const fills = ['status-semi-bg', 'status-auto-bg', 'status-none-bg'].map(value);
-    const inks = ['status-semi-text', 'status-auto-text', 'status-none-text'].map(value);
-    expect(new Set(fills).size).toBe(3);
-    expect(new Set(inks).size).toBe(3);
+    const fills = ['status-machine-bg', 'status-none-bg'].map(value);
+    const inks = ['status-machine-text', 'status-none-text'].map(value);
+    expect(new Set(fills).size).toBe(2);
+    expect(new Set(inks).size).toBe(2);
   });
 
   it('hides the icon from screen readers and keeps the text', () => {

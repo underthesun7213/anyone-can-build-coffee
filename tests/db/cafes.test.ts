@@ -140,6 +140,20 @@ describe('data rules', () => {
     expect(error).not.toBeNull();
   });
 
+  it('takes "espresso machine, type not known", but not next to a known type or "no machine" (plan 08)', async () => {
+    await service.from('cafes').insert(cafe('machine'));
+    expect(await refused('methods', method({ cafe_id: id('machine') }, 'espresso_machine'))).toBe(false);
+    expect(await refused('methods', method({ cafe_id: id('machine') }, 'espresso_semi'))).toBe(true);
+    expect(await refused('methods', method({ cafe_id: id('machine') }, 'espresso_auto'))).toBe(true);
+    expect(await refused('methods', method({ cafe_id: id('machine') }, 'espresso_none'))).toBe(true);
+    expect(await refused('methods', method({ cafe_id: id('machine') }, 'hand_drip'))).toBe(false);
+    // A submission can say "has a machine" too.
+    const sent = await member.client.from('submissions').insert({
+      kind: 'new_cafe', cafe_name: 'Test', location: 'Shibuya', espresso: 'espresso_machine', source_url: 'https://example.com/',
+    });
+    expect(sent.error).toBeNull();
+  });
+
   it('refuses a move that loops back', async () => {
     await service.from('cafes').insert([cafe('loop-a'), cafe('loop-b')]);
     expect((await service.from('cafes').update({ status: 'moved', moved_to: id('loop-b') }).eq('id', id('loop-a'))).error).toBeNull();

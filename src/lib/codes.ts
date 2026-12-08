@@ -7,7 +7,7 @@ export const LANGS: readonly Lang[] = ['en', 'ja'];
 type Label = { en: string; ja: string };
 
 export const METHOD_GROUPS = {
-  espresso: ['espresso_semi', 'espresso_auto', 'espresso_none'],
+  espresso: ['espresso_machine', 'espresso_semi', 'espresso_auto', 'espresso_none'],
   hand: ['hand_drip', 'siphon', 'french_press', 'aeropress'],
   machine: ['batch_brew'],
   premade: ['premade'],
@@ -20,9 +20,10 @@ export type MethodCode =
   | (typeof METHOD_GROUPS)['premade'][number];
 
 export const METHOD_LABELS: Record<MethodCode, Label> = {
-  espresso_semi: { en: 'Semi-automatic espresso (incl. lever)', ja: 'セミオート / レバー式エスプレッソ' },
-  espresso_auto: { en: 'Fully automatic espresso', ja: '全自動エスプレッソ' },
-  espresso_none: { en: 'No espresso machine (filter / drip)', ja: 'エスプレッソマシンなし（フィルター / ドリップ）' },
+  espresso_machine: { en: 'Espresso machine', ja: 'エスプレッソマシンあり' },
+  espresso_semi: { en: 'Espresso machine · semi-automatic (incl. lever)', ja: 'エスプレッソマシンあり・セミオート / レバー式' },
+  espresso_auto: { en: 'Espresso machine · fully automatic', ja: 'エスプレッソマシンあり・全自動' },
+  espresso_none: { en: 'No espresso machine', ja: 'エスプレッソマシンなし' },
   hand_drip: { en: 'Hand drip / pour-over', ja: 'ハンドドリップ' },
   siphon: { en: 'Siphon', ja: 'サイフォン' },
   french_press: { en: 'French press', ja: 'フレンチプレス' },
@@ -56,4 +57,11 @@ export function methodOrder(code: MethodCode): number {
 
 export function isEspresso(code: string): boolean {
   return (ESPRESSO_CODES as readonly string[]).includes(code);
+}
+
+/** Codes that mean "has an espresso machine" (plan 08): known type or not. */
+export const MACHINE_CODES: readonly MethodCode[] = ['espresso_machine', 'espresso_semi', 'espresso_auto'];
+
+export function hasMachine(code: string): boolean {
+  return (MACHINE_CODES as readonly string[]).includes(code);
 }

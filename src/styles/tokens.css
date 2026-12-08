@@ -19,16 +19,13 @@
   --accent-text: #ffffff;
 
   /* Espresso status pills (§6.2): semi is filled and strongest, auto and none are pale */
-  --status-semi-bg: #286149;
-  --status-semi-text: #ffffff;
-  --status-auto-bg: #efe2c4;
-  --status-auto-text: #62430f;
+  --status-machine-bg: #286149;
+  --status-machine-text: #ffffff;
   --status-none-bg: #e1e4e6;
   --status-none-text: #414a52;
 
   /* Map pins: same hue as the pill, dark enough for a white icon */
-  --pin-semi: #286149;
-  --pin-auto: #775417;
+  --pin-machine: #286149;
   --pin-none: #555e67;
   --pin-text: #ffffff;
 
@@ -74,15 +71,12 @@
     --accent: #e78360;
     --accent-text: #21231f;
 
-    --status-semi-bg: #28543c;
-    --status-semi-text: #e4f3e7;
-    --status-auto-bg: #70541f;
-    --status-auto-text: #fff0c9;
+    --status-machine-bg: #28543c;
+    --status-machine-text: #e4f3e7;
     --status-none-bg: #4a555e;
     --status-none-text: #e5e9eb;
 
-    --pin-semi: #2f7a59;
-    --pin-auto: #8a6420;
+    --pin-machine: #2f7a59;
     --pin-none: #5d6873;
     --pin-text: #ffffff;
   }

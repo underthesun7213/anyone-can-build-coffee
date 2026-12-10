@@ -1,11 +1,11 @@
 # Design doc: Coffee brewing finder, Japan
 
-- Status: current as of 2026-12-04 · Product rules: [docs/prd.md](../prd.md) · Plans: [docs/plans/](../plans/) · Build report: [build-report.md](../build-report.md)
+- Status: current as of 2026-12-10 · Product rules: [docs/prd.md](../prd.md) · Plans: [docs/plans/](../plans/) · Build report: [build-report.md](../build-report.md)
 - This is the one place to read how the system is built. Detail lives in the documents it links to: the ADRs for decisions, `architecture/` for the stack, data checks and design tokens.
 
 ## 1. What it has to do
 
-A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae (Harajuku) that answers one question first: **does this cafe make espresso on a machine, and is it semi-automatic or fully automatic?** Every fact has a source link and a checked date (PRD §1, §6).
+A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae (Harajuku) that answers one question first: **is there an espresso machine?** The answer is shown as two states, "Espresso machine" or "No espresso machine"; whether the machine is semi- or fully automatic is a detail on the cafe page when it is known (PRD v0.8 §5, [plan 08](../plans/08-espresso-machine-or-not.md)). Every fact has a source link and a checked date (PRD §1, §6). Chain stores take their chain's status, with the chain's note shown under the badge (for example Doutor: espresso is on the menu, but not at every store).
 
 Constraints that shape the design (PRD §1, §11, §15):
 
@@ -37,7 +37,9 @@ Supabase Postgres ──► Cloudflare Worker (Astro, on each request) ──►
 | Strings | `src/i18n/strings.ts`, `src/lib/codes.ts` | Every UI string and code label in EN and JA, in one place. |
 | Styles | `src/styles/tokens.css`, `base.css`, `map.css`, `fonts.css` | Colour, type and spacing tokens, light and dark ([design-system.md](../architecture/design-system.md)). Only `tokens.css` contains colour values. |
 
-**Naming rule.** One code is used everywhere for each idea: method codes (`espresso_semi`, `espresso_auto`, `espresso_none`, …) are the same in the database, the `CHECK` constraints, the CSS classes (`badge-espresso_semi`), the map markers and the tests.
+**Status codes.** `espresso_machine` means a machine whose type isn't known; `espresso_semi` and `espresso_auto` say the type; `espresso_none` means no machine. The trigger `check_method_rules` refuses `espresso_none` together with any machine code, and `espresso_machine` together with semi or auto. The list, the map and the badge show only machine / no machine (`MACHINE_CODES` in `src/lib/codes.ts`).
+
+**Naming rule.** One code is used everywhere for each idea: method codes (`espresso_machine`, `espresso_semi`, `espresso_auto`, `espresso_none`, …) are the same in the database, the `CHECK` constraints, the CSS classes (`badge-espresso_semi`), the map markers and the tests.
 
 ## 3. Decisions
 
@@ -65,7 +67,7 @@ Why each was chosen over the alternatives: [architecture/tech-stack.md](../archi
 | Database | `tests/db/` | RLS, `CHECK` and trigger rules for accounts and cafe data against a local Supabase (`npm run test:db`; CI job `db`) |
 | Site | `tests/site/` | The pages as the Worker serves them: both languages, 404s, espresso first, chain notes, map markup, design tokens and contrast table, the 04-ui layout rules |
 
-Each plan's "Done when" lines have a matching test; plans list the test count before and after.
+Each plan's "Done when" lines have a matching test; plans list the test count before and after. On 2026-12-10, `npm test` runs 53 unit and site tests (10 files) and `tests/db/` holds 24 database tests, which run in CI only (Docker isn't needed locally for the rest).
 
 ## 5. Deployment
 
@@ -83,8 +85,23 @@ The old address `underthesun7213.github.io/anyone-can-build-coffee/` stays on Gi
 - **Untrusted text:** cafe names in the map data are escaped before they go into the page (`jsonForScript`, `escapeHtml` in `src/lib/map.ts`).
 - **Links:** source and cafe links must be `http(s)` (validator), so data can't inject `javascript:` links.
 
-## 7. Open items
+## 7. What it costs to run
 
-- **Accounts go live** once the founder creates the Supabase project (Tokyo region), the Google OAuth client and the two Actions secrets ([plan 05](../plans/05-accounts.md)).
+For the people it is for (a few hundred visitors a month at first), the running cost is the domain only:
+
+| Part | Plan | Limit that matters | Cost |
+|---|---|---|---|
+| Cloudflare Workers | Free | 100,000 requests a day; pages are cached 60 s in memory | ¥0 |
+| Supabase | Free | 500 MB database, 50,000 monthly active users; a project with no activity for a week is paused | ¥0 |
+| OpenStreetMap tiles | Public tile server | Fair use; no offline prefetching | ¥0 |
+| Domain `juha.dev` | Already owned | Yearly renewal | the only cash cost |
+
+The real cost is the founder's time to check cafes (visits and re-checks), which the PRD treats as a hobby budget (PRD §1).
+
+## 8. Open items
+
+- **Going live** needs the founder's dashboard steps in [plan 06 §6](../plans/06-cafes-in-db.md): `npx supabase db push` on the hosted project (migrations from plans 06 and 08 and the Doutor update), the Supabase redirect URLs, the Cloudflare Workers Builds connection with the two `PUBLIC_SUPABASE_*` build variables, and the Google OAuth origin.
 - **Real cafe data** replacing the samples (being collected; staged under `docs/research/cafe-data/` for review).
-- PWA, offline screen, GoatCounter, correction form (F5), "Was it as listed?" (F6), chain guide (F9): in the PRD, not built.
+- **Planned, under review, not built:** admin cafe editor ([07](../plans/07-admin-cafe-editor.md)), chain guide ([09](../plans/09-chain-guide.md)), "Was it as listed?" ([10](../plans/10-was-it-as-listed.md)), shareable list ([11](../plans/11-shareable-list.md)), design refresh ([12](../plans/12-design-refresh.md)). Reviews: `docs/reviews/plans/`.
+- **Known bug:** a cafe page doesn't read the cafe's closed/moved status, so a closed cafe still shows Directions (found in the functional review of plan 07).
+- PWA, offline screen and GoatCounter: in the PRD, not built.

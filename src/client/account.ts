@@ -48,7 +48,12 @@ async function init(root: HTMLElement) {
 
   root.querySelector('[data-sign-in]')?.addEventListener('click', async () => {
     const redirectTo = new URL(page(`account/${next ? `?next=${encodeURIComponent(next)}` : ''}`), location.origin).href;
-    const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+    // Always show Google's account chooser, so someone with several Google accounts picks one
+    // instead of being signed in with the last one (founder, 2026-12-11).
+    const { error } = await db.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo, queryParams: { prompt: 'select_account' } },
+    });
     if (error) fail(error);
   });
 

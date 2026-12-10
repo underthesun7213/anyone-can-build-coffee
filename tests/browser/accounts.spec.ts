@@ -23,6 +23,18 @@ test.describe('signed out', () => {
     await expect(page.locator('[data-account-link]')).toHaveAttribute('href', '/ja/account/?next=%2Fja%2F');
   });
 
+  test('"Continue with Google" always asks which Google account (2026-12-11)', async ({ page }) => {
+    let authorize = '';
+    await page.route('**/auth/v1/authorize**', (route) => {
+      authorize = route.request().url();
+      return route.fulfill({ status: 200, body: 'stopped before Google' });
+    });
+    await page.goto('/en/account/');
+    await page.getByRole('button', { name: 'Continue with Google' }).click();
+    await expect.poll(() => authorize).toContain('provider=google');
+    expect(new URL(authorize).searchParams.get('prompt')).toBe('select_account');
+  });
+
   test('My list and the submit form ask to sign in first', async ({ page }) => {
     await page.goto('/en/my-list/');
     await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'signed-out');

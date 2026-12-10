@@ -143,6 +143,8 @@ const sourceLine = lead
   .account-actions { margin-top: calc(-1 * var(--space-3)); }
   .account-actions [hidden] { display: none; }
   .directions { flex: 1 1 12rem; }
+  /* Save and Suggest share the row equally, so both rows end at the same right edge. */
+  .account-actions > * { flex: 1 1 0; white-space: nowrap; }
   .block { margin: var(--space-6) 0; }
   .block h2 { margin: 0 0 var(--space-3); }
   .chain-note {

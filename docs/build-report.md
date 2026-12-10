@@ -57,12 +57,12 @@ What the automated tests can't cover: real Google sign-in and the real database.
 
 | # | What | Who | Result |
 |---|---|---|---|
-| 1 | Delete an account: two steps, email typed | Founder | Tried by the founder |
+| 1 | Delete an account: two steps, email typed | Founder | Passed |
 | 2 | Admin accepts a submission; the sender sees "Accepted" and the note; no cafe data changes | Claude | Passed |
 | 3 | Send a new cafe "seen online" with a link | Claude | Passed |
 | 4 | Edit a pending submission: the form opens filled in, saving changes the same row | Claude | Passed |
 | 5 | Sign in from a cafe page: Google's account chooser, then back to that cafe page with "Account" in the header | Claude | Passed |
-| 6 | A real phone, in Japanese | Founder | Tried by the founder |
+| 6 | A real phone, in Japanese | Founder | Passed |
 | – | Save → My list → remove; a correction "seen at the cafe" with no link; admin rejects with a note; the review section hidden from a non-admin | Claude | Passed |
 
 Found and fixed during the check: Google signed in with the last account without asking ([#36](https://github.com/underthesun7213/anyone-can-build-coffee/pull/36)); submission dates showed the UTC day ([#37](https://github.com/underthesun7213/anyone-can-build-coffee/pull/37)).

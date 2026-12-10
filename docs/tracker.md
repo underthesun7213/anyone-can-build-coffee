@@ -40,6 +40,12 @@ Three lines for each plan: what the change does · one decision that was mine, n
 - **My decision:** Show simply whether you can drink espresso. The kind of machine doesn't matter.
 - **What I did not expect:** It was messy because it tried to split things into several levels of detail. I decided to focus on one thing.
 
+## 13-map-first-layout
+
+- **What it does:** the list page is one screen, like a maps app. On a computer (900 px and wider) the list is a side panel next to the map; on a phone the map takes the top 45% and the list scrolls in its own box below it. The big headline is gone, pins are smaller, and a picked pin stays marked. The map moves with one finger and zooms with the wheel.
+- **My decision:** The map has to be seen first: following other references and so on, so that it feels familiar to users.
+- **What I did not expect:** If the map doesn't fill the screen and there is empty space around it, the map looks cramped.
+
 ## 06-cafes-in-db
 
 - **What it does:** cafe data moved from four CSV files into Supabase tables, with the data rules as database constraints, and the site moved from GitHub Pages to Cloudflare Workers at espresso-japan.juha.dev. Pages read the tables when they are visited, so an admin's change shows within about a minute with no deploy. The old address redirects to the new one. The first real data is in: 5 independent cafes and 19 chain stores around the three stations.
@@ -189,6 +195,8 @@ The most important decision at each stage, and why.
 
 One entry a week, in my own words: what I did, what I decided, what I'm stuck on.
 
+*The three weeks below were autumn break, so they are left empty (founder, 2026-12-11).*
+
 ### Week of 2026-11-16
 
 -
@@ -211,7 +219,7 @@ Checked against the course rubric on 2026-12-04, against the files on `main` and
 | 2 | Turn on accounts: Supabase project, Google OAuth client (done 2026-12-11: sign-in works on espresso-japan.juha.dev) | Sign-in works on the live site (code and tests done in plan 05) |
 | 5 | Architecture pass: names and dead code | No unused code; names match across data, code, CSS and tests; noted in the design doc |
 | 6 | Brainstorming and the press release (done 2026-12-10) | Both in `docs/` |
-| 7 | Tracker: my two lines for each plan, and the weekly journal (plan lines and SDLC table done 2026-12-10) | Every plan and every week filled in, in my own words |
+| 7 | Tracker: my two lines for each plan, and the weekly journal (plan lines and SDLC table done 2026-12-10; plan 13 added 2026-12-11. Journal: the weeks of 11/16–11/30 were autumn break, so they stay empty; founder: "저널 저거 가을방학이라 ㄱㅊ", "The journal is fine, it was autumn break.") | Every plan and every week filled in, in my own words |
 | 8 | Retrospective, five lines, one per SDLC stage (done 2026-12-10) | `docs/retrospective.md` |
 | 9 | Presentation: the four lines at the top (problem · what it costs · the change · what gets better) | Written and in the deck |
 | 10 | Real cafe data | Reviewed and swapped in for the sample data |

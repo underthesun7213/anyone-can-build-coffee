@@ -3,8 +3,8 @@
 // then directions, how they brew, and where they are.
 import Base from '../../../layouts/Base.astro';
 import MethodList from '../../../components/MethodList.astro';
-import { SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
-import { espressoMethods, otherMethods } from '../../../lib/load-data.ts';
+import { METHOD_LABELS, SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
+import { espressoMethods, otherMethods, sourceGroups } from '../../../lib/load-data.ts';
 import { getSiteData } from '../../../lib/site-data.ts';
 import { langParam, withBase } from '../../../lib/lang.ts';
 import { isWebUrl } from '../../../lib/url.ts';
@@ -27,6 +27,16 @@ const chain = cafe.chainId ? chains.find((c) => c.id === cafe.chainId) : undefin
 const other: Lang = lang === 'en' ? 'ja' : 'en';
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${cafe.lat},${cafe.lng}`;
 const otherList = otherMethods(cafe);
+// Where each of those came from. With one source for all, the line needs no method names.
+const otherSources = sourceGroups(otherList).map((g) => ({
+  label: otherSourcesNamed(g.methods),
+  text: t(lang, 'sourceChecked', { source: SOURCE_LABELS[g.source][lang], date: formatDate(g.checkedAt, lang) }),
+  href: isWebUrl(g.sourceUrl) ? g.sourceUrl : undefined,
+  source: g.source,
+}));
+function otherSourcesNamed(methods: typeof otherList) {
+  return sourceGroups(otherList).length > 1 ? methods.map((m) => METHOD_LABELS[m.code][lang]).join(', ') : '';
+}
 // Founder, 2026-12-11: on a cafe with a machine, these are what it brews besides espresso.
 const status = markerStatus(cafe);
 // The method behind the headline status, for its source and checked date.
@@ -83,6 +93,14 @@ const sourceLine = lead
     <section class="block" data-section="other">
       <h2>{t(lang, status === 'espresso_machine' ? 'alsoBrews' : 'howTheyBrew')}</h2>
       <MethodList lang={lang} methods={otherList} kind="other" />
+      <ul class="method-sources" data-kind="other-sources">
+        {otherSources.map((s) => (
+          <li data-source={s.source}>
+            {s.label && <span class="method-sources-for">{s.label}: </span>}
+            {s.href ? <a href={s.href}>{s.text}</a> : s.text}
+          </li>
+        ))}
+      </ul>
     </section>
   )}
 
@@ -139,6 +157,9 @@ const sourceLine = lead
   .status-hero :global(.methods) { margin: 0; }
   .status-source { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
   .status-source a { color: inherit; }
+  .method-sources { margin: 0; padding: 0; list-style: none; color: var(--text-muted); font-size: var(--text-sm); }
+  .method-sources li + li { margin-top: var(--space-1); }
+  .method-sources a { color: inherit; }
 
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0; }
   .account-actions { margin-top: calc(-1 * var(--space-3)); }

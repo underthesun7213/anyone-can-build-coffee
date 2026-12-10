@@ -18,6 +18,7 @@ export const STRINGS = {
   website: { en: 'Website', ja: 'ウェブサイト' },
   directions: { en: 'Directions', ja: '道順' },
   backToList: { en: 'Back to the list', ja: '一覧に戻る' },
+  themeDark: { en: 'Dark mode', ja: 'ダークモード' },
   switchTo: { en: '日本語', ja: 'English' },
   dataUpdated: { en: 'Data last updated {date}', ja: 'データ更新日 {date}' },
   notFoundTitle: { en: 'Page not found', ja: 'ページが見つかりません' },

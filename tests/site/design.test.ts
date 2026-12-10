@@ -9,7 +9,7 @@ import { page } from './helpers.ts';
 const root = process.cwd();
 const read = (p: string) => readFileSync(join(root, p), 'utf8');
 const tokensCss = read('src/styles/tokens.css');
-const [lightCss, darkCss = ''] = tokensCss.split('@media (prefers-color-scheme: dark)');
+const [lightCss, darkCss = ''] = tokensCss.split(":root[data-theme='dark']");
 const colourTokens = (css: string) => [...css.matchAll(/--([a-z-]+):\s*#[0-9a-fA-F]{3,8}\s*;/g)].map((m) => m[1]);
 
 function badgesIn(html: string) {
@@ -55,8 +55,9 @@ describe('themes and tokens', () => {
     const light = colourTokens(lightCss);
     const dark = colourTokens(darkCss);
     expect(light.length).toBeGreaterThan(0);
-    expect(tokensCss).toContain('@media (prefers-color-scheme: dark)');
-    expect(darkCss).toContain(':root');
+    // Light by default; dark only when picked with the header button (2026-12-11).
+    expect(tokensCss).not.toContain('prefers-color-scheme');
+    expect(darkCss).toContain('color-scheme: dark');
     expect(dark.sort()).toEqual([...light].sort());
   });
 

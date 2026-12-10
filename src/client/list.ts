@@ -126,8 +126,12 @@ function initList(panel: HTMLElement) {
     if (dialogClear) dialogClear.hidden = espresso === 'all' && methods.length === 0;
   }
 
+  // What the list shows now, so closing the dialog without applying puts the boxes back.
+  let applied: string[] = [];
+
   function apply() {
     const { espresso, methods } = readForm();
+    applied = methods;
     const shown = new Set(matching(espresso, methods));
     items.forEach((li) => (li.hidden = !shown.has(li)));
     countEl.textContent = fill(msg.countTemplate ?? '{n}', shown.size);
@@ -149,15 +153,24 @@ function initList(panel: HTMLElement) {
     apply();
   }
 
+  // Escape, ×, or a click on the backdrop cancel. Browsers differ in what returnValue holds
+  // after Escape (found by tests/browser), so a flag records the cancel instead.
+  let cancelled = false;
+  const restore = () =>
+    dialog?.querySelectorAll<HTMLInputElement>('input[name="method"]').forEach((i) => (i.checked = applied.includes(i.value)));
+
   openBtn?.addEventListener('click', () => {
+    cancelled = false;
     preview();
-    if (dialog) dialog.returnValue = '';
     dialog?.showModal();
   });
-  dialog?.addEventListener('cancel', () => (dialog.returnValue = 'cancel')); // Escape key
+  dialog?.addEventListener('cancel', () => (cancelled = true)); // Escape key
   dialog?.addEventListener('change', preview);
   dialog?.addEventListener('close', () => {
-    if (dialog.returnValue !== 'cancel') apply();
+    if (cancelled || dialog.returnValue === 'cancel') restore();
+    else apply();
+    cancelled = false;
+    dialog.returnValue = '';
   });
   dialog?.querySelector('[data-close-filter]')?.addEventListener('click', () => dialog.close('cancel'));
   dialog?.addEventListener('click', (e) => {

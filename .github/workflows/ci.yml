@@ -2,7 +2,7 @@ name: ci
 
 # Every pull request: build the site, run it in the local Workers runtime against
 # a stand-in Supabase and test the pages (plan 06), and test the database rules
-# against a real local Supabase. Nothing is deployed from here; Cloudflare builds
+# against a real local Supabase, and drive the pages in real browsers (Playwright). Nothing is deployed from here; Cloudflare builds
 # and deploys main itself (ADR-0009).
 on:
   pull_request:
@@ -19,6 +19,28 @@ jobs:
       - run: npm ci
       - name: Build and test
         run: npm run check
+
+  # Clicks, scrolling, layout at phone and computer sizes, location, the theme button and the
+  # signed-in pages, in Chromium (computer) and WebKit (iPhone 13), against the stand-in Supabase.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Browser tests
+        run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
 
   # The RLS, input and data rules (plan 05 Done when 4-7, plan 06 Done when 3-4), tested against a local
   # Supabase started from supabase/ with Docker. No hosted project or key is used.

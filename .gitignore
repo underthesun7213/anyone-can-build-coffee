@@ -5,3 +5,7 @@ dist/
 .wrangler/
 .dev.vars*
 tests/.site/
+
+# Playwright
+test-results/
+playwright-report/

@@ -1,0 +1,80 @@
+// Sign-in, My list and the submit form in a real browser (plan 05).
+// Google sign-in itself can't run in a test; "signed in" here is a made-up session
+// (helpers.ts) against the stand-in Supabase. The real RLS rules are tested in tests/db.
+
+import { expect, test } from '@playwright/test';
+import { blockTiles, signIn } from './helpers.ts';
+
+test.beforeEach(async ({ page }) => blockTiles(page));
+
+test.describe('signed out', () => {
+  test('cafe page offers "Sign in to save", coming back to the same cafe', async ({ page }) => {
+    await page.goto('/en/cafe/sample-roastery/');
+    const link = page.getByRole('link', { name: 'Sign in to save' });
+    await expect(link).toHaveAttribute('href', '/en/account/?next=%2Fen%2Fcafe%2Fsample-roastery%2F');
+    await expect(page.locator('[data-save-cafe]')).toBeHidden();
+    await expect(page.locator('[data-account-link]')).toHaveText('Sign in');
+  });
+
+  test('My list and the submit form ask to sign in first', async ({ page }) => {
+    await page.goto('/en/my-list/');
+    await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'signed-out');
+    await expect(page.locator('[data-my-list] [data-sign-in-link]')).toHaveAttribute('href', /next=%2Fen%2Fmy-list%2F/);
+    await page.goto('/en/submit/');
+    await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'signed-out');
+  });
+
+  test('the sign-in page shows the Google button', async ({ page }) => {
+    await page.goto('/en/account/');
+    await expect(page.getByRole('button', { name: /Google/ })).toBeVisible();
+  });
+});
+
+test.describe('signed in', () => {
+  // Each browser project is its own person, so parallel runs don't share a list.
+  test.beforeEach(async ({ page }, info) => signIn(page, `test-${info.project.name}-${info.title.length}`));
+
+  test('saves a cafe, shows it on My list, and removes it', async ({ page }) => {
+    await page.goto('/en/cafe/sample-roastery/');
+    await expect(page.locator('[data-account-link]')).toHaveText('Account');
+    const save = page.locator('[data-save-cafe]');
+    await expect(save).toHaveText('Save to My list');
+    await save.click();
+    await expect(save).toHaveText('✓ Saved');
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+
+    await page.goto('/en/my-list/');
+    await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'list');
+    await expect(page.locator('.saved-name')).toHaveText(['Sample Roastery']);
+    await page.getByRole('button', { name: 'Remove: Sample Roastery' }).click();
+    await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'empty');
+
+    await page.goto('/en/cafe/sample-roastery/');
+    await expect(save).toHaveText('Save to My list');
+  });
+
+  test('checks the submit form, then sends it', async ({ page }) => {
+    await page.goto('/en/submit/');
+    await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'form');
+    await page.locator('[data-submit-button]').click();
+    await expect(page.locator('[data-error-for="cafe_name"]')).toHaveText('Required');
+    await expect(page.locator('#f-name')).toBeFocused();
+    await expect(page.locator('#f-name')).toHaveAttribute('aria-invalid', 'true');
+
+    await page.locator('#f-name').fill('Test Espresso Stand');
+    await page.locator('#f-location').fill('Near Shibuya station');
+    await page.locator('[name="source_url"]').fill('not a link');
+    await page.locator('[data-submit-button]').click();
+    await expect(page.locator('[data-error-for="source_url"]')).not.toHaveText('');
+
+    await page.locator('[name="source_url"]').fill('https://example.com/menu');
+    await page.locator('[data-submit-button]').click();
+    await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'sent');
+  });
+
+  test('"Suggest a correction" fills in the cafe', async ({ page }) => {
+    await page.goto('/en/submit/?cafe=sample-roastery');
+    await expect(page.locator('input[name="kind"][value="correction"]')).toBeChecked();
+    await expect(page.locator('#f-name')).toHaveValue('Sample Roastery');
+  });
+});

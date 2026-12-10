@@ -46,6 +46,114 @@ Three lines for each plan: what the change does · one decision that was mine, n
 - **My decision:** Cloudflare builds straight from the repository. I chose not to use GitHub Actions because there are no other steps before or after deploying. If that kind of work is needed later, I'll connect it. (The site isn't yet at the stage of being deployed and updated as it goes.)
 - **What I did not expect:** I wanted to add a step that verifies the cafe data. But that isn't realistic, so I removed it.
 
+## After launch: changes from the founder using the site (2026-12-11)
+
+*Written by Claude. The quoted Korean is the founder’s own, unedited, as said while using the live site; where the founder answered a question, the answer is the second quoted line, and " / " marks a line break in the original message. The italic line is Claude’s translation, and the last line says what changed.*
+
+1. > 필터는 왜 있어? 기획 된 거야?
+   >
+   > 아니 없애 필터
+
+   *Why is there a filter? Was it planned? → No, remove the filter.*
+
+   The list has no filter any more: Near me / By station and the count. Recorded as PRD §21 decision 6. [#26](https://github.com/underthesun7213/anyone-can-build-coffee/pull/26)
+
+2. > 디렉션, 서제스트 어 콜렉션 이거 부분에서 밑 줄이 가운데 정렬이라고 해야하나? 스페이싱 균일 하지 않아서 좀 별로 같은데 어떪
+
+   *On Directions / Suggest a correction, the bottom row looks centred, maybe? The spacing isn’t even, so it looks a bit off. What do you think?*
+
+   Save and Suggest a correction split their row evenly, so both rows end at the same right edge. [#27](https://github.com/underthesun7213/anyone-can-build-coffee/pull/27)
+
+3. > 아니 근데 에소프레소 머신을 가진 카페에 하우 투 브루 면 사용자 입장에선 뭔소리지? 느낌이라 그외 이게 있다고 알려주는 게 맞지 않아?
+
+   *But on a cafe with an espresso machine, "How they brew" makes a user think "what does that mean?" Shouldn’t it say that there is this as well?*
+
+   On cafes with a machine the heading is "Also brews / その他の淹れ方". [#28](https://github.com/underthesun7213/anyone-can-build-coffee/pull/28)
+
+4. > Coffee Finder Japan (working name) 는 뭐야 그 워킹 네임잉라는 건 머야
+   >
+   > カフェ・エスプレッソ・イン・ジャパン
+
+   *What is "Coffee Finder Japan (working name)"? What does "working name" mean? → Cafe Espresso in Japan (the founder gave the Japanese name).*
+
+   The site is "Cafe Espresso in Japan / カフェ・エスプレッソ・イン・ジャパン", with no "(working name)". [#29](https://github.com/underthesun7213/anyone-can-build-coffee/pull/29)
+
+5. > 저거 데이터 출처다 표시 어디에?
+
+   *Where does it show the source of that data?*
+
+   Every brewing method on a cafe page now shows its source and checked date, not only the espresso status. [#30](https://github.com/underthesun7213/anyone-can-build-coffee/pull/30)
+
+6. > 그리고 delete my account 너무 딸깍됨. 만류하는 뭔가 있어야하지 않을까?
+
+   *And "Delete my account" goes through with one click. Shouldn’t there be something that holds you back?*
+
+   Deleting takes two steps: a panel says what goes, and "Delete forever" works only after you type your email. [#31](https://github.com/underthesun7213/anyone-can-build-coffee/pull/31)
+
+7. > 글고 사인 인 후 리다이렉션 화면에 카페 탐색? 이런 걸로 보이거나 403뜬 포인트로 돌려보내야하지 않나?
+
+   *And after signing in, shouldn’t it show something like browsing cafes, or send you back to the point where you were blocked?*
+
+   Signing in brings you back to the page you were on; from the account page itself it goes to the list. [#31](https://github.com/underthesun7213/anyone-can-build-coffee/pull/31)
+
+8. > 글고 사인인만 있으면 잘 이해가 안되지 않나? 보통 유아이 어케함 둘을 구분할 필요가 없으면 사인인만 잇음? or로 들어가나?
+   >
+   > 레퍼런스 직접 찾아와서 내게 보여줘
+
+   *And with only "Sign in", isn’t it hard to understand? How do UIs usually do it: if the two don’t need to be told apart, is there only "Sign in"? Or do they put "or" in? → Find references yourself and show me.*
+
+   After six live sign-in pages: "Sign in or create an account", "Continue with Google", and a line saying there is no separate sign-up. [#31](https://github.com/underthesun7213/anyone-can-build-coffee/pull/31)
+
+9. > saved 일때 상기 카드처럼 옅은 회색으로 눌린 걸 보여주면 좋을듯
+
+   *When it’s saved, it would be good to show it pressed in light grey, like the card above.*
+
+   "✓ Saved" uses the status block’s grey. [#32](https://github.com/underthesun7213/anyone-can-build-coffee/pull/32)
+
+10. > 그리고 details 파란 밑줄로 하는 거 못생김 좀 화살표 ? detail 이렇게 여는 거 어케 ui 적으로 표현하는리 레퍼 찾아봐
+
+   *And the blue underlined "Details" is ugly. Maybe an arrow? Find references for how UIs show opening details like this.*
+
+   After Google Maps and Apple Maps: the whole map popup is one card that links to the cafe, with a grey "→". [#32](https://github.com/underthesun7213/anyone-can-build-coffee/pull/32)
+
+11. > 이거 버튼 위치가 이상함 레퍼 찾아서 개선해
+
+   *The button position here is odd. Find references and improve it.*
+
+   On My list and Send, the Sign in button sits on its own line under the sentence, as on Airbnb’s wishlist page. [#33](https://github.com/underthesun7213/anyone-can-build-coffee/pull/33)
+
+12. > https://espresso-japan.juha.dev/en/about/ 에서 뒤로가기 가 업서
+
+   *There’s no way back on the About page.*
+
+   About has "← Back to the list". [#34](https://github.com/underthesun7213/anyone-can-build-coffee/pull/34)
+
+13. > 서브미션에서 Details (what is wrong, what they brew)는 왓츠 으롱은 왜 들어간거야
+
+   *In the submission form, why is "what is wrong" in "Details (what is wrong, what they brew)"?*
+
+   The label follows the kind: "Details (what they brew, anything else)" for a new cafe, "What is wrong?" for a correction. [#34](https://github.com/underthesun7213/anyone-can-build-coffee/pull/34)
+
+14. > 근데 웹사이트를 첨부해야하면, 본인이 본 거면 어떡함 / 인스타라도 찾아오라해야해? / 적어도 자유양식으로 받든지 해야하지 않나? 그리고 선택지를 고르게 -직접봄 - 인터넷에서 봄 일게 해서 인터넷에서 봣다하면 링크를 달라하든지 / 근데 그것도 리콰이어면 좀 그럴지도
+   >
+   > 필수로 해
+
+   *But if a website has to be attached, what if they saw it themselves? Do we make them go and find even an Instagram post? Shouldn’t we at least take it as free text? And let them pick, "saw it in person" or "saw it online", and if online, ask for the link. Though making that required too might be a bit much. → Make it required.*
+
+   The form asks "How do you know?": at the cafe needs no link, online needs the link. Facts on the site still need a source, so the founder finds one before publishing a tip seen at the cafe. PRD §21 decision 7. [#34](https://github.com/underthesun7213/anyone-can-build-coffee/pull/34)
+
+15. > 저 서브미션은 어디서 볼 수 있는 거야? 우리 어드민 페이지 따로 없는디
+   >
+   > 수락 누르면 그럼 뭐가 되는데. 관리자는 어떤 작업 순으로 저걸 등록함 ? 걍 DB에 냅다 푸시해?
+   >
+   > SQL editor로 수정하기, 관리자 인터페이스 제작 뭐가 더 낫지? 내 생각엔 관리자 권한 탈취 등 (뭐 그럴일은 없겠으나) 그런거 ? 생각해보면 SQL eitor써도 될 것 같기도 하고 supabase자체가 또 인터페이스니까 걍 프로그레SQL 에 냅다 데이터 insert 하는것도 아니고
+
+   *Where can those submissions be seen? We don’t have a separate admin page. → So what happens when you press Accept? In what order does the admin get it onto the site? Just push it straight into the DB? → Which is better, editing in the SQL editor or building an admin interface? I was thinking of things like the admin rights being stolen (not that it would happen). Thinking about it, the SQL editor might be fine, and Supabase is itself an interface, so it isn’t like inserting data straight into PostgreSQL.*
+
+   No code change. Review stays in the account page’s admin section, and the founder’s account was added to `public.admins`. "Accept" only records the decision; the data is edited in the Supabase dashboard, as decided in plan 06 (question 4, answer (a)). Claude’s notes: use the Table Editor rather than the SQL Editor for everyday edits, turn on two-step sign-in for the admin’s Google account and the Supabase account, and build an "accept and publish" screen once submissions are regular or someone else helps review.
+
+Still open: whether the course’s "sign-in" requirement needs email sign-in, or whether Google sign-in through Supabase Auth is enough. The founder asked: "교수가 요구한 조건 중에 로그인 기능이라는데 이메일 로그인이어야하나?" (*"One of the professor’s requirements is a sign-in feature. Does it have to be email sign-in?"*)
+
 ## Decisions by SDLC stage
 
 The most important decision at each stage, and why.
@@ -81,8 +189,8 @@ Checked against the course rubric on 2026-12-04, against the files on `main` and
 
 | # | What | Done when |
 |---|---|---|
-| 1 | Merge #9 → #10 → #11 → #12 and deploy | The live site shows the map, the new UI and PRD v0.7; plans 03–04 are on `main` |
-| 2 | Turn on accounts: Supabase project (Tokyo), Google OAuth client, two Actions secrets | Sign-in works on the live site (code and tests done in plan 05) |
+| 1 | Merge #9 → #10 → #11 → #12 and deploy (done) | The live site shows the map, the new UI and PRD v0.7; plans 03–04 are on `main` |
+| 2 | Turn on accounts: Supabase project, Google OAuth client (done 2026-12-11: sign-in works on espresso-japan.juha.dev) | Sign-in works on the live site (code and tests done in plan 05) |
 | 5 | Architecture pass: names and dead code | No unused code; names match across data, code, CSS and tests; noted in the design doc |
 | 6 | Brainstorming and the press release (done 2026-12-10) | Both in `docs/` |
 | 7 | Tracker: my two lines for each plan, and the weekly journal (plan lines and SDLC table done 2026-12-10) | Every plan and every week filled in, in my own words |

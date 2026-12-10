@@ -27,6 +27,11 @@ test.describe('signed out', () => {
     await page.goto('/en/my-list/');
     await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'signed-out');
     await expect(page.locator('[data-my-list] [data-sign-in-link]')).toHaveAttribute('href', /next=%2Fen%2Fmy-list%2F/);
+    // The button sits on its own line under the sentence (2026-12-11), not glued to its end.
+    const sentence = await page.locator('[data-my-list] .sign-in-prompt p').boundingBox();
+    const button = await page.locator('[data-my-list] [data-sign-in-link]').boundingBox();
+    expect(button!.y).toBeGreaterThanOrEqual(sentence!.y + sentence!.height);
+    expect(Math.abs(button!.x - sentence!.x)).toBeLessThan(1);
     await page.goto('/en/submit/');
     await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'signed-out');
   });

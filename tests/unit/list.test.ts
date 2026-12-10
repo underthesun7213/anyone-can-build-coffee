@@ -19,15 +19,15 @@ describe('list logic', () => {
     expect(formatDistance(1449)).toBe('1.4 km');
   });
 
-  it('filters by espresso setup and by every chosen method', () => {
-    const semi = { status: 'espresso_semi' as const, methods: ['espresso_semi', 'pour_over'] };
-    const auto = { status: 'espresso_auto' as const, methods: ['espresso_auto'] };
+  it('filters by "serves espresso" and by every chosen method (plan 08)', () => {
+    const semi = { status: 'espresso_machine' as const, methods: ['espresso_semi', 'pour_over'] };
+    const unknownType = { status: 'espresso_machine' as const, methods: ['espresso_machine'] };
     const none = { status: 'espresso_none' as const, methods: ['espresso_none', 'pour_over', 'siphon'] };
-    expect([semi, auto, none].filter((r) => matchesFilter(r, 'all', []))).toHaveLength(3);
-    expect([semi, auto, none].filter((r) => matchesFilter(r, 'any', []))).toEqual([semi, auto]);
-    expect([semi, auto, none].filter((r) => matchesFilter(r, 'semi', []))).toEqual([semi]);
-    expect([semi, auto, none].filter((r) => matchesFilter(r, 'all', ['pour_over']))).toEqual([semi, none]);
-    expect([semi, auto, none].filter((r) => matchesFilter(r, 'all', ['pour_over', 'siphon']))).toEqual([none]);
+    const rows = [semi, unknownType, none];
+    expect(rows.filter((r) => matchesFilter(r, 'all', []))).toHaveLength(3);
+    expect(rows.filter((r) => matchesFilter(r, 'yes', []))).toEqual([semi, unknownType]);
+    expect(rows.filter((r) => matchesFilter(r, 'all', ['pour_over']))).toEqual([semi, none]);
+    expect(rows.filter((r) => matchesFilter(r, 'all', ['pour_over', 'siphon']))).toEqual([none]);
   });
 
   it('writes checked dates for each language', () => {

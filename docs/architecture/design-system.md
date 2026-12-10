@@ -25,14 +25,11 @@
 | `--map-bg` | Map area before tiles load | `#e7e8dc` | `#2f312b` |
 | `--accent` | Headline word, links, focus, Directions | `#b34b32` | `#e78360` |
 | `--accent-text` | Text on accent | `#ffffff` | `#21231f` |
-| `--status-semi-bg` | Semi-automatic pill fill | `#286149` | `#28543c` |
-| `--status-semi-text` | Semi-automatic pill text | `#ffffff` | `#e4f3e7` |
-| `--status-auto-bg` | Fully automatic pill fill | `#efe2c4` | `#70541f` |
-| `--status-auto-text` | Fully automatic pill text | `#62430f` | `#fff0c9` |
+| `--status-machine-bg` | "Espresso machine" pill fill (plan 08) | `#286149` | `#28543c` |
+| `--status-machine-text` | "Espresso machine" pill text | `#ffffff` | `#e4f3e7` |
 | `--status-none-bg` | No-machine pill fill, sample notice | `#e1e4e6` | `#4a555e` |
 | `--status-none-text` | No-machine pill text, sample notice | `#414a52` | `#e5e9eb` |
-| `--pin-semi` | Semi-automatic map pin | `#286149` | `#2f7a59` |
-| `--pin-auto` | Fully automatic map pin | `#775417` | `#8a6420` |
+| `--pin-machine` | "Espresso machine" map pin | `#286149` | `#2f7a59` |
 | `--pin-none` | No-machine map pin | `#555e67` | `#5d6873` |
 | `--pin-text` | Icon on a pin | `#ffffff` | `#ffffff` |
 
@@ -51,14 +48,11 @@ WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자
 | `--accent` on `--bg` | Headline word, links on page | 4.5:1 | 4.77:1 | 5.90:1 |
 | `--accent-text` on `--accent` | Directions button, filter count | 4.5:1 | 5.29:1 | 5.90:1 |
 | `--bg` on `--text` | Selected segment in the filter (inverted) | 4.5:1 | 13.92:1 | 13.40:1 |
-| `--status-semi-text` on `--status-semi-bg` | Semi-automatic pill, chosen method chip | 4.5:1 | 7.25:1 | 7.54:1 |
-| `--status-auto-text` on `--status-auto-bg` | Fully automatic pill | 4.5:1 | 7.02:1 | 6.23:1 |
+| `--status-machine-text` on `--status-machine-bg` | "Espresso machine" pill, chosen method chip | 4.5:1 | 7.25:1 | 7.54:1 |
 | `--status-none-text` on `--status-none-bg` | No-machine pill, sample notice | 4.5:1 | 7.07:1 | 6.24:1 |
-| `--pin-text` on `--pin-semi` | Semi-automatic pin icon | 3:1 | 7.25:1 | 5.19:1 |
-| `--pin-text` on `--pin-auto` | Fully automatic pin icon | 3:1 | 6.85:1 | 5.35:1 |
+| `--pin-text` on `--pin-machine` | "Espresso machine" pin icon | 3:1 | 7.25:1 | 5.19:1 |
 | `--pin-text` on `--pin-none` | No-machine pin icon | 3:1 | 6.60:1 | 5.69:1 |
-| `--pin-semi` on OSM land | Semi-automatic pin on the map | 3:1 | 6.32:1 | 4.52:1 |
-| `--pin-auto` on OSM land | Fully automatic pin on the map | 3:1 | 5.97:1 | 4.66:1 |
+| `--pin-machine` on OSM land | "Espresso machine" pin on the map | 3:1 | 6.32:1 | 4.52:1 |
 | `--pin-none` on OSM land | No-machine pin on the map | 3:1 | 5.75:1 | 4.95:1 |
 
 ## 글자

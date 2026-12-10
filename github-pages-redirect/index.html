@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved · 移転しました</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://espresso-japan.juha.dev/">
+<meta http-equiv="refresh" content="0; url=https://espresso-japan.juha.dev/">
+<script>
+  // The site moved to its own subdomain (ADR-0009). Keep the page path: /anyone-can-build-coffee/en/cafe/x/ -> /en/cafe/x/
+  var rest = location.pathname.replace(/^\/anyone-can-build-coffee/, '') || '/';
+  location.replace('https://espresso-japan.juha.dev' + rest + location.search + location.hash);
+</script>
+</head>
+<body>
+<p>This site has moved to <a href="https://espresso-japan.juha.dev/">espresso-japan.juha.dev</a>.</p>
+<p lang="ja">このサイトは <a href="https://espresso-japan.juha.dev/">espresso-japan.juha.dev</a> に移転しました。</p>
+</body>
+</html>

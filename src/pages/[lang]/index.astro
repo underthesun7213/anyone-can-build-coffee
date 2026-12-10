@@ -1,20 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CafeCard from '../../components/CafeCard.astro';
-import { LANGS, METHOD_LABELS, isEspresso, methodOrder, type Lang, type MethodCode } from '../../lib/codes.ts';
-import { loadSiteData } from '../../lib/load-data.ts';
-import { withBase } from '../../lib/lang.ts';
+import { METHOD_LABELS, isEspresso, methodOrder, type Lang, type MethodCode } from '../../lib/codes.ts';
+import { getSiteData } from '../../lib/site-data.ts';
+import { langParam, withBase } from '../../lib/lang.ts';
 import { t } from '../../i18n/strings.ts';
 import { jsonForScript, mapPoints } from '../../lib/map.ts';
 import '../../styles/map.css';
 
-export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
-}
-
-const lang = Astro.params.lang as Lang;
+// Rendered on each request from the database (ADR-0009). Browsers may reuse it for a minute.
+const lang = langParam(Astro.params.lang);
+if (!lang) return Astro.rewrite('/404/');
+Astro.response.headers.set('Cache-Control', 'public, max-age=60');
 const base = import.meta.env.BASE_URL;
-const { cafes, chains, stations } = loadSiteData();
+const { cafes, chains, stations, lastUpdated } = await getSiteData();
 const chainById = new Map(chains.map((c) => [c.id, c]));
 const stationById = new Map(stations.map((s) => [s.id, s]));
 // Closed and moved cafes are handled in a later plan; the list shows active ones.
@@ -30,7 +29,7 @@ const filterMethods = [...new Set(listed.flatMap((c) => c.methods.map((m) => m.c
   .sort((a, b) => methodOrder(a as MethodCode) - methodOrder(b as MethodCode)) as MethodCode[];
 const headlineEm = t(lang, 'headlineEm');
 ---
-<Base lang={lang} title={t(lang, 'listTitle')} rest="" wide>
+<Base lang={lang} title={t(lang, 'listTitle')} rest="" wide lastUpdated={lastUpdated}>
   <section class="intro">
     <p class="eyebrow">{t(lang, 'area')}</p>
     <h1>{t(lang, 'headlineBefore')}{headlineEm && <em>{headlineEm}</em>}{t(lang, 'headlineAfter')}</h1>
@@ -118,8 +117,7 @@ const headlineEm = t(lang, 'headlineEm');
         <legend>{t(lang, 'espressoSetup')}</legend>
         <div class="segmented">
           <label><input type="radio" name="espresso" value="all" checked /><span>{t(lang, 'filterAll')}</span></label>
-          <label><input type="radio" name="espresso" value="any" /><span>{t(lang, 'filterAny')}</span></label>
-          <label><input type="radio" name="espresso" value="semi" /><span>{t(lang, 'filterSemi')}</span></label>
+          <label><input type="radio" name="espresso" value="yes" /><span>{t(lang, 'filterYes')}</span></label>
         </div>
       </fieldset>
       {filterMethods.length > 0 && (
@@ -306,9 +304,9 @@ const headlineEm = t(lang, 'headlineEm');
     cursor: pointer;
   }
   .check-chips input:checked + span {
-    background: var(--status-semi-bg);
-    border-color: var(--status-semi-bg);
-    color: var(--status-semi-text);
+    background: var(--status-machine-bg);
+    border-color: var(--status-machine-bg);
+    color: var(--status-machine-text);
   }
   .segmented input:focus-visible + span,
   .check-chips input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }

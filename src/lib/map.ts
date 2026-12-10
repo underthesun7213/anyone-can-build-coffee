@@ -1,7 +1,7 @@
 // Map logic with no DOM or Leaflet imports, so it can be unit-tested
 // (docs/plans/03-map.md, ADR-0007). src/client/map.ts wires it to Leaflet.
 
-import type { Lang } from './codes.ts';
+import { hasMachine, type Lang } from './codes.ts';
 import { iconSvg, STATUS_SHORT, type EspressoStatus } from './icons.ts';
 import type { Cafe } from './load-data.ts';
 
@@ -31,12 +31,9 @@ export const TILE_OPTIONS = {
 /** Marker size: at least the 44 px tap target (02-design §2.1). */
 export const MARKER_SIZE = 44;
 
-/** The marker follows the strongest badge: semi first, then auto, then none (03-map §5.1). */
+/** The badge and marker status (plan 08): any machine code is "machine", otherwise "none". */
 export function markerStatus(cafe: Cafe): EspressoStatus {
-  const codes = cafe.methods.map((m) => m.code);
-  if (codes.includes('espresso_semi')) return 'espresso_semi';
-  if (codes.includes('espresso_auto')) return 'espresso_auto';
-  return 'espresso_none';
+  return cafe.methods.some((m) => hasMachine(m.code)) ? 'espresso_machine' : 'espresso_none';
 }
 
 export function mapPoints(cafes: Cafe[], lang: Lang, hrefOf: (cafe: Cafe) => string): MapPoint[] {

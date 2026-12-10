@@ -1,0 +1,32 @@
+# Plan reviews — plans 07, 09, 10, 11, 12 (2026-12-10)
+
+**요약 (창업자용):** 다섯 계획 모두 두 명의 페르소나가 문서만 보고 리뷰했다. 공통 결론은 "M0 통과 전에는 핵심(에스프레소 단골)에 직접 닿는 것만 만든다"이다. 바로 만들 만한 것은 10번("Was it as listed?")뿐이고, 그것도 쓰기 경로(Worker 엔드포인트), 질문 문구(기계가 아니라 메뉴 기준), "No" 처리 방식을 먼저 고쳐야 한다. 12번은 디자인 정리 자체는 찬성이지만 두 방향 모두 색 대비 기준을 통과하지 못하고 다른 클리셰로 바뀌는 수준이라 다시 짜야 하며, 이름 변경은 PRD §14의 이름 테스트를 건너뛰므로 따로 떼어야 한다. 9번은 Doutor를 아직 "no"라고 적고 있어 데이터와 어긋난다. 11번은 두 리뷰 모두 보류(M2 기능, 넓은 층 대상, 측정 수단 없음)이고, 7번은 지금 데이터가 마이그레이션으로 들어가는 방식과 맞지 않아 다시 짜야 한다.
+
+Each plan got two adversarial persona reviews, written from the documents and the code only. Verdicts use: Approve / Approve with changes / Rework / Defer. The founder records accept/reject per objection in each plan.
+
+## Summary
+
+| Plan | Reviews | Verdict | Top 3 objections |
+|---|---|---|---|
+| [07 Admin cafe editor](../../plans/07-admin-cafe-editor.md) | [CPO](07-CPO.md): Rework · [CTO](07-CTO.md): Defer, rework | **Rework, then defer** | 1. It creates a second write path straight to production, outside git, while every data change since plan 06 ships as a reviewed migration (plan 09 keeps doing so); production and a fresh `db reset` drift apart. 2. It is sized on correction submissions that barely exist before launch, and its metric (`created_at` → `updated_at`) measures the admin's delay, not the tool. The real admin work is adding the next 15–20 cafes and chain data, which it can't edit. 3. `admin_save_cafe` has one `note` for two audiences (can leak the admin note to submitters), an unspecified replace-all write order, and can't produce valid rows for required fields; nothing guarantees a source and date on every saved fact. |
+| [09 Chain guide](../../plans/09-chain-guide.md) | [CEO](09-CEO.md): Defer · [CPO](09-CPO.md): Approve with changes | **Split: ship two small fixes now, defer the guide** (if built, decision 1 (a) only) | 1. Stale fact: the plan says "Doutor: no", but since PRD §21 #4 Doutor is `espresso_machine` with a "some stores don't serve espresso" note — and the planned list row ("Doutor: Espresso machine, 14 stores") hides that caveat from espresso regulars. 2. It serves the wider "latte at a chain" layer that PRD §3 (2026-12-10) says not to target yet, and moves no M0 test (~10–16 hours). 3. Its payoff relies on "the next Reddit post", a public launch the M0 go rule doesn't allow yet, and the success measure doesn't exist. |
+| [10 Was it as listed?](../../plans/10-was-it-as-listed.md) | [CPO](10-CPO.md): Approve with changes · [CTO](10-CTO.md): Rework (small) | **Rework (small), then build first** | 1. The 30-answers-per-cafe-per-day cap on a direct anonymous browser→Supabase call turns spam into a lockout (~1,200 calls/day silences every cafe), and Supabase sees the visitor's IP, contradicting the About page. Fix: same-origin `POST /api/listed` in the Worker with a per-IP limit. 2. The question asks about a machine ("They have one"), but PRD §5 defines the status by whether espresso/Americano is served; latte-only cafes and Doutor stores yield answers right by the words but wrong by the rule. 3. A "No" changes nothing (fact, date, next visitor), the function signature can't do the "No → reason" step in Done when 3, and the 80% metric has no denominator or minimum and mixes chain stores. |
+| [11 Shareable list](../../plans/11-shareable-list.md) | [CPO](11-CPO.md): Defer · [CEO](11-CEO.md): Defer | **Defer until M0 passes** | 1. It serves cafe hoppers, the layer PRD §3 says not to target yet, and is an M2 feature while M0 hasn't passed. 2. No evidence ("Nobody in the Reddit threads asked to share a list") and no way to measure it: it leans on GoatCounter page counts that no plan sets up. 3. Bilingual bugs: `langPath` → `withBase` appends "/" to `list/?c=a,b`, so the last id becomes `b/` and is dropped on EN/JA switch (verified in `src/lib/lang.ts:20-25`); a "moved" link nests inside another link; closed cafes differ between sender and recipient. |
+| [12 Design refresh](../../plans/12-design-refresh.md) | [CPO](12-CPO.md): Approve with changes · [Design critic](12-Design.md): Rework | **Rework; take the rename out** | 1. Both directions swap one cliché for another (B: coffee browns + drawn crema cup; A: Tokyo-transit pastiche that may resemble a real operator's signage); neither puts on screen what only this site has — a sourced, dated fact. 2. The proposed colours fail the plan's own Done when 4 (rough figures: Concrete ~3.1:1, Signal yellow focus ~1.6:1, white on Crema ~2.9:1); no dark values, no replacement for the accent used by links, focus, buttons and errors; Done when 4–5 call manual checks "tested". 3. Done when 1 drops "(working name)" from an untested name, skipping PRD §14 test 4; "in Japan" oversells three stations, and "Cafe Espresso" reads like one cafe's name in both languages. |
+
+## Cross-plan conflicts
+
+- `src/pages/[lang]/cafe/[id].astro`: changed by 09 (chain link/caveat), 10 (the question block), 12 (whole look). Land 12's look before adding new blocks, or every new block is styled twice.
+- `src/i18n/strings.ts` and `tests/fixtures/sample-data.json`: touched by 09, 10, 11, 12. Build one plan at a time; don't run them in parallel branches.
+- Migrations: 07 (editor function), 09 (chain data), 10 (`listed_answers`) all add timestamped migrations; 07's direct writes would conflict with 09's data migrations (07-CTO objection 1).
+- 10 and 11 both assume analytics that 10 explicitly leaves out.
+
+## Suggested build order
+
+0. **First, not a plan:** the M0 tests themselves (interviews, the 4-week list test, the name test). Every review traces its main objection back to M0 not having passed.
+1. **Now, tiny:** from 09, fix the Doutor wording and the one-string label fix (09 decision 4). No new pages.
+2. **12, reworked, look only:** a hero built on a sourced, dated fact; contrast-checked light and dark tokens including the accent; no rename until the PRD name test runs. Before 09–11 add screens.
+3. **10, reworked:** Worker endpoint with per-IP limit, question worded by the menu rule, a defined "No" path and metric. It is the only accuracy signal left (PRD §20 #2) and serves the core user.
+4. **07, re-aimed at adding and fixing cafes through migrations** (or a form that writes a migration), only if data entry becomes the bottleneck.
+5. **09 chain guide (decision 1 (a), Tully's and Doutor)** in M1, with the caveat on the list row; drop the Reddit rationale.
+6. **11 shareable list:** after M0 passes and M2 opens, with a measure in place and the language-switch bug fixed.

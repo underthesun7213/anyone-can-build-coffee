@@ -1,6 +1,11 @@
 // Language choice and URL helpers (PRD v0.6 §10). Used in the browser and at build.
 
-import type { Lang } from './codes.ts';
+import { LANGS, type Lang } from './codes.ts';
+
+/** A language segment from the URL, or undefined for anything else (the page then answers 404). */
+export function langParam(value: string | undefined): Lang | undefined {
+  return (LANGS as readonly string[]).includes(value ?? '') ? (value as Lang) : undefined;
+}
 
 export const LANG_STORAGE_KEY = 'lang';
 

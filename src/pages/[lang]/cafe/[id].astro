@@ -3,24 +3,25 @@
 // then directions, how they brew, and where they are.
 import Base from '../../../layouts/Base.astro';
 import MethodList from '../../../components/MethodList.astro';
-import { LANGS, METHOD_LABELS, SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
-import { espressoMethods, loadSiteData, otherMethods } from '../../../lib/load-data.ts';
-import { withBase } from '../../../lib/lang.ts';
-import { isWebUrl } from '../../../lib/validate.ts';
+import { SOURCE_LABELS, type Lang } from '../../../lib/codes.ts';
+import { espressoMethods, otherMethods } from '../../../lib/load-data.ts';
+import { getSiteData } from '../../../lib/site-data.ts';
+import { langParam, withBase } from '../../../lib/lang.ts';
+import { isWebUrl } from '../../../lib/url.ts';
 import { markerStatus } from '../../../lib/map.ts';
 import { formatDate } from '../../../lib/list.ts';
-import { iconSvg } from '../../../lib/icons.ts';
+import { iconSvg, MACHINE_DETAIL, STATUS_SHORT } from '../../../lib/icons.ts';
 import { t } from '../../../i18n/strings.ts';
 
-export function getStaticPaths() {
-  const { cafes } = loadSiteData();
-  return LANGS.flatMap((lang) => cafes.map((cafe) => ({ params: { lang, id: cafe.id } })));
-}
-
-const lang = Astro.params.lang as Lang;
+// Rendered on each request from the database (ADR-0009). An unknown id is a 404 (plan 06 Done when 5).
+const lang = langParam(Astro.params.lang);
+if (!lang) return Astro.rewrite('/404/');
 const base = import.meta.env.BASE_URL;
-const { cafes, chains, stations } = loadSiteData();
-const cafe = cafes.find((c) => c.id === Astro.params.id)!;
+const { cafes, chains, stations, lastUpdated } = await getSiteData();
+const found = cafes.find((c) => c.id === Astro.params.id);
+if (!found) return Astro.rewrite('/404/');
+const cafe = found;
+Astro.response.headers.set('Cache-Control', 'public, max-age=60');
 const station = stations.find((s) => s.id === cafe.stationId);
 const chain = cafe.chainId ? chains.find((c) => c.id === cafe.chainId) : undefined;
 const other: Lang = lang === 'en' ? 'ja' : 'en';
@@ -28,13 +29,17 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${cafe.la
 const otherList = otherMethods(cafe);
 const status = markerStatus(cafe);
 // The method behind the headline status, for its source and checked date.
-const lead = espressoMethods(cafe).find((m) => m.code === status) ?? espressoMethods(cafe)[0];
+const espresso = espressoMethods(cafe);
+const lead = espresso[0];
+// Plan 08: the machine type is a detail line, only when a source names it.
+const details = espresso.filter((m) => m.code === 'espresso_semi' || m.code === 'espresso_auto');
+const plainCodes = espresso.filter((m) => m.code === 'espresso_machine' || m.code === 'espresso_none').map((m) => m.code);
 const sourceUrl = lead && isWebUrl(lead.sourceUrl) ? lead.sourceUrl : undefined;
 const sourceLine = lead
   ? t(lang, 'sourceChecked', { source: SOURCE_LABELS[lead.source][lang], date: formatDate(lead.checkedAt, lang) })
   : '';
 ---
-<Base lang={lang} title={cafe.name[lang]} rest={`cafe/${cafe.id}/`}>
+<Base lang={lang} title={cafe.name[lang]} rest={`cafe/${cafe.id}/`} lastUpdated={lastUpdated}>
   <p class="back-row"><a class="tap back" href={withBase(base, `${lang}/`)}>← {t(lang, 'backToList')}</a></p>
 
   <h1>{cafe.name[lang]}</h1>
@@ -42,15 +47,24 @@ const sourceLine = lead
 
   <section class={`status-hero status-${status}`} data-section="espresso" aria-labelledby="status-heading">
     <h2 id="status-heading" class="eyebrow">{t(lang, 'espressoStatus')}</h2>
-    <p class="status-big">
+    <p class="status-big" data-method={plainCodes[0]}>
       <Fragment set:html={iconSvg(status, 28, 'status-icon')} />
-      <span>{METHOD_LABELS[status][lang]}</span>
+      <span>{STATUS_SHORT[status][lang]}</span>
     </p>
-    <MethodList lang={lang} methods={espressoMethods(cafe)} kind="espresso" />
+    {details.length > 0 && (
+      <ul class="machine-detail" data-kind="machine-type">
+        {details.map((m) => (
+          <li data-method={m.code}>{MACHINE_DETAIL[m.code as 'espresso_semi' | 'espresso_auto'][lang]}</li>
+        ))}
+      </ul>
+    )}
     {sourceLine && (
       <p class="status-source" data-source={lead!.source}>
         {sourceUrl ? <a href={sourceUrl}>{sourceLine}</a> : sourceLine}
       </p>
+    )}
+    {chain && (
+      <p class="chain-note" data-chain-id={chain.id}>{t(lang, 'chainStore')}: {chain.name[lang]}. {chain.note[lang]}</p>
     )}
   </section>
 
@@ -58,16 +72,17 @@ const sourceLine = lead
     <a class="tap button button-primary directions" href={directions}>{t(lang, 'directions')}</a>
     {cafe.cafeUrl && isWebUrl(cafe.cafeUrl) && <a class="tap button" href={cafe.cafeUrl}>{t(lang, 'website')}</a>}
   </p>
+  <p class="actions account-actions">
+    <button type="button" class="tap button" data-save-cafe={cafe.id} aria-pressed="false" hidden>{t(lang, 'save')}</button>
+    <a class="tap button" data-save-sign-in href={withBase(base, `${lang}/account/`)}>{t(lang, 'signInToSave')}</a>
+    <a class="tap button" href={`${withBase(base, `${lang}/submit/`)}?cafe=${cafe.id}`}>{t(lang, 'suggestCorrection')}</a>
+  </p>
 
   {otherList.length > 0 && (
     <section class="block" data-section="other">
       <h2>{t(lang, 'howTheyBrew')}</h2>
       <MethodList lang={lang} methods={otherList} kind="other" />
     </section>
-  )}
-
-  {chain && (
-    <p class="chain-note" data-chain-id={chain.id}>{t(lang, 'chainStore')}: {chain.name[lang]}. {chain.note[lang]}</p>
   )}
 
   <section class="block">
@@ -80,6 +95,10 @@ const sourceLine = lead
     </dl>
   </section>
 </Base>
+
+<script>
+  import '../../../client/save-button.ts';
+</script>
 
 <style>
   .back-row { margin: 0 0 var(--space-4); }
@@ -96,8 +115,13 @@ const sourceLine = lead
     border: 1px solid var(--border);
     background: var(--surface);
   }
-  .status-espresso_semi { border-left: 6px solid var(--pin-semi); }
-  .status-espresso_auto { border-left: 6px solid var(--pin-auto); }
+  .status-espresso_machine { border-left: 6px solid var(--pin-machine); }
+  .machine-detail {
+    list-style: none;
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    font-weight: 600;
+  }
   .status-espresso_none { border-left: 6px solid var(--pin-none); }
   .status-hero .eyebrow { margin: 0; }
   .status-big {
@@ -116,10 +140,13 @@ const sourceLine = lead
   .status-source a { color: inherit; }
 
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0; }
+  .account-actions { margin-top: calc(-1 * var(--space-3)); }
+  .account-actions [hidden] { display: none; }
   .directions { flex: 1 1 12rem; }
   .block { margin: var(--space-6) 0; }
   .block h2 { margin: 0 0 var(--space-3); }
   .chain-note {
+    margin: var(--space-3) 0 0;
     padding: var(--space-3);
     border-left: 3px solid var(--border);
     color: var(--text-muted);

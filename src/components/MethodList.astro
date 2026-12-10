@@ -1,7 +1,7 @@
 ---
 // Espresso methods as badges, other methods as chips (docs/plans/02-design.md §2.3, §2.4).
 import EspressoBadge from './EspressoBadge.astro';
-import { METHOD_LABELS, type Lang } from '../lib/codes.ts';
+import { METHOD_LABELS, hasMachine, type Lang } from '../lib/codes.ts';
 import type { Method } from '../lib/load-data.ts';
 
 interface Props {
@@ -17,7 +17,7 @@ const { lang, methods, kind } = Astro.props;
     {methods.map((m) => (
       <li>
         {kind === 'espresso' ? (
-          <EspressoBadge lang={lang} status={m.code as 'espresso_semi' | 'espresso_auto' | 'espresso_none'} />
+          <EspressoBadge lang={lang} status={hasMachine(m.code) ? 'espresso_machine' : 'espresso_none'} />
         ) : (
           <span class="chip" data-method={m.code}>{METHOD_LABELS[m.code][lang]}</span>
         )}

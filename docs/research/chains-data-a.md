@@ -72,6 +72,11 @@ Status: 조사 완료 (초안) · 확인일: 2026-11-27
     - 같은 주석이 2024년 소금캐러멜 라떼, 2025년 벚꽃 라떼 보도자료에도 있다 ([2024](https://www.doutor.co.jp/news/newsrelease/detail/20240919092821.html), [2025](https://www.doutor.co.jp/news/newsrelease/detail/20250205160921.html)).
     - カフェ・ラテ·アイスカフェ・ラテ 공식 페이지에는 "일부 매장은 카페오레(드립 커피 + 우유)를 판매한다"는 주석이 있다 ([アイスカフェ・ラテ](https://www.doutor.co.jp/dcs/menu/detail/20110912122326.html)).
     - 해석: 에스프레소 머신이 없는 매장이 있다. 체인 대표 커피는 머신 드립이고, 에스프레소는 매장에 따라 있다. PRD v0.6 §4는 매장별 예외를 다루지 않으므로 체인 단위로는 `espresso_auto`(보통) + `batch_brew`로 기록하고, 체인 페이지 메모에 "일부 매장은 에스프레소 대신 진한 드립"을 적는다.
+  - **재확인 (2026-12-10, 창업자 결정: `espresso_machine`):**
+    - 현재 공식 핫 드링크 메뉴에 エスプレッソコーヒー(S 300엔, M 350엔)가 단품으로 있다 ([메뉴](https://www.doutor.co.jp/dcs/menu/list/hotdrink.html), [상세](https://www.doutor.co.jp/dcs/menu/detail/20110907154201.html)). 11-27의 "에스프레소·아메리카노 없음" 판단은 이 메뉴와 맞지 않는다.
+    - アメリカンコーヒー의 공식 설명은 "苦味が少なく、すっきりとした味わい"뿐이다 ([상세](https://www.doutor.co.jp/dcs/menu/detail/20110907153900.html)). 에스프레소로 만든 아메리카노인지 알 수 없으므로 근거로 쓰지 않는다.
+    - 공식 매장 검색에는 메뉴 필터(모닝, 핫샌드, 소프트크림, 디카페인 등)가 있지만 에스프레소 필터가 없고, 매장 상세에도 표시가 없다 ([매장 검색](https://shop.doutor.co.jp/doutor/spot/list)). 어느 매장에 에스프레소가 없는지는 알 수 없다.
+    - 기종은 공식에 없으므로 `espresso_auto`가 아니라 `espresso_machine`. 일부 매장 예외는 체인 메모에 적고, 매장 페이지에서 배지 바로 아래에 보인다.
   - **아이스커피:** 매장 밀로 주문 직전에 갈아 저온 추출한 뒤 냉각한다(공식). 에스프레소에 물을 붓는 아메리카노 방식이 아니다 ([アイスコーヒーのこだわり](https://www.doutor.co.jp/dcs/taste/icedcoffee.html)).
 - **기타 추출 방식:** 블렌드는 머신 드립이고, 蒸らし 공정까지 자동화했다 ([steam.html](https://www.doutor.co.jp/dcs/taste/steam.html)). 추출한 커피를 잠시 담아 두는 保温タンク가 있다 ([water.html](https://www.doutor.co.jp/dcs/taste/water.html)).
 - **알려진 점:** 저가 셀프서비스 블렌드 커피 중심의 일본 최대 토종 커피숍 체인이다. 원두는 자사 직화 배전이다.

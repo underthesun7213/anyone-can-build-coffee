@@ -97,3 +97,8 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 
 /* `hidden` always wins over a component's display rule (forms and panels toggled by scripts). */
 [hidden] { display: none !important; }
+
+/* Signed-out prompt on My list and Send: the sentence, then the button on its own line
+   (founder, 2026-12-11, after Airbnb's signed-out wishlist page). */
+.sign-in-prompt:not([hidden]) { display: grid; justify-items: start; gap: var(--space-4); }
+.sign-in-prompt p { margin: 0; }

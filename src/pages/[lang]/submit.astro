@@ -22,10 +22,10 @@ const cafes = cafeIndex(siteData, lang, base);
     <p class="muted">{t(lang, 'submitIntro')}</p>
     <p class="muted" data-when="loading">{t(lang, 'loading')}</p>
     <p class="notice-box" data-when="off" hidden>{t(lang, 'authOff')}</p>
-    <p data-when="signed-out" hidden>
-      {t(lang, 'submitSignIn')}
+    <div class="sign-in-prompt" data-when="signed-out" hidden>
+      <p>{t(lang, 'submitSignIn')}</p>
       <a class="button button-primary tap" data-sign-in-link href="../account/">{t(lang, 'navSignIn')}</a>
-    </p>
+    </div>
     <p class="notice-box" data-when="sent" hidden role="status">
       {t(lang, 'sent')} <a href="../account/">{t(lang, 'navAccount')}</a>
     </p>

@@ -61,8 +61,11 @@ export const STRINGS = {
   navMyList: { en: 'My list', ja: 'マイリスト' },
   navSignIn: { en: 'Sign in', ja: 'ログイン' },
   navAccount: { en: 'Account', ja: 'アカウント' },
-  signInTitle: { en: 'Sign in', ja: 'ログイン' },
-  signInGoogle: { en: 'Sign in with Google', ja: 'Googleでログイン' },
+  // One page for both (founder, 2026-12-11, after comparing Claude, Linear, Vercel, Notion, GitHub, note):
+  // with Google as the only way in, signing in and signing up are the same step.
+  signInTitle: { en: 'Sign in or create an account', ja: 'ログイン・新規登録' },
+  signInGoogle: { en: 'Continue with Google', ja: 'Googleで続ける' },
+  signInNew: { en: "New here? This button creates your account. There's no separate sign-up.", ja: '初めての方もこのボタンで登録できます。別の登録は不要です。' },
   signInLead: { en: 'Browsing needs no account. Signing in adds two things:', ja: '閲覧にアカウントは不要です。ログインすると、次の2つができます。' },
   signInPerkSave: { en: 'Save cafes to My list', ja: 'カフェをマイリストに保存' },
   signInPerkSend: { en: 'Send a new cafe or a correction', ja: '新しいカフェや訂正を送る' },
@@ -136,10 +139,13 @@ export const STRINGS = {
     en: 'Removes your login, your saved cafes and your submissions. This cannot be undone.',
     ja: 'ログイン情報、保存したカフェ、投稿をすべて削除します。元に戻せません。',
   },
-  confirmDeleteAccount: {
-    en: 'Delete your account and everything saved with it? This cannot be undone.',
-    ja: 'アカウントと保存したデータをすべて削除しますか？元に戻せません。',
+  deleteConfirmLead: {
+    en: 'This deletes your sign-in on this site, every cafe you saved and every submission you sent. It cannot be undone.',
+    ja: 'このサイトのログイン、保存したカフェ、送った投稿がすべて削除されます。元に戻せません。',
   },
+  deleteConfirmType: { en: 'To confirm, type your email address', ja: '確認のため、メールアドレスを入力してください' },
+  deleteForever: { en: 'Delete forever', ja: '完全に削除する' },
+  keepAccount: { en: 'Keep my account', ja: '削除しない' },
   accountDeleted: { en: 'Your account was deleted.', ja: 'アカウントを削除しました。' },
   aboutTitle: { en: 'About and privacy', ja: 'このサイトとプライバシー' },
   navAbout: { en: 'About and privacy', ja: 'このサイトとプライバシー' },

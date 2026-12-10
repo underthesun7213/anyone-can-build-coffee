@@ -29,9 +29,10 @@
   /* Map pins: same hue as the pill, dark enough for a white icon */
   --pin-machine: #286149;
   --pin-none: #5f6368;
+  --danger: #b3261e;
   --pin-text: #ffffff;
 
-  /* "Sign in with Google" button, Google's Light style (branding guidelines) */
+  /* "Continue with Google" button, Google's Light style (branding guidelines) */
   --gsi-bg: #ffffff;
   --gsi-border: #747775;
   --gsi-text: #1f1f1f;
@@ -86,6 +87,7 @@
 
   --pin-machine: #2f7a59;
   --pin-none: #686c71;
+  --danger: #f2b8b5;
   --pin-text: #ffffff;
 
   /* Google's Dark style */

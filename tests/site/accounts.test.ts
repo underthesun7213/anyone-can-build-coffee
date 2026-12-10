@@ -53,8 +53,12 @@ describe('account pages', () => {
   });
 
   it('offer Google sign-in, saving and corrections where they belong', () => {
-    expect(page('en/account/index.html')).toContain('Sign in with Google');
-    expect(page('ja/account/index.html')).toContain('Googleでログイン');
+    // One page for signing in and signing up (2026-12-11).
+    expect(page('en/account/index.html')).toContain('Continue with Google');
+    expect(page('en/account/index.html')).toContain('Sign in or create an account');
+    expect(page('en/account/index.html')).toContain('no separate sign-up');
+    expect(page('ja/account/index.html')).toContain('Googleで続ける');
+    expect(page('ja/account/index.html')).toContain('ログイン・新規登録');
     const cafe = page('en/cafe/sample-roastery/index.html');
     expect(cafe).toMatch(/<button[^>]*data-save-cafe="sample-roastery"[^>]*hidden/);
     expect(cafe).toContain('data-save-sign-in');

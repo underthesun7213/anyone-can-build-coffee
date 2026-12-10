@@ -3,7 +3,8 @@
 import type { Lang } from '../lib/codes.ts';
 
 export const STRINGS = {
-  siteName: { en: 'Coffee Finder Japan (working name)', ja: 'コーヒーファインダー（仮）' },
+  // Founder, 2026-12-10/11: "Cafe Espresso in Japan"; Japanese カフェ・エスプレッソ・イン・ジャパン (plan 12, question 2 (a)).
+  siteName: { en: 'Cafe Espresso in Japan', ja: 'カフェ・エスプレッソ・イン・ジャパン' },
   tagline: {
     en: 'Can you get espresso made on an espresso machine at this cafe?',
     ja: 'このカフェでエスプレッソマシンのエスプレッソは飲める？',

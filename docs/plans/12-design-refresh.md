@@ -131,6 +131,7 @@ The one thing every espresso has is crema: a hazel-brown layer with lighter stre
    - Recommendation: (a). It comes from how this site is used (by station), it is less likely to look like any other coffee site, and its font covers Japanese and English in one family.
 2. **Japanese name:** (a) カフェ・エスプレッソ・イン・ジャパン, (b) エスプレッソが飲めるカフェ, (c) keep English only in both languages.
    - Recommendation: (b). It says what the site does in plain Japanese. The English name stays the brand in both.
+   - **Decided 2026-12-11: (a)** — the founder: "カフェ・エスプレッソ・イン・ジャパン". Built on its own, ahead of the rest of this plan: the header and page titles now say "Cafe Espresso in Japan" / カフェ・エスプレッソ・イン・ジャパン, with no "(working name)".
 3. **Dark mode:** (a) keep it, with the new colours, (b) drop it.
    - Recommendation: (a). It already exists and is tested.
 4. **Try both first?** (a) build the chosen direction only, (b) build both on the home page behind a switch for one day, pick from screenshots.

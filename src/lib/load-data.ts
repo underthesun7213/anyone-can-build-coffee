@@ -139,3 +139,26 @@ export function espressoMethods(cafe: Cafe): Method[] {
 export function otherMethods(cafe: Cafe): Method[] {
   return cafe.methods.filter((m) => !isEspresso(m.code));
 }
+
+/** Methods that share one source: the same kind, link and checked date. */
+export interface SourceGroup {
+  methods: Method[];
+  source: Method['source'];
+  sourceUrl: string;
+  checkedAt: string;
+}
+
+/**
+ * The sources behind a list of methods, one entry per distinct source (founder, 2026-12-11:
+ * every method on the cafe page shows where it came from and when). Order follows the methods.
+ */
+export function sourceGroups(methods: Method[]): SourceGroup[] {
+  const groups = new Map<string, SourceGroup>();
+  for (const m of methods) {
+    const key = `${m.source}|${m.sourceUrl}|${m.checkedAt}`;
+    const group = groups.get(key);
+    if (group) group.methods.push(m);
+    else groups.set(key, { methods: [m], source: m.source, sourceUrl: m.sourceUrl, checkedAt: m.checkedAt });
+  }
+  return [...groups.values()];
+}

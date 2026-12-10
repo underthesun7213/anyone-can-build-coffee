@@ -79,6 +79,16 @@ describe('list page', () => {
 });
 
 describe('cafe page', () => {
+  it('shows where the other methods came from and when (2026-12-11)', () => {
+    const en = page('en/cafe/sample-espresso-bar/index.html');
+    const list = en.match(/<ul class="method-sources"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
+    // One source for all of them: one line, linked, with no method names in front.
+    expect(list.match(/<li/g)).toHaveLength(1);
+    expect(list).toMatch(/<a href="https:\/\/example\.com\/"[^>]*>[^<]*checked 27 Nov 2026<\/a>/);
+    expect(list).not.toContain('method-sources-for');
+    expect(page('ja/cafe/sample-espresso-bar/index.html')).toMatch(/class="method-sources"[\s\S]*?2026年11月27日確認/);
+  });
+
   it('heads the other methods "Also brews" when the cafe has a machine, "How they brew" when not', () => {
     const heading = (html: string) => html.match(/data-section="other"[^>]*>\s*<h2[^>]*>([^<]*)</)?.[1];
     expect(heading(page('en/cafe/sample-espresso-bar/index.html'))).toBe('Also brews');

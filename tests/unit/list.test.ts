@@ -25,3 +25,18 @@ describe('list logic', () => {
     expect(formatDate('not a date', 'en')).toBe('not a date');
   });
 });
+
+describe('sources of the other methods (cafe page)', () => {
+  it('groups methods that share a source, kind and date, in their order', async () => {
+    const { sourceGroups } = await import('../../src/lib/load-data.ts');
+    const m = (code: string, sourceUrl: string, checkedAt = '2026-12-01') =>
+      ({ code, source: 'cafe_site', sourceUrl, sourceUrl2: '', checkedAt }) as never;
+    const groups = sourceGroups([m('hand_drip', 'https://a.test/'), m('siphon', 'https://b.test/'), m('french_press', 'https://a.test/')]);
+    expect(groups.map((g) => [g.sourceUrl, g.methods.map((x: { code: string }) => x.code)])).toEqual([
+      ['https://a.test/', ['hand_drip', 'french_press']],
+      ['https://b.test/', ['siphon']],
+    ]);
+    // Same link, checked on another day: a separate line.
+    expect(sourceGroups([m('hand_drip', 'https://a.test/'), m('siphon', 'https://a.test/', '2026-12-05')])).toHaveLength(2);
+  });
+});

@@ -32,6 +32,9 @@
 | `--pin-machine` | "Espresso machine" map pin | `#286149` | `#2f7a59` |
 | `--pin-none` | No-machine map pin | `#555e67` | `#5d6873` |
 | `--pin-text` | Icon on a pin | `#ffffff` | `#ffffff` |
+| `--gsi-bg` | "Sign in with Google" button fill (Google's Light / Dark style) | `#ffffff` | `#131314` |
+| `--gsi-border` | Google button border | `#747775` | `#8e918f` |
+| `--gsi-text` | Google button label | `#1f1f1f` | `#e3e3e3` |
 
 다크 모드의 강조색 버튼은 흰 글자가 2.69:1로 모자라서, `--accent-text`를 어두운 색으로 바꿨다.
 
@@ -52,6 +55,7 @@ WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자
 | `--status-none-text` on `--status-none-bg` | No-machine pill, sample notice | 4.5:1 | 7.07:1 | 6.24:1 |
 | `--pin-text` on `--pin-machine` | "Espresso machine" pin icon | 3:1 | 7.25:1 | 5.19:1 |
 | `--pin-text` on `--pin-none` | No-machine pin icon | 3:1 | 6.60:1 | 5.69:1 |
+| `--gsi-text` on `--gsi-bg` | Google sign-in button label | 4.5:1 | 16.48:1 | 14.47:1 |
 | `--pin-machine` on OSM land | "Espresso machine" pin on the map | 3:1 | 6.32:1 | 4.52:1 |
 | `--pin-none` on OSM land | No-machine pin on the map | 3:1 | 5.75:1 | 4.95:1 |
 

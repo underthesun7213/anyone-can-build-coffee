@@ -29,6 +29,11 @@
   --pin-none: #555e67;
   --pin-text: #ffffff;
 
+  /* "Sign in with Google" button, Google's Light style (branding guidelines) */
+  --gsi-bg: #ffffff;
+  --gsi-border: #747775;
+  --gsi-text: #1f1f1f;
+
   /* Type */
   --font-sans: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-ja: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
@@ -79,5 +84,10 @@
     --pin-machine: #2f7a59;
     --pin-none: #5d6873;
     --pin-text: #ffffff;
+
+    /* Google's Dark style */
+    --gsi-bg: #131314;
+    --gsi-border: #8e918f;
+    --gsi-text: #e3e3e3;
   }
 }

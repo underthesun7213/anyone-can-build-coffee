@@ -63,7 +63,10 @@ async function init(root: HTMLElement) {
   const { data, error } = await db.auth.getSession();
   if (error) fail(error);
   const user = data.session?.user;
-  if (!user) return showState(root, 'signed-out');
+  if (!user) {
+    root.querySelector<HTMLElement>('[data-next-note]')!.hidden = !next;
+    return showState(root, 'signed-out');
+  }
   if (next) return location.replace(next); // came here to sign in on the way to another page
 
   root.querySelector('[data-who]')!.textContent = t('signedInAs', { email: user.email ?? '' });

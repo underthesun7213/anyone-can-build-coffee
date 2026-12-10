@@ -34,11 +34,11 @@ const updated = '2026-12-06';
         <ul>
           <li><strong>Your location</strong> is used only inside your browser, when you tap "Near me", to sort the list. It is never sent to us.</li>
           <li><strong>The map</strong> loads its images from OpenStreetMap's servers, which see your IP address like any website you visit.</li>
-          <li><strong>Hosting:</strong> the site is served by Cloudflare, which keeps its own server logs. The cafe data is read from Supabase (Tokyo region); that request comes from Cloudflare, not from your browser.</li>
+          <li><strong>Hosting:</strong> the site is served by Cloudflare, which keeps its own server logs. The cafe data is read from Supabase (Sydney region, Australia); that request comes from Cloudflare, not from your browser.</li>
           <li><strong>Your language choice</strong> is kept in your browser (localStorage) so the site opens in the same language next time.</li>
         </ul>
 
-        <h2>If you sign in</h2>
+        <h2 id="signing-in">If you sign in</h2>
         <p>Signing in is only needed to save cafes to My list and to send a cafe or a correction. You sign in with your Google account.</p>
         <table>
           <thead><tr><th>What we store</th><th>Why</th></tr></thead>
@@ -49,7 +49,7 @@ const updated = '2026-12-06';
           </tbody>
         </table>
         <ul>
-          <li><strong>Where:</strong> in a database run by Supabase, Inc. (a US company), in its Tokyo region. Google handles the sign-in itself.</li>
+          <li><strong>Where:</strong> in a database run by Supabase, Inc. (a US company), in its Sydney region (Australia). Google handles the sign-in itself.</li>
           <li><strong>Who sees it:</strong> only you, and the founder when reviewing submissions. Each person's data is protected by the database's row-level security. We never sell or share it, and we don't use it for advertising.</li>
           <li><strong>How long:</strong> until you delete your account.</li>
           <li><strong>Accepted submissions:</strong> the cafe facts you sent (not your email or id) may be added to the public cafe list, with their source link.</li>
@@ -68,11 +68,11 @@ const updated = '2026-12-06';
         <ul>
           <li><strong>位置情報</strong>は「近い順」を押したときに、ブラウザの中だけで一覧の並べ替えに使います。運営者には送られません。</li>
           <li><strong>地図</strong>の画像は OpenStreetMap のサーバーから読み込まれ、通常のウェブサイトと同様に IP アドレスが相手に伝わります。</li>
-          <li><strong>ホスティング</strong>は Cloudflare で、Cloudflare がサーバーログを保存します。カフェのデータは Supabase（東京リージョン）から読み込みますが、その通信は Cloudflare から行われ、あなたのブラウザからではありません。</li>
+          <li><strong>ホスティング</strong>は Cloudflare で、Cloudflare がサーバーログを保存します。カフェのデータは Supabase（シドニーリージョン、オーストラリア）から読み込みますが、その通信は Cloudflare から行われ、あなたのブラウザからではありません。</li>
           <li><strong>表示言語</strong>は次回も同じ言語で開くよう、ブラウザ（localStorage）に保存します。</li>
         </ul>
 
-        <h2>ログインする場合</h2>
+        <h2 id="signing-in">ログインする場合</h2>
         <p>ログインが必要なのは、マイリストへの保存と、カフェの登録・訂正を送るときだけです。Google アカウントでログインします。</p>
         <table>
           <thead><tr><th>保存する情報</th><th>目的</th></tr></thead>
@@ -83,7 +83,7 @@ const updated = '2026-12-06';
           </tbody>
         </table>
         <ul>
-          <li><strong>保存場所：</strong>Supabase, Inc.（米国の会社）が運営するデータベースの東京リージョンです。ログイン自体は Google が行います。</li>
+          <li><strong>保存場所：</strong>Supabase, Inc.（米国の会社）が運営するデータベースのシドニーリージョン（オーストラリア）です。ログイン自体は Google が行います。</li>
           <li><strong>見られる人：</strong>あなた自身と、投稿を確認するときの運営者だけです。各利用者のデータはデータベースの行レベルセキュリティで守られています。販売・共有・広告への利用はしません。</li>
           <li><strong>保存期間：</strong>アカウントを削除するまで。</li>
           <li><strong>採用された投稿：</strong>送っていただいたカフェの情報（メールアドレスや ID は含みません）を、出典リンクとともに公開の一覧に載せることがあります。</li>

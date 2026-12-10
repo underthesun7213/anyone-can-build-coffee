@@ -76,11 +76,14 @@ export const STRINGS = {
   navSignIn: { en: 'Sign in', ja: 'ログイン' },
   navAccount: { en: 'Account', ja: 'アカウント' },
   signInTitle: { en: 'Sign in', ja: 'ログイン' },
-  signInWhy: {
-    en: 'Browsing needs no account. Sign in to save cafes to My list and to send a cafe or a correction.',
-    ja: '閲覧にアカウントは不要です。ログインすると、カフェをマイリストに保存したり、カフェの登録や訂正を送ったりできます。',
-  },
   signInGoogle: { en: 'Sign in with Google', ja: 'Googleでログイン' },
+  signInLead: { en: 'Browsing needs no account. Signing in adds two things:', ja: '閲覧にアカウントは不要です。ログインすると、次の2つができます。' },
+  signInPerkSave: { en: 'Save cafes to My list', ja: 'カフェをマイリストに保存' },
+  signInPerkSend: { en: 'Send a new cafe or a correction', ja: '新しいカフェや訂正を送る' },
+  signInNext: { en: 'Sign in to continue where you were.', ja: 'ログインすると、さっきのページに戻ります。' },
+  signInPrivacy: { en: 'We keep only your Google email and an account id.', ja: '保存するのはGoogleのメールアドレスとアカウントIDだけです。' },
+  signInPrivacyLink: { en: 'What we store', ja: '保存する情報' },
+  keepBrowsing: { en: 'Keep browsing without signing in', ja: 'ログインせずに見る' },
   signOut: { en: 'Sign out', ja: 'ログアウト' },
   signedInAs: { en: 'Signed in as {email}', ja: '{email} でログイン中' },
   authOff: {

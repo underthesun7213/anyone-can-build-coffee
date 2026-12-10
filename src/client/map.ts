@@ -80,11 +80,20 @@ export function initMap(el: HTMLElement) {
     }
   });
 
-  // The map's box changes size with the window and on rotation; keep the tiles filling it.
-  if ('ResizeObserver' in window) new ResizeObserver(() => map.invalidateSize()).observe(el);
-
   const bounds = boundsOf(points);
-  if (bounds) map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
+  const fitAll = () => bounds && map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });
+  fitAll();
+
+  // The map's box changes size with the window, on rotation and when the layout switches at
+  // 900 px. Keep the tiles filling it, and keep every cafe in view until the visitor moves the map.
+  let touched = false;
+  for (const type of ['pointerdown', 'wheel', 'keydown']) el.addEventListener(type, () => (touched = true), { passive: true });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      map.invalidateSize();
+      if (!touched) fitAll();
+    }).observe(el);
+  }
   el.dataset.state = 'ready';
 }
 

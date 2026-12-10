@@ -108,10 +108,13 @@ describe('sizes', () => {
     expect(src('src/styles/tokens.css')).toMatch(/--tap:\s*44px;/);
   });
 
-  it('takes its colours from the v0 look', () => {
+  // Neutral like a maps app (2026-12-11; replaced the v0 cream and clay-red): white and grey,
+  // with the espresso green of the badge as the only accent.
+  it('uses a neutral palette with the espresso green as the one accent', () => {
     const tokens = src('src/styles/tokens.css');
     const light = tokens.slice(0, tokens.indexOf('@media'));
-    const v0 = { bg: '#f5f3ed', text: '#24251f', 'text-muted': '#66675f', border: '#d9d8ce', accent: '#b34b32', 'status-machine-bg': '#286149' };
-    for (const [token, hex] of Object.entries(v0)) expect(light, token).toMatch(new RegExp(`--${token}:\\s*${hex};`));
+    const neutral = { bg: '#ffffff', text: '#1f2124', 'text-muted': '#5f6368', border: '#dadce0', accent: '#286149', 'status-machine-bg': '#286149' };
+    for (const [token, hex] of Object.entries(neutral)) expect(light, token).toMatch(new RegExp(`--${token}:\\s*${hex};`));
+    expect(tokens).not.toMatch(/#f5f3ed|#b34b32/);
   });
 });

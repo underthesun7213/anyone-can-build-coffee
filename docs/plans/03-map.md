@@ -82,4 +82,4 @@ Decisions for these: the hint shows on every missed gesture for 1.5 s, and the t
 
 1. **Marker colour for a cafe with both machines?** *Decided: semi-automatic*, the stronger badge, which shows first.
 2. **Where the map code lives?** *Decided:* the pure logic goes in `src/lib/map.ts`, which is testable, and only the Leaflet wiring goes in `src/client/map.ts`.
-3. **Map height?** *Decided:* `40vh`, at least 220 px and at most 480 px.
+3. **Map height?** *Decided:* `40vh`, at least 220 px and at most 480 px. *Changed by 04-ui:* 28vh on phones (170–280 px), full height in the desktop split; markers use solid `--pin-*` colours instead of the pill fills.

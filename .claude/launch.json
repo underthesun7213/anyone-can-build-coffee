@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 4321
+    },
+    {
+      "name": "astro-dev-sample",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:sample"],
+      "port": 4321
     }
   ]
 }

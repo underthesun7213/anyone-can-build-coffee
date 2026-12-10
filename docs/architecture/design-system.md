@@ -1,89 +1,95 @@
 # Design system
 
-- 상태: 승인됨 (색 값은 2026-11-27 창업자가 로컬 미리보기에서 승인) · 작성일: 2026-11-27 · 계획: [02-design.md](../plans/02-design.md)
-- 원본: `src/styles/tokens.css` (색 값이 있는 유일한 파일), `src/styles/base.css`, `src/components/`
+- 상태: 04-ui로 개정 (v0 시안의 모습, 2026-12 창업자 선택) · 처음 작성: 2026-11-27 · 계획: [02-design.md](../plans/02-design.md), [04-ui.md](../plans/04-ui.md)
+- 원본: `src/styles/tokens.css` (색 값이 있는 유일한 파일), `src/styles/fonts.css`, `src/styles/base.css`, `src/components/`
 
 ## 원칙
 
-1. 에스프레소 상태가 페이지에서 가장 눈에 띈다. 나머지는 조용하다.
-2. 담백하게: 강조색 하나, 장식 없음, 넉넉한 간격.
-3. 휴대폰 먼저: 한 열, 탭 영역 44 × 44 px 이상, 글자 16 px 이상.
+1. 에스프레소 상태가 페이지에서 가장 눈에 띈다. 반자동은 채운 초록, 전자동·없음은 옅은 색.
+2. 종이와 잉크: 따뜻한 미색 배경, 강조색 하나(벽돌색), 선으로 나눈 목록, 장식 없음.
+3. 휴대폰 먼저: 첫 화면에 카페 두 줄 이상, 탭 영역 44 × 44 px 이상, 글자 14 px 이상.
 4. 영어·일본어 모두 잘 읽힌다. `:lang(ja)`는 일본어 글꼴과 행간 1.7.
-5. WCAG AA 대비. 색만으로 구분하지 않는다.
+5. WCAG AA 대비. 색만으로 구분하지 않는다(상태마다 글자·아이콘도 다르다).
 
 ## 색 토큰
 
-라이트 값은 `:root`, 다크 값은 `@media (prefers-color-scheme: dark)`에서 다시 정의한다. 브라우저 설정을 따른다.
+라이트 값은 `:root`, 다크 값은 `@media (prefers-color-scheme: dark)`에서 다시 정의한다. 브라우저 설정을 따른다(테마 토글 없음).
 
 | Token | Role | Light | Dark |
 |---|---|---|---|
-| `--bg` | Page background | `#fbfaf7` | `#141312` |
-| `--surface` | Cards, header | `#ffffff` | `#1d1b19` |
-| `--text` | Body text | `#1f1d1a` | `#ece9e4` |
-| `--text-muted` | Secondary text | `#5c5750` | `#aaa49b` |
-| `--border` | Card and chip borders (decorative) | `#d9d4cc` | `#3a3631` |
-| `--accent` | Links, focus, selected states | `#1f57b8` | `#8db3ff` |
-| `--accent-text` | Text on accent | `#ffffff` | `#0d1a33` |
-| `--status-semi-bg` | Semi-automatic badge fill | `#1d6b4e` | `#46c08f` |
-| `--status-semi-text` | Semi-automatic badge text | `#ffffff` | `#0b1f16` |
-| `--status-auto-bg` | Fully automatic badge fill | `#fff4df` | `#2a2010` |
-| `--status-auto-text` | Fully automatic badge text | `#7a4f00` | `#f2b650` |
-| `--status-auto-border` | Fully automatic badge outline | `#b07a1a` | `#b8862e` |
-| `--status-none-bg` | No-machine badge fill, sample notice | `#eeebe6` | `#2b2825` |
-| `--status-none-text` | No-machine badge text, sample notice | `#46423d` | `#d4cfc8` |
+| `--bg` | Page background (paper) | `#f5f3ed` | `#21231f` |
+| `--surface` | Status block, popups, pin ring | `#fdfcf8` | `#2a2c27` |
+| `--text` | Body text (ink) | `#24251f` | `#eeece4` |
+| `--text-muted` | Secondary text | `#66675f` | `#b2b2a8` |
+| `--border` | Row rules and outlines (decorative) | `#d9d8ce` | `#45473e` |
+| `--map-bg` | Map area before tiles load | `#e7e8dc` | `#2f312b` |
+| `--accent` | Headline word, links, focus, Directions | `#b34b32` | `#e78360` |
+| `--accent-text` | Text on accent | `#ffffff` | `#21231f` |
+| `--status-machine-bg` | "Espresso machine" pill fill (plan 08) | `#286149` | `#28543c` |
+| `--status-machine-text` | "Espresso machine" pill text | `#ffffff` | `#e4f3e7` |
+| `--status-none-bg` | No-machine pill fill, sample notice | `#e1e4e6` | `#4a555e` |
+| `--status-none-text` | No-machine pill text, sample notice | `#414a52` | `#e5e9eb` |
+| `--pin-machine` | "Espresso machine" map pin | `#286149` | `#2f7a59` |
+| `--pin-none` | No-machine map pin | `#555e67` | `#5d6873` |
+| `--pin-text` | Icon on a pin | `#ffffff` | `#ffffff` |
+
+다크 모드의 강조색 버튼은 흰 글자가 2.69:1로 모자라서, `--accent-text`를 어두운 색으로 바꿨다.
 
 ## 대비 결과
 
-WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자는 4.5:1, 배지 테두리처럼 글자가 아닌 요소는 3:1이 기준이다. `--border`는 장식용이라 기준에 넣지 않았다(카드는 배경색 차이와 내용으로도 구분된다).
-
+WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자는 4.5:1, 핀 같은 글자가 아닌 요소는 3:1이 기준이다. `--border`는 장식용이라 넣지 않았다(행은 내용과 간격으로도 구분된다). 지도 타일(OSM)은 다크 모드에서도 밝은 색 그대로라서, 핀은 OSM 땅 색 `#f2efe9` 위에서 쟀다.
 
 | Pair | Use | Needed | Light | Dark |
 |---|---|---|---|---|
-| `--text` on `--bg` | Body text on page | 4.5:1 | 16.11:1 | 15.33:1 |
-| `--text` on `--surface` | Body text on cards | 4.5:1 | 16.81:1 | 14.18:1 |
-| `--text-muted` on `--bg` | Secondary text on page | 4.5:1 | 6.86:1 | 7.50:1 |
-| `--text-muted` on `--surface` | Secondary text on cards | 4.5:1 | 7.16:1 | 6.94:1 |
-| `--accent` on `--bg` | Links on page | 4.5:1 | 6.46:1 | 8.86:1 |
-| `--accent` on `--surface` | Links on cards | 4.5:1 | 6.74:1 | 8.20:1 |
-| `--accent-text` on `--accent` | Text on accent | 4.5:1 | 6.74:1 | 8.27:1 |
-| `--status-semi-text` on `--status-semi-bg` | Semi-automatic badge | 4.5:1 | 6.43:1 | 7.53:1 |
-| `--status-auto-text` on `--status-auto-bg` | Fully automatic badge | 4.5:1 | 6.54:1 | 8.82:1 |
-| `--status-auto-border` on `--surface` | Fully automatic outline on cards | 3:1 | 3.72:1 | 5.30:1 |
-| `--status-none-text` on `--status-none-bg` | No-machine badge | 4.5:1 | 8.38:1 | 9.46:1 |
+| `--text` on `--bg` | Body text on page | 4.5:1 | 13.92:1 | 13.40:1 |
+| `--text` on `--surface` | Body text on the status block | 4.5:1 | 15.05:1 | 11.93:1 |
+| `--text-muted` on `--bg` | Secondary text on page | 4.5:1 | 5.16:1 | 7.42:1 |
+| `--text-muted` on `--surface` | Secondary text on the status block | 4.5:1 | 5.57:1 | 6.60:1 |
+| `--accent` on `--bg` | Headline word, links on page | 4.5:1 | 4.77:1 | 5.90:1 |
+| `--accent-text` on `--accent` | Directions button, filter count | 4.5:1 | 5.29:1 | 5.90:1 |
+| `--bg` on `--text` | Selected segment in the filter (inverted) | 4.5:1 | 13.92:1 | 13.40:1 |
+| `--status-machine-text` on `--status-machine-bg` | "Espresso machine" pill, chosen method chip | 4.5:1 | 7.25:1 | 7.54:1 |
+| `--status-none-text` on `--status-none-bg` | No-machine pill, sample notice | 4.5:1 | 7.07:1 | 6.24:1 |
+| `--pin-text` on `--pin-machine` | "Espresso machine" pin icon | 3:1 | 7.25:1 | 5.19:1 |
+| `--pin-text` on `--pin-none` | No-machine pin icon | 3:1 | 6.60:1 | 5.69:1 |
+| `--pin-machine` on OSM land | "Espresso machine" pin on the map | 3:1 | 6.32:1 | 4.52:1 |
+| `--pin-none` on OSM land | No-machine pin on the map | 3:1 | 5.75:1 | 4.95:1 |
 
 ## 글자
 
 | 토큰 | 값 |
 |---|---|
-| `--font-sans` | `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif` |
-| `--font-ja` | `"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif` |
-| `--text-sm` / `-md` / `-lg` / `-xl` | 14 / 16 / 20 / 24 px |
-| `--leading` / `--leading-ja` | 1.6 / 1.7 |
-
-웹 글꼴은 쓰지 않는다(빠르고, 외부 요청이 없다).
+| `--font-sans` | `"DM Sans Variable"`, 그다음 시스템 글꼴. 라틴 글자만, 직접 호스팅(`fonts.css`, `@fontsource-variable/dm-sans`) |
+| `--font-ja` | `"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif` (시스템 글꼴, 웹 글꼴 없음) |
+| `--font-serif` | Georgia. 제목의 한 단어("real")와 소개 한 줄에만 |
+| `--font-mono` | 작은 머리글(eyebrow)에만 |
+| `--text-sm` / `-md` / `-lg` / `-xl` / `-2xl` / `-3xl` | 14 / 16 / 20 / 24 / 32 / 44 px. 14 px 밑은 쓰지 않는다(지도 출처 표기 12 px만 예외, Leaflet 기본) |
+| `--leading` / `--leading-ja` | 1.55 / 1.7 |
 
 ## 간격과 모양
 
-`--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-6` 24 · `-8` 32 px · `--radius` 8 px · `--radius-pill` 999 px · `--tap` 44 px
+`--space-1` 4 · `-2` 8 · `-3` 12 · `-4` 16 · `-5` 20 · `-6` 24 · `-8` 32 px · `--radius` 4 px · `--radius-pill` 999 px · `--tap` 44 px · `--header-h` 60 px
 
 ## 컴포넌트
 
 | 컴포넌트 | 파일 | 요점 |
 |---|---|---|
-| 에스프레소 상태 배지 | `EspressoBadge.astro` | 상태마다 글자·아이콘·색이 다르다. 반자동 = 채움(가장 강함), 전자동 = 테두리, 없음 = 중립. 아이콘은 `aria-hidden`, 화면 낭독기는 글자만 읽는다 |
-| 방식 칩 | `MethodList.astro` | 핸드드립·사이폰 등. 작은 중립 pill |
-| 카페 카드 | `CafeCard.astro` | 카드 전체가 링크 하나(어디를 눌러도 카페 페이지) |
-| 헤더 | `Base.astro` | 사이트 이름 + EN/JA 전환 버튼(44 px) |
+| 에스프레소 상태 pill | `EspressoBadge.astro` | 4 px 모서리. 반자동 = 채운 초록(가장 강함), 전자동 = 옅은 황토, 없음 = 옅은 회색. 아이콘은 `aria-hidden`, 화면 낭독기는 글자만 읽는다 |
+| 방식 칩 | `MethodList.astro` | 핸드드립·사이폰 등. 선 테두리의 작은 칩 |
+| 카페 행 | `CafeCard.astro` | 선으로 나눈 행, 행 전체가 링크 하나. 상태 pill과 역이 한 줄. 다른 방식 칩·체인 메모는 600 px 이상에서만(휴대폰 첫 화면에 두 줄을 넣으려고). 마우스·포커스 또는 지도에서 고르면 옅은 강조 배경 + 왼쪽 강조 막대 |
+| 헤더 | `Base.astro` | `cf.` 마크 + 사이트 이름 + EN/JA 전환(44 px) |
 | 샘플 안내 | `Base.astro` | 조용한 띠. 데이터가 샘플인 동안만 |
-| 상세 레이아웃 | `cafe/[id].astro` | 이름(두 언어) → 배지 → 다른 방식 → 체인 메모 → 역·주소 → 웹사이트·길찾기 버튼 |
+| 목록 페이지 | `[lang]/index.astro`, `client/list.ts` | 소개(넓은 화면에서만 전체) → 지도 → 고정 조작줄(Near me / By station, Filter, 개수) → 목록. 1100 px 이상은 왼쪽 목록, 오른쪽 고정 지도 |
+| 필터 | `[lang]/index.astro` `<dialog>` | 에스프레소(전체 / 머신 있음 / 반자동만) + 방식 칩. 버튼에 결과 개수 미리 보기 |
+| 상세 레이아웃 | `cafe/[id].astro` | ← 목록 → 이름(두 언어) → 상태 블록(큰 상태, pill, 출처·확인 날짜) → 길찾기(주 버튼)·웹사이트 → 淹れ方 → 체인 메모 → 역·주소 |
 | 404 | `404.astro` | 두 언어, 같은 토큰 |
-| 지도 | `styles/map.css`, `lib/map.ts`, `client/map.ts` | 목록 위, 높이 40vh(220–480 px). Leaflet + OSM 타일, 출처 항상 표시([ADR-0007](../adr/0007-map-leaflet-osm.md)) |
-| 지도 마커 | `lib/map.ts` `markerHtml` | 44 px 원, 상태 배지와 같은 토큰·아이콘. 둘 다 있으면 반자동. 키보드로 Tab → Enter |
-| 지도 팝업 | `lib/map.ts` `popupHtml` | 이름, 상태 배지, "Details/詳しく見る" 링크(44 px). 글자는 이스케이프 |
+| 지도 | `styles/map.css`, `lib/map.ts`, `client/map.ts` | 휴대폰은 목록 위 28vh(170–280 px), 1100 px 이상은 오른쪽 열을 채운다. Leaflet + OSM 타일, 출처 항상 표시([ADR-0007](../adr/0007-map-leaflet-osm.md)) |
+| 지도 마커 | `lib/map.ts` `markerHtml` | 44 px 원, `--pin-*` 채움 + 흰 아이콘(04-ui에서 바꿈: 옅은 pill 색은 타일 위에서 안 보인다). 둘 다 있으면 반자동. 목록 행에 마우스를 올리면 커지고 강조 테두리 |
+| 지도 팝업 | `lib/map.ts` `popupHtml` | 이름, 상태 pill, "Details/詳しく見る" 링크(44 px). 글자는 이스케이프 |
 
 ## 아이콘
 
-직접 그린 16 × 16 SVG 세 개, `currentColor`로 배지 글자색을 따른다.
+직접 그린 SVG 세 개, `currentColor`로 pill 글자색(핀에서는 `--pin-text`)을 따른다.
 
 | 상태 | 아이콘 |
 |---|---|
@@ -93,5 +99,5 @@ WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자
 
 ## 규칙
 
-- 컴포넌트와 페이지 CSS에는 색 값을 직접 쓰지 않는다. `var(--…)`만 쓴다(테스트로 확인).
+- 컴포넌트와 페이지 CSS에는 색 값을 직접 쓰지 않는다. `var(--…)`만 쓴다(테스트로 확인). `color-mix(in srgb, var(--…) …)`는 괜찮다.
 - 새 색이 필요하면 `tokens.css`에 라이트·다크 두 값을 넣고, 이 문서의 표와 대비 결과를 갱신한다.

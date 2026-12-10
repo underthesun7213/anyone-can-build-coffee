@@ -1,9 +1,9 @@
 ---
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import type { Lang } from '../lib/codes.ts';
 import { langPath, LANG_STORAGE_KEY, withBase } from '../lib/lang.ts';
-import { loadSiteData } from '../lib/load-data.ts';
 import { t } from '../i18n/strings.ts';
 
 interface Props {
@@ -11,12 +11,15 @@ interface Props {
   title: string;
   /** Path after the language segment, e.g. "" for the list or "cafe/x/" for a cafe. */
   rest: string;
+  /** Full-width main area (the list page's list + map split). */
+  wide?: boolean;
+  /** Latest checked date of the cafe data, on pages that read it. */
+  lastUpdated?: string;
 }
 
-const { lang, title, rest } = Astro.props;
+const { lang, title, rest, wide = false, lastUpdated } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const other: Lang = lang === 'en' ? 'ja' : 'en';
-const { lastUpdated } = loadSiteData();
 ---
 <!doctype html>
 <html lang={lang}>
@@ -28,62 +31,114 @@ const { lastUpdated } = loadSiteData();
   </head>
   <body data-lang={lang}>
     <header class="site-header">
-      <div class="page header-inner">
-        <a class="site-name tap" href={withBase(base, `${lang}/`)}>{t(lang, 'siteName')}</a>
-        <a class="lang-switch tap button" href={langPath(base, other, rest)} hreflang={other} lang={other} data-lang-switch={other}>{t(lang, 'switchTo')}</a>
-      </div>
+      <a class="brand" href={withBase(base, `${lang}/`)}>
+        <span class="brand-mark" aria-hidden="true">cf<span>.</span></span>
+        <span class="brand-name">{t(lang, 'siteName')}</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-link tap" href={withBase(base, `${lang}/my-list/`)}>{t(lang, 'navMyList')}</a>
+        <a class="nav-link tap" href={withBase(base, `${lang}/account/`)} data-account-link data-label-in={t(lang, 'navAccount')}>{t(lang, 'navSignIn')}</a>
+        <a class="lang-switch tap" href={langPath(base, other, rest)} hreflang={other} lang={other} data-lang-switch={other}>{t(lang, 'switchTo')}</a>
+      </nav>
     </header>
-    <div class="page">
-      <p class="notice">{t(lang, 'sampleNotice')}</p>
-      <main>
-        <slot />
-      </main>
-      <footer class="site-footer muted">
-        {t(lang, 'dataUpdated', { date: lastUpdated })}
-      </footer>
-    </div>
+    <p class="notice">{t(lang, 'sampleNotice')}</p>
+    <main class={wide ? 'main-wide' : 'page'}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      {lastUpdated && <p>{t(lang, 'dataUpdated', { date: lastUpdated })}</p>}
+      <p><a href={withBase(base, `${lang}/about/`)}>{t(lang, 'navAbout')}</a></p>
+    </footer>
     <script is:inline define:vars={{ key: LANG_STORAGE_KEY, lang }}>
       // Remember the language last used, for the root redirect (PRD v0.6 §10).
       try { localStorage.setItem(key, lang); } catch {}
+    </script>
+    <script>
+      // "Sign in" becomes "Account" when this browser has a session. localStorage only: no
+      // Supabase request on the public pages (plan 05, Done when 1).
+      import { hasStoredSession } from '../lib/session-hint.ts';
+      const link = document.querySelector<HTMLAnchorElement>('[data-account-link]');
+      try {
+        if (link && hasStoredSession()) link.textContent = link.dataset.labelIn ?? link.textContent;
+      } catch {}
     </script>
   </body>
 </html>
 
 <style>
   .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    padding-top: var(--space-2);
-    padding-bottom: var(--space-2);
+    height: var(--header-h);
+    padding: 0 var(--space-4);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap);
+    color: var(--text);
+    text-decoration: none;
+    min-width: 0;
+  }
+  .brand-mark {
+    white-space: nowrap;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.12em;
+    line-height: 1;
+  }
+  .brand-mark span { color: var(--accent); }
+  .brand-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: var(--space-1); flex: none; }
+  .nav-link {
+    padding: 0 var(--space-2);
+    color: var(--text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius);
+  }
+  .nav-link:hover { text-decoration: underline; }
+  /* Phones: the cf. mark stays, the long name goes, so the nav fits (44 px taps). */
+  @media (max-width: 479px) {
+    .brand-name { display: none; }
   }
   .lang-switch {
     flex: none;
-    white-space: nowrap;
-  }
-  .site-name {
-    justify-content: flex-start;
-    padding-left: 0;
     color: var(--text);
-    font-weight: 800;
+    font-size: var(--text-sm);
+    font-weight: 700;
     text-decoration: none;
-  }
-  .notice {
-    margin: var(--space-4) 0 0;
-    padding: var(--space-2) var(--space-3);
     border-radius: var(--radius);
+  }
+  .lang-switch:hover { text-decoration: underline; }
+  .notice {
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
     background: var(--status-none-bg);
     color: var(--status-none-text);
     font-size: var(--text-sm);
+    text-align: center;
   }
+  .site-footer p { margin: var(--space-1) 0; }
+  .site-footer a { color: var(--text-muted); }
   .site-footer {
-    margin-top: var(--space-8);
-    padding-top: var(--space-4);
+    padding: var(--space-6) var(--space-4) var(--space-8);
     border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
   }
 </style>

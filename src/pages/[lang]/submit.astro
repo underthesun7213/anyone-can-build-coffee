@@ -1,0 +1,118 @@
+---
+// Send a new cafe or a correction (plan 05-accounts, Done when 5). One form for both kinds.
+// Needs sign-in; the checks are in src/lib/submission.ts and again in the database.
+import Base from '../../layouts/Base.astro';
+import { cafeIndex } from '../../lib/cafe-index.ts';
+import { getSiteData } from '../../lib/site-data.ts';
+import { langParam } from '../../lib/lang.ts';
+import { jsonForScript } from '../../lib/map.ts';
+import { LIMITS } from '../../lib/submission.ts';
+import { t } from '../../i18n/strings.ts';
+
+// Rendered on each request: it embeds the current cafe index (ADR-0009).
+const lang = langParam(Astro.params.lang);
+if (!lang) return Astro.rewrite('/404/');
+const siteData = await getSiteData();
+const base = import.meta.env.BASE_URL;
+const cafes = cafeIndex(siteData, lang, base);
+---
+<Base lang={lang} title={t(lang, 'submitTitle')} rest="submit/">
+  <div class="submit" data-submit data-state="loading">
+    <h1>{t(lang, 'submitTitle')}</h1>
+    <p class="muted">{t(lang, 'submitIntro')}</p>
+    <p class="muted" data-when="loading">{t(lang, 'loading')}</p>
+    <p class="notice-box" data-when="off" hidden>{t(lang, 'authOff')}</p>
+    <p data-when="signed-out" hidden>
+      {t(lang, 'submitSignIn')}
+      <a class="button button-primary tap" data-sign-in-link href="../account/">{t(lang, 'navSignIn')}</a>
+    </p>
+    <p class="notice-box" data-when="sent" hidden role="status">
+      {t(lang, 'sent')} <a href="../account/">{t(lang, 'navAccount')}</a>
+    </p>
+    <p class="notice-box error" data-error hidden role="alert"></p>
+
+    <form data-when="form" hidden novalidate>
+      <fieldset>
+        <legend>{t(lang, 'kindLabel')}</legend>
+        <label class="choice"><input type="radio" name="kind" value="new_cafe" checked /> {t(lang, 'kindNew')}</label>
+        <label class="choice"><input type="radio" name="kind" value="correction" /> {t(lang, 'kindCorrection')}</label>
+      </fieldset>
+
+      <div class="field" data-for-kind="correction" hidden>
+        <label for="f-cafe">{t(lang, 'fieldCafe')}</label>
+        <select id="f-cafe" name="cafe_id">
+          <option value=""></option>
+          {cafes.map((c) => <option value={c.id}>{c.name}</option>)}
+        </select>
+        <p class="field-error" data-error-for="cafe_id"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-name">{t(lang, 'fieldCafeName')}</label>
+        <input id="f-name" name="cafe_name" required maxlength={LIMITS.cafeName} autocomplete="off" />
+        <p class="field-error" data-error-for="cafe_name"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-location">{t(lang, 'fieldLocation')}</label>
+        <input id="f-location" name="location" required maxlength={LIMITS.location} autocomplete="off" />
+        <p class="field-error" data-error-for="location"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-espresso">{t(lang, 'fieldEspresso')}</label>
+        <select id="f-espresso" name="espresso">
+          <option value="">{t(lang, 'espressoUnknown')}</option>
+          <option value="espresso_machine">{t(lang, 'espressoYes')}</option>
+          <option value="espresso_none">{t(lang, 'espressoNo')}</option>
+        </select>
+        <p class="field-error" data-error-for="espresso"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-details">{t(lang, 'fieldDetails')}</label>
+        <textarea id="f-details" name="details" maxlength={LIMITS.details} rows="4"></textarea>
+        <p class="field-error" data-error-for="details"></p>
+      </div>
+
+      <div class="field">
+        <label for="f-source">{t(lang, 'fieldSource')}</label>
+        <input id="f-source" name="source_url" type="url" required maxlength={LIMITS.sourceUrl} inputmode="url" aria-describedby="f-source-help" />
+        <p id="f-source-help" class="muted small">{t(lang, 'fieldSourceHelp')}</p>
+        <p class="field-error" data-error-for="source_url"></p>
+      </div>
+
+      <button type="submit" class="button button-primary tap" data-submit-button data-label-edit={t(lang, 'saveChanges')}>{t(lang, 'send')}</button>
+    </form>
+  </div>
+  <script type="application/json" id="cafe-index" set:html={jsonForScript(cafes)} />
+</Base>
+
+<script>
+  import '../../client/submit.ts';
+</script>
+
+<style>
+  .submit form { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
+  .muted { color: var(--text-muted); }
+  .small { font-size: var(--text-sm); margin: var(--space-1) 0 0; }
+  .notice-box { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); }
+  fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-1); }
+  legend { font-weight: 700; margin-bottom: var(--space-2); }
+  .choice { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap); }
+  .choice input { width: 20px; height: 20px; }
+  .field { display: grid; gap: var(--space-1); }
+  .field label { font-weight: 700; }
+  .field input, .field select, .field textarea {
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--text-muted);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+  .field [aria-invalid='true'] { border-color: var(--accent); border-width: 2px; }
+  .field-error { margin: 0; color: var(--accent); font-size: var(--text-sm); font-weight: 600; }
+  .field-error:empty { display: none; }
+</style>

@@ -1,0 +1,284 @@
+{
+  "stations": [
+    {
+      "id": "shibuya",
+      "name_en": "Shibuya",
+      "name_ja": "渋谷",
+      "lat": 35.658,
+      "lng": 139.7016,
+      "source": "SAMPLE: approximate coordinates"
+    },
+    {
+      "id": "omotesando",
+      "name_en": "Omotesando",
+      "name_ja": "表参道",
+      "lat": 35.6652,
+      "lng": 139.7123,
+      "source": "SAMPLE: approximate coordinates"
+    },
+    {
+      "id": "meiji-jingumae",
+      "name_en": "Meiji-jingumae (Harajuku)",
+      "name_ja": "明治神宮前〈原宿〉",
+      "lat": 35.6684,
+      "lng": 139.7056,
+      "source": "SAMPLE: approximate coordinates"
+    }
+  ],
+  "chains": [
+    {
+      "id": "tullys",
+      "name_en": "Tully's Coffee",
+      "name_ja": "タリーズコーヒー",
+      "site_url": "https://www.tullys.co.jp/",
+      "note_en": "Espresso pulled on semi-automatic machines.",
+      "note_ja": "セミオートマシンでエスプレッソを一杯ずつ抽出。",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": "doutor",
+      "name_en": "Doutor Coffee Shop",
+      "name_ja": "ドトールコーヒーショップ",
+      "site_url": "https://www.doutor.co.jp/dcs/",
+      "note_en": "Espresso is on the official menu, and the chain makes its lattes with espresso machines. Some stores don't serve espresso: there, mochas use strong coffee and lattes may be café au lait (drip coffee and milk). The official site doesn't say which stores. \"American coffee\" on the menu is a lighter coffee, not an Americano made from espresso. Main coffee is machine drip.",
+      "note_ja": "公式メニューにエスプレッソがあり、ラテもエスプレッソマシンで作る。ただし一部の店舗にはエスプレッソがなく、カフェ・モカは濃いコーヒー、ラテはカフェ・オレ（ドリップ＋ミルク）の場合がある。どの店舗かは公式サイトに書かれていない。メニューの「アメリカンコーヒー」は軽めのコーヒーで、エスプレッソのアメリカーノではない。メインはマシンドリップ。",
+      "checked_at": "2026-12-10"
+    }
+  ],
+  "cafes": [
+    {
+      "id": "sample-espresso-bar",
+      "name_en": "Sample Espresso Bar",
+      "name_ja": "サンプル エスプレッソバー",
+      "address_en": "1-1 Jinnan, Shibuya (sample)",
+      "address_ja": "渋谷区神南1-1（サンプル）",
+      "lat": 35.6625,
+      "lng": 139.699,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": null,
+      "cafe_url": "https://example.com/",
+      "social_url": ""
+    },
+    {
+      "id": "sample-drip-house",
+      "name_en": "Sample Drip House",
+      "name_ja": "サンプル ドリップハウス",
+      "address_en": "2-2 Jingumae, Shibuya (sample)",
+      "address_ja": "渋谷区神宮前2-2（サンプル）",
+      "lat": 35.669,
+      "lng": 139.709,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": null,
+      "cafe_url": "https://example.com/",
+      "social_url": ""
+    },
+    {
+      "id": "sample-roastery",
+      "name_en": "Sample Roastery",
+      "name_ja": "サンプル ロースタリー",
+      "address_en": "3-3 Kita-Aoyama, Minato (sample)",
+      "address_ja": "港区北青山3-3（サンプル）",
+      "lat": 35.666,
+      "lng": 139.714,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": null,
+      "cafe_url": "https://example.com/",
+      "social_url": ""
+    },
+    {
+      "id": "sample-tullys-shibuya",
+      "name_en": "Tully's Coffee (sample store)",
+      "name_ja": "タリーズコーヒー（サンプル店舗）",
+      "address_en": "Shibuya (sample)",
+      "address_ja": "渋谷（サンプル）",
+      "lat": 35.6595,
+      "lng": 139.7005,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": "tullys",
+      "cafe_url": "",
+      "social_url": ""
+    },
+    {
+      "id": "sample-doutor-harajuku",
+      "name_en": "Doutor Coffee Shop (sample store)",
+      "name_ja": "ドトールコーヒーショップ（サンプル店舗）",
+      "address_en": "Jingumae, Shibuya (sample)",
+      "address_ja": "渋谷区神宮前（サンプル）",
+      "lat": 35.6703,
+      "lng": 139.7027,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": "doutor",
+      "cafe_url": "",
+      "social_url": ""
+    },
+    {
+      "id": "sample-coffee-stand",
+      "name_en": "Sample Coffee Stand",
+      "name_ja": "サンプル コーヒースタンド",
+      "address_en": "3-3 Jingumae, Shibuya (sample)",
+      "address_ja": "渋谷区神宮前3-3（サンプル）",
+      "lat": 35.668,
+      "lng": 139.706,
+      "coord_source": "geocoded",
+      "osm_id": "",
+      "station_id": null,
+      "status": "active",
+      "moved_to": null,
+      "chain_id": null,
+      "cafe_url": "https://example.com/",
+      "social_url": ""
+    }
+  ],
+  "methods": [
+    {
+      "id": 1,
+      "cafe_id": "sample-espresso-bar",
+      "chain_id": null,
+      "method": "espresso_semi",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 2,
+      "cafe_id": "sample-espresso-bar",
+      "chain_id": null,
+      "method": "hand_drip",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 3,
+      "cafe_id": "sample-drip-house",
+      "chain_id": null,
+      "method": "espresso_none",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 4,
+      "cafe_id": "sample-drip-house",
+      "chain_id": null,
+      "method": "hand_drip",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 5,
+      "cafe_id": "sample-drip-house",
+      "chain_id": null,
+      "method": "siphon",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 6,
+      "cafe_id": "sample-roastery",
+      "chain_id": null,
+      "method": "espresso_semi",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 7,
+      "cafe_id": "sample-roastery",
+      "chain_id": null,
+      "method": "espresso_auto",
+      "source_type": "cafe_social",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 8,
+      "cafe_id": "sample-roastery",
+      "chain_id": null,
+      "method": "aeropress",
+      "source_type": "cafe_site",
+      "source_url": "https://example.com/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 9,
+      "cafe_id": null,
+      "chain_id": "tullys",
+      "method": "espresso_semi",
+      "source_type": "cafe_site",
+      "source_url": "https://www.tullys.co.jp/quality/brand/espresso/",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 10,
+      "cafe_id": null,
+      "chain_id": "doutor",
+      "method": "espresso_machine",
+      "source_type": "cafe_site",
+      "source_url": "https://www.doutor.co.jp/dcs/menu/detail/20110907154201.html",
+      "source_url_2": "https://www.doutor.co.jp/dcs/taste/steam.html",
+      "checked_at": "2026-12-10"
+    },
+    {
+      "id": 11,
+      "cafe_id": null,
+      "chain_id": "doutor",
+      "method": "batch_brew",
+      "source_type": "cafe_site",
+      "source_url": "https://www.doutor.co.jp/dcs/taste/steam.html",
+      "source_url_2": "",
+      "checked_at": "2026-11-27"
+    },
+    {
+      "id": 12,
+      "cafe_id": "sample-coffee-stand",
+      "chain_id": null,
+      "method": "espresso_machine",
+      "source_type": "third_party",
+      "source_url": "https://example.com/menu",
+      "source_url_2": "",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "id": 13,
+      "cafe_id": "sample-coffee-stand",
+      "chain_id": null,
+      "method": "hand_drip",
+      "source_type": "third_party",
+      "source_url": "https://example.com/menu",
+      "source_url_2": "",
+      "checked_at": "2026-12-08"
+    }
+  ]
+}

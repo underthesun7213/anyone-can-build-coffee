@@ -1,0 +1,11 @@
+// Cloudflare Worker for the site (ADR-0009). Built by Cloudflare from the GitHub
+// repository (Workers Builds, plan 06 §5 decision 2). The two PUBLIC_ values are
+// set as build variables in the Cloudflare dashboard, not here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "espresso-japan",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "espresso-japan.juha.dev", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

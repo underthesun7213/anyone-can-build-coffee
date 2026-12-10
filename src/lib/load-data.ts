@@ -1,9 +1,20 @@
-// Turns validated tables into what the pages show. No Astro imports (ADR-0005).
+// Turns the cafe tables (ADR-0009) into what the pages show. No Astro imports (ADR-0005).
+// Reading the tables from Supabase is in site-data.ts; this file is pure.
 
 import { isEspresso, methodOrder, type MethodCode, type SourceCode, type StatusCode } from './codes.ts';
 import { distanceMeters } from './geo.ts';
-import { readTables, type Tables } from './tables.ts';
-import { formatIssue, validate } from './validate.ts';
+
+/** A row as the database's REST API returns it: text, numbers or null. */
+export type Row = Record<string, string | number | null | undefined>;
+
+export interface Tables {
+  cafes: Row[];
+  chains: Row[];
+  methods: Row[];
+  stations: Row[];
+}
+
+const str = (v: Row[string]): string => (v === null || v === undefined ? '' : String(v));
 
 export interface Method {
   code: MethodCode;
@@ -70,26 +81,26 @@ export function nearestStationId(lat: number, lng: number, stations: Station[]):
 }
 
 export function buildSiteData(tables: Tables): SiteData {
-  const toMethod = (m: Record<string, string>): Method => ({
-    code: m.method as MethodCode,
-    source: m.source_type as SourceCode,
-    sourceUrl: m.source_url,
-    sourceUrl2: m.source_url_2,
-    checkedAt: m.checked_at,
+  const toMethod = (m: Row): Method => ({
+    code: str(m.method) as MethodCode,
+    source: str(m.source_type) as SourceCode,
+    sourceUrl: str(m.source_url),
+    sourceUrl2: str(m.source_url_2),
+    checkedAt: str(m.checked_at),
   });
 
   const stations: Station[] = tables.stations.map((s) => ({
-    id: s.id,
-    name: { en: s.name_en, ja: s.name_ja },
+    id: str(s.id),
+    name: { en: str(s.name_en), ja: str(s.name_ja) },
     lat: Number(s.lat),
     lng: Number(s.lng),
   }));
 
   const chains: Chain[] = tables.chains.map((c) => ({
-    id: c.id,
-    name: { en: c.name_en, ja: c.name_ja },
-    siteUrl: c.site_url,
-    note: { en: c.note_en, ja: c.note_ja },
+    id: str(c.id),
+    name: { en: str(c.name_en), ja: str(c.name_ja) },
+    siteUrl: str(c.site_url),
+    note: { en: str(c.note_en), ja: str(c.note_ja) },
     methods: sortMethods(tables.methods.filter((m) => m.chain_id === c.id).map(toMethod)),
   }));
   const chainById = new Map(chains.map((c) => [c.id, c]));
@@ -97,25 +108,26 @@ export function buildSiteData(tables: Tables): SiteData {
   const cafes: Cafe[] = tables.cafes.map((c) => {
     const lat = Number(c.lat);
     const lng = Number(c.lng);
+    const chainId = str(c.chain_id);
     const own = tables.methods.filter((m) => m.cafe_id === c.id).map(toMethod);
     return {
-      id: c.id,
-      name: { en: c.name_en, ja: c.name_ja },
-      address: { en: c.address_en, ja: c.address_ja },
+      id: str(c.id),
+      name: { en: str(c.name_en), ja: str(c.name_ja) },
+      address: { en: str(c.address_en), ja: str(c.address_ja) },
       lat,
       lng,
-      // Computed at build time is the source of truth (data-validation.md Q2).
+      // Computed from the coordinates is the source of truth (data-validation.md Q2).
       stationId: nearestStationId(lat, lng, stations),
-      status: c.status as StatusCode,
-      movedTo: c.moved_to,
-      chainId: c.chain_id,
-      cafeUrl: c.cafe_url,
-      socialUrl: c.social_url,
-      methods: c.chain_id ? (chainById.get(c.chain_id)?.methods ?? []) : sortMethods(own),
+      status: str(c.status) as StatusCode,
+      movedTo: str(c.moved_to),
+      chainId,
+      cafeUrl: str(c.cafe_url),
+      socialUrl: str(c.social_url),
+      methods: chainId ? (chainById.get(chainId)?.methods ?? []) : sortMethods(own),
     };
   });
 
-  const lastUpdated = tables.methods.map((m) => m.checked_at).filter(Boolean).sort().at(-1) ?? '';
+  const lastUpdated = tables.methods.map((m) => str(m.checked_at)).filter(Boolean).sort().at(-1) ?? '';
 
   return { cafes, chains, stations, lastUpdated };
 }
@@ -126,19 +138,4 @@ export function espressoMethods(cafe: Cafe): Method[] {
 
 export function otherMethods(cafe: Cafe): Method[] {
   return cafe.methods.filter((m) => !isEspresso(m.code));
-}
-
-let cache: SiteData | undefined;
-
-/** Reads `data/`, validates and builds. Throws if validation finds errors, so a broken build never deploys. */
-export function loadSiteData(dir?: string): SiteData {
-  if (cache && !dir) return cache;
-  const { tables, headers } = readTables(dir);
-  const errors = validate(tables, headers).filter((i) => i.severity === 'error');
-  if (errors.length > 0) {
-    throw new Error(`Data validation failed:\n${errors.map(formatIssue).join('\n')}`);
-  }
-  const data = buildSiteData(tables);
-  if (!dir) cache = data;
-  return data;
 }

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildSiteData } from '../../src/lib/load-data.ts';
-import { readTables } from '../../src/lib/tables.ts';
+import { readFixture } from '../support/fake-supabase.ts';
 import { ICON_NAME } from '../../src/lib/icons.ts';
 import {
   ATTRIBUTION,
@@ -21,24 +21,26 @@ import {
   wheelAction,
 } from '../../src/lib/map.ts';
 
-const data = buildSiteData(readTables().tables);
+const data = buildSiteData(readFixture() as never);
 const listed = data.cafes.filter((c) => c.status === 'active');
-const points = mapPoints(listed, 'en', (c) => `/anyone-can-build-coffee/en/cafe/${c.id}/`);
+const points = mapPoints(listed, 'en', (c) => `/en/cafe/${c.id}/`);
 
 describe('map markers', () => {
   it("draws markers whose colour and icon match the cafe's espresso badge", () => {
-    for (const status of ['espresso_semi', 'espresso_auto', 'espresso_none'] as const) {
+    for (const status of ['espresso_machine', 'espresso_none'] as const) {
       const html = markerHtml(status);
       expect(html).toContain(`badge-${status}`); // same status class → same tokens as the badge
       expect(html).toContain(`data-icon="${ICON_NAME[status]}"`); // same icon as the badge
     }
     const css = readFileSync('src/styles/map.css', 'utf8');
-    for (const s of ['semi', 'auto', 'none']) {
-      expect(css).toMatch(new RegExp(`\\.map-marker\\.badge-espresso_${s}\\s*\\{[^}]*var\\(--status-${s}-bg\\)`));
+    for (const s of ['machine', 'none']) {
+      expect(css).toMatch(new RegExp(`\\.map-marker\\.badge-espresso_${s}\\s*\\{[^}]*var\\(--pin-${s}\\)`)); // solid pin fills (04-ui)
     }
-    // A cafe with both machines shows semi, the stronger badge.
-    const roastery = listed.find((c) => c.id === 'sample-roastery')!;
-    expect(markerStatus(roastery)).toBe('espresso_semi');
+    // Plan 08: any machine code (known type or not) is one "machine" marker.
+    const status = (id: string) => markerStatus(listed.find((c) => c.id === id)!);
+    expect(status('sample-roastery')).toBe('espresso_machine'); // semi + auto
+    expect(status('sample-coffee-stand')).toBe('espresso_machine'); // type not known
+    expect(status('sample-drip-house')).toBe('espresso_none');
   });
 
   it('opens a popup with the name, the espresso badge and a link to the cafe page in the same language', () => {
@@ -48,9 +50,9 @@ describe('map markers', () => {
     expect(en).toContain(`badge-${p.status}`);
     expect(en).toContain(`href="${p.href}"`);
     expect(en).toContain('hreflang="en"');
-    const jaPoint = mapPoints(listed, 'ja', (c) => `/anyone-can-build-coffee/ja/cafe/${c.id}/`)[0];
+    const jaPoint = mapPoints(listed, 'ja', (c) => `/ja/cafe/${c.id}/`)[0];
     const ja = popupHtml(jaPoint, 'ja', '詳しく見る');
-    expect(ja).toContain('/anyone-can-build-coffee/ja/cafe/');
+    expect(ja).toContain('/ja/cafe/');
     expect(ja).toContain('詳しく見る');
   });
 

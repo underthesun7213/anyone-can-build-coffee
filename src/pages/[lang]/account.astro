@@ -1,0 +1,82 @@
+---
+// Account page (plan 05-accounts): sign in with Google, my submissions, admin review,
+// sign out, delete my account. Everything after "signed in" is drawn by src/client/account.ts.
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../lib/codes.ts';
+import { t } from '../../i18n/strings.ts';
+
+// No cafe data on this page, so it is built once (ADR-0009).
+export const prerender = true;
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+<Base lang={lang} title={t(lang, 'navAccount')} rest="account/">
+  <div class="account" data-account data-state="loading">
+    <h1>{t(lang, 'navAccount')}</h1>
+    <p class="muted" data-when="loading">{t(lang, 'loading')}</p>
+    <p class="notice-box" data-when="off" hidden>{t(lang, 'authOff')}</p>
+    <p class="notice-box" data-when="deleted" hidden>{t(lang, 'accountDeleted')}</p>
+    <p class="notice-box error" data-error hidden role="alert"></p>
+
+    <section data-when="signed-out" hidden>
+      <p>{t(lang, 'signInWhy')}</p>
+      <button type="button" class="button button-primary tap" data-sign-in>{t(lang, 'signInGoogle')}</button>
+    </section>
+
+    <section data-when="signed-in" hidden>
+      <p class="who" data-who></p>
+      <p class="links">
+        <a class="button tap" href={`../my-list/`}>{t(lang, 'navMyList')}</a>
+        <a class="button tap" href={`../submit/`}>{t(lang, 'submitTitle')}</a>
+        <button type="button" class="button tap" data-sign-out>{t(lang, 'signOut')}</button>
+      </p>
+
+      <h2>{t(lang, 'mySubmissions')}</h2>
+      <p class="muted" data-no-submissions hidden>{t(lang, 'noSubmissions')}</p>
+      <ul class="submissions" data-my-submissions></ul>
+
+      <div data-admin hidden>
+        <h2>{t(lang, 'reviewTitle')}</h2>
+        <p class="muted" data-no-pending hidden>{t(lang, 'noPending')}</p>
+        <ul class="submissions" data-review></ul>
+      </div>
+
+      <h2>{t(lang, 'deleteAccount')}</h2>
+      <p class="muted">{t(lang, 'deleteAccountHelp')}</p>
+      <button type="button" class="button tap danger" data-delete-account>{t(lang, 'deleteAccount')}</button>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import '../../client/account.ts';
+</script>
+
+<style>
+  .account h1 { margin-bottom: var(--space-4); }
+  .account h2 { margin: var(--space-8) 0 var(--space-3); }
+  .muted { color: var(--text-muted); }
+  .notice-box { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .who { font-weight: 600; }
+  .submissions { display: grid; gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  .submissions :global(li) {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .submissions :global(.sub-head) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+  .submissions :global(.sub-name) { font-weight: 700; }
+  .submissions :global(.sub-status) { font-size: var(--text-sm); font-weight: 700; color: var(--text-muted); }
+  .submissions :global(.sub-meta), .submissions :global(.sub-note) { font-size: var(--text-sm); color: var(--text-muted); overflow-wrap: anywhere; }
+  .submissions :global(.sub-actions) { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .submissions :global(textarea) { width: 100%; min-height: 4rem; font: inherit; padding: var(--space-2); }
+  .danger { border-color: var(--accent); color: var(--accent); }
+</style>

@@ -6,27 +6,28 @@
 :root {
   color-scheme: light dark;
 
-  /* Paper and ink */
-  --bg: #f5f3ed;
-  --surface: #fdfcf8;
-  --text: #24251f;
-  --text-muted: #66675f;
-  --border: #d9d8ce;
-  --map-bg: #e7e8dc;
+  /* Neutral, like a maps app (2026-12-11): white panels and grey rules, so the colour
+     on screen comes from the map tiles and the espresso-green pins. */
+  --bg: #ffffff;
+  --surface: #f5f6f7;
+  --text: #1f2124;
+  --text-muted: #5f6368;
+  --border: #dadce0;
+  --map-bg: #e8eaed;
 
-  /* One accent: links, Directions, selected states, focus */
-  --accent: #b34b32;
+  /* One accent, the espresso green of the badge and pins: links, Directions, selected states, focus */
+  --accent: #286149;
   --accent-text: #ffffff;
 
   /* Espresso status pills (§6.2): semi is filled and strongest, auto and none are pale */
   --status-machine-bg: #286149;
   --status-machine-text: #ffffff;
-  --status-none-bg: #e1e4e6;
-  --status-none-text: #414a52;
+  --status-none-bg: #e8eaed;
+  --status-none-text: #3c4043;
 
   /* Map pins: same hue as the pill, dark enough for a white icon */
   --pin-machine: #286149;
-  --pin-none: #555e67;
+  --pin-none: #5f6368;
   --pin-text: #ffffff;
 
   /* "Sign in with Google" button, Google's Light style (branding guidelines) */
@@ -66,23 +67,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #21231f;
-    --surface: #2a2c27;
-    --text: #eeece4;
-    --text-muted: #b2b2a8;
-    --border: #45473e;
-    --map-bg: #2f312b;
+    --bg: #1f1f1f;
+    --surface: #2a2b2d;
+    --text: #e8eaed;
+    --text-muted: #a8abb0;
+    --border: #3c3d3f;
+    --map-bg: #2a2b2d;
 
-    --accent: #e78360;
-    --accent-text: #21231f;
+    --accent: #81c995;
+    --accent-text: #1f1f1f;
 
     --status-machine-bg: #28543c;
     --status-machine-text: #e4f3e7;
-    --status-none-bg: #4a555e;
-    --status-none-text: #e5e9eb;
+    --status-none-bg: #45474a;
+    --status-none-text: #e8eaed;
 
     --pin-machine: #2f7a59;
-    --pin-none: #5d6873;
+    --pin-none: #686c71;
     --pin-text: #ffffff;
 
     /* Google's Dark style */

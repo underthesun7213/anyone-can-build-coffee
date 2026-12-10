@@ -17,20 +17,20 @@
 
 | Token | Role | Light | Dark |
 |---|---|---|---|
-| `--bg` | Page background (paper) | `#f5f3ed` | `#21231f` |
-| `--surface` | Status block, popups, pin ring | `#fdfcf8` | `#2a2c27` |
-| `--text` | Body text (ink) | `#24251f` | `#eeece4` |
-| `--text-muted` | Secondary text | `#66675f` | `#b2b2a8` |
-| `--border` | Row rules and outlines (decorative) | `#d9d8ce` | `#45473e` |
-| `--map-bg` | Map area before tiles load | `#e7e8dc` | `#2f312b` |
-| `--accent` | Headline word, links, focus, Directions | `#b34b32` | `#e78360` |
-| `--accent-text` | Text on accent | `#ffffff` | `#21231f` |
+| `--bg` | Page background (paper) | `#ffffff` | `#1f1f1f` |
+| `--surface` | Status block, popups, pin ring | `#f5f6f7` | `#2a2b2d` |
+| `--text` | Body text (ink) | `#1f2124` | `#e8eaed` |
+| `--text-muted` | Secondary text | `#5f6368` | `#a8abb0` |
+| `--border` | Row rules and outlines (decorative) | `#dadce0` | `#3c3d3f` |
+| `--map-bg` | Map area before tiles load | `#e8eaed` | `#2a2b2d` |
+| `--accent` | Links, focus, Directions, selected states (espresso green) | `#286149` | `#81c995` |
+| `--accent-text` | Text on accent | `#ffffff` | `#1f1f1f` |
 | `--status-machine-bg` | "Espresso machine" pill fill (plan 08) | `#286149` | `#28543c` |
 | `--status-machine-text` | "Espresso machine" pill text | `#ffffff` | `#e4f3e7` |
-| `--status-none-bg` | No-machine pill fill, sample notice | `#e1e4e6` | `#4a555e` |
-| `--status-none-text` | No-machine pill text, sample notice | `#414a52` | `#e5e9eb` |
+| `--status-none-bg` | No-machine pill fill, sample notice | `#e8eaed` | `#45474a` |
+| `--status-none-text` | No-machine pill text, sample notice | `#3c4043` | `#e8eaed` |
 | `--pin-machine` | "Espresso machine" map pin | `#286149` | `#2f7a59` |
-| `--pin-none` | No-machine map pin | `#555e67` | `#5d6873` |
+| `--pin-none` | No-machine map pin | `#5f6368` | `#686c71` |
 | `--pin-text` | Icon on a pin | `#ffffff` | `#ffffff` |
 | `--gsi-bg` | "Sign in with Google" button fill (Google's Light / Dark style) | `#ffffff` | `#131314` |
 | `--gsi-border` | Google button border | `#747775` | `#8e918f` |
@@ -44,20 +44,20 @@ WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자
 
 | Pair | Use | Needed | Light | Dark |
 |---|---|---|---|---|
-| `--text` on `--bg` | Body text on page | 4.5:1 | 13.92:1 | 13.40:1 |
-| `--text` on `--surface` | Body text on the status block | 4.5:1 | 15.05:1 | 11.93:1 |
-| `--text-muted` on `--bg` | Secondary text on page | 4.5:1 | 5.16:1 | 7.42:1 |
-| `--text-muted` on `--surface` | Secondary text on the status block | 4.5:1 | 5.57:1 | 6.60:1 |
-| `--accent` on `--bg` | Headline word, links on page | 4.5:1 | 4.77:1 | 5.90:1 |
-| `--accent-text` on `--accent` | Directions button, filter count | 4.5:1 | 5.29:1 | 5.90:1 |
-| `--bg` on `--text` | Selected segment in the filter (inverted) | 4.5:1 | 13.92:1 | 13.40:1 |
+| `--text` on `--bg` | Body text on page | 4.5:1 | 16.14:1 | 13.68:1 |
+| `--text` on `--surface` | Body text on the status block | 4.5:1 | 14.91:1 | 11.76:1 |
+| `--text-muted` on `--bg` | Secondary text on page | 4.5:1 | 6.05:1 | 7.16:1 |
+| `--text-muted` on `--surface` | Secondary text on the status block | 4.5:1 | 5.59:1 | 6.15:1 |
+| `--accent` on `--bg` | Links on page | 4.5:1 | 7.25:1 | 8.42:1 |
+| `--accent-text` on `--accent` | Directions button, filter count | 4.5:1 | 7.25:1 | 8.42:1 |
+| `--bg` on `--text` | Selected segment in the filter (inverted) | 4.5:1 | 16.14:1 | 13.68:1 |
 | `--status-machine-text` on `--status-machine-bg` | "Espresso machine" pill, chosen method chip | 4.5:1 | 7.25:1 | 7.54:1 |
-| `--status-none-text` on `--status-none-bg` | No-machine pill, sample notice | 4.5:1 | 7.07:1 | 6.24:1 |
+| `--status-none-text` on `--status-none-bg` | No-machine pill, sample notice | 4.5:1 | 8.68:1 | 7.73:1 |
 | `--pin-text` on `--pin-machine` | "Espresso machine" pin icon | 3:1 | 7.25:1 | 5.19:1 |
-| `--pin-text` on `--pin-none` | No-machine pin icon | 3:1 | 6.60:1 | 5.69:1 |
+| `--pin-text` on `--pin-none` | No-machine pin icon | 3:1 | 6.05:1 | 5.29:1 |
 | `--gsi-text` on `--gsi-bg` | Google sign-in button label | 4.5:1 | 16.48:1 | 14.47:1 |
 | `--pin-machine` on OSM land | "Espresso machine" pin on the map | 3:1 | 6.32:1 | 4.52:1 |
-| `--pin-none` on OSM land | No-machine pin on the map | 3:1 | 5.75:1 | 4.95:1 |
+| `--pin-none` on OSM land | No-machine pin on the map | 3:1 | 5.27:1 | 4.61:1 |
 
 ## 글자
 

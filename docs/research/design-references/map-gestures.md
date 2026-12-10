@@ -1,6 +1,6 @@
 # 디자인 레퍼런스: 목록 위 지도의 스크롤·이동 제스처
 
-Status: 조사 완료 · 확인일: 2026-11-27
+Status: 조사 완료 · 확인일: 2026-11-27 · **2026-12-11 대체됨:** [plan 13](../../plans/13-map-first-layout.md)에서 목록 페이지가 스크롤되지 않는 한 화면이 되어, 지도가 페이지 스크롤과 다툴 일이 없어졌다. 그래서 C(한 손가락 이동, 휠 확대)로 바꾸고 안내 오버레이와 "지도 움직이기" 토글은 뺐다. 아래 비교는 목록 위에 지도가 있던 때의 기록이다.
 
 관련: [03-map](../../plans/03-map.md) · [ADR-0007](../../adr/0007-map-leaflet-osm.md) · [design-system](../../architecture/design-system.md) · 현재 코드 `src/lib/map.ts` `mapOptions`, `src/client/map.ts`
 

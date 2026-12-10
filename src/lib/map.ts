@@ -28,8 +28,13 @@ export const TILE_OPTIONS = {
   minZoom: 12,
 } as const;
 
-/** Marker size: at least the 44 px tap target (02-design §2.1). */
-export const MARKER_SIZE = 44;
+/**
+ * Pin sizes (plan 13). The visible pin is 28 px so 40 pins in a small area don't pile up;
+ * the tap area around it is 36 px: smaller than the 44 px used elsewhere so a tap doesn't
+ * land on a neighbouring pin, and well above the 24 px WCAG 2.5.8 minimum.
+ */
+export const PIN_SIZE = 28;
+export const MARKER_SIZE = 36;
 
 /** The badge and marker status (plan 08): any machine code is "machine", otherwise "none". */
 export function markerStatus(cafe: Cafe): EspressoStatus {
@@ -73,7 +78,7 @@ export function escapeHtml(text: string): string {
 
 /** Marker body: the status icon in a status-coloured circle, the same tokens as the badge. */
 export function markerHtml(status: EspressoStatus): string {
-  return `<span class="map-marker badge-${status}" data-status="${status}">${iconSvg(status, 20, 'marker-icon')}</span>`;
+  return `<span class="map-marker badge-${status}" data-status="${status}">${iconSvg(status, 16, 'marker-icon')}</span>`;
 }
 
 /** Popup: name, badge, link to the cafe page in the same language. Text is escaped. */
@@ -100,17 +105,16 @@ export function boundsOf(points: Pick<MapPoint, 'lat' | 'lng'>[]): [[number, num
 }
 
 /**
- * Leaflet map options. On touch screens one finger scrolls the page and two fingers
- * move or zoom the map; the "Move map" toggle turns one-finger panning on
- * (research/design-references/map-gestures.md). The plain wheel scrolls the page;
- * Ctrl/⌘ + wheel zooms (handled in src/client/map.ts). Markers stay keyboard-reachable.
- * With reduced motion, zoom and pan have no animation or inertia.
+ * Leaflet map options. The map has its own part of the screen and the page doesn't
+ * scroll (plan 13), so it behaves like a maps app: one finger or the mouse pans, the
+ * wheel or a pinch zooms. Markers stay keyboard-reachable. With reduced motion, zoom
+ * and pan have no animation or inertia.
  */
-export function mapOptions(isTouch: boolean, reduceMotion = false) {
+export function mapOptions(reduceMotion = false) {
   return {
-    dragging: !isTouch,
+    dragging: true,
     touchZoom: true,
-    scrollWheelZoom: false,
+    scrollWheelZoom: true,
     keyboard: true,
     zoomSnap: 0.5,
     zoomAnimation: !reduceMotion,
@@ -119,18 +123,3 @@ export function mapOptions(isTouch: boolean, reduceMotion = false) {
     inertia: !reduceMotion,
   };
 }
-
-export type WheelAction = 'zoom' | 'hint';
-
-/** A wheel over the map zooms only with Ctrl/⌘ held (trackpad pinch also sends ctrlKey); otherwise the page scrolls and a hint shows. */
-export function wheelAction(e: { ctrlKey: boolean; metaKey: boolean }): WheelAction {
-  return e.ctrlKey || e.metaKey ? 'zoom' : 'hint';
-}
-
-/** One-finger touch over the map while one-finger panning is off: the page scrolls and a hint shows. */
-export function touchShowsHint(touchCount: number, draggingEnabled: boolean): boolean {
-  return touchCount === 1 && !draggingEnabled;
-}
-
-/** How long a gesture hint stays visible, in ms. */
-export const HINT_MS = 1500;

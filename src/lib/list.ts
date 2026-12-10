@@ -8,9 +8,6 @@ import type { EspressoStatus } from './icons.ts';
 /** "Near me" shows cafes within this distance first (list-map-detail.md §3-A). */
 export const NEARBY_METERS = 1500;
 
-/** The desktop split view (list left, map right) starts at this width. */
-export const SPLIT_MIN_WIDTH = 1100;
-
 export interface Place {
   id: string;
   lat: number;

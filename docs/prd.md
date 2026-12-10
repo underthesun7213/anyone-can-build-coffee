@@ -22,8 +22,12 @@ Status: Draft v0.8 · Date: 2026-12-08 · Owner: founder (solo, hobby) · Previo
 
 **Where it started:** the founder wants to drink coffee made on an espresso machine, 3–5 times a week. Finding out whether a cafe makes espresso on a machine — and what kind — takes 30+ minutes across maps, Instagram and reviews.
 
-**Evidence (updated 2026-12-08):**
-- **Interviews:** 1 of 3. The one outside interview (a casual drinker) said it "wasn't a big problem."
+**Evidence (updated 2026-12-10):**
+- **Interviews:** 3 of 3 ([research/interviews.md](research/interviews.md)). None of the three described finding espresso as a real problem:
+  - a casual drinker said it "wasn't a big problem";
+  - a drip drinker sometimes wants espresso but has only had drip in Japan;
+  - a latte drinker goes to Starbucks and had "never thought about it".
+  None of them is the primary user in §3 (an espresso regular).
 - **Reddit question post** (r/coffeejp, 2026-12-04, no link to the site): "Which coffee chains in Japan actually serve espresso?" Details: [research/reddit-reaction.md](research/reddit-reaction.md).
   - 11 different people answered: 13 comments from others in the first 3 days.
   - Counted over the same 3 days, only 5 of the subreddit's last 90 posts drew more. That is the 94th percentile (92nd among text posts).
@@ -33,14 +37,23 @@ Status: Draft v0.8 · Date: 2026-12-08 · Owner: founder (solo, hobby) · Previo
 - **What it doesn't show:**
   - That people would use this site. Nobody asked for a list or a site, so the "unprompted requests" count in §14 is still 0.
   - How much it hurts. Nobody rated the pain, and Reddit answers don't replace the interviews.
-  - The people who answered chose to answer, so they are not a fair sample.
+  - The people who answered chose to answer, so they are not a fair sample. The threads and the post are in a coffee community, where people who hunt for espresso gather. Outside it, people with the same problem were hard to find (interviews).
+- **What the interviews add (2026-12-10):** people who don't feel the problem still want espresso drinks. One sometimes wants espresso; another drinks lattes, which are made with espresso, and goes to Starbucks because they don't know other cafes in Japan. So the site is also a way to find somewhere other than the usual chain, not only a fix for a pain (§3).
 - **What people asked about:** whether a place serves espresso at all, and which chains do (Starbucks came up most). Nobody in the post or the 9 threads chose a cafe by semi- vs fully automatic machine. So "espresso machine or not" became the main question (§5, §21).
 
 M0 (§14) decides whether to launch publicly and keep building.
 
 ## 3. Users
 
-Coffee people living in or visiting Japan who want espresso-based coffee made on a machine: espresso regulars first, then cafe hoppers (カフェ巡り) and visitors planning coffee stops. Many Japanese coffee people are used to dark-roast drip; the espresso filter lets them find something different.
+Coffee people living in or visiting Japan who want espresso-based coffee made on a machine. Two layers (2026-12-10, §21):
+
+- **Core: espresso regulars.** People who drink espresso, Americanos or flat whites most days, often from Australia, New Zealand, Europe or North America, and the founder. For them, finding espresso in Japan is a real pain (the Reddit threads in §2). They are few and gather in coffee communities.
+- **Wider: people who drink espresso-based drinks without thinking about it.** Lattes, cappuccinos and flat whites are made with espresso, so these people already pick cafes with a machine, often a chain they know (Starbucks). They don't feel a pain, but they sometimes want somewhere else. For them the site is a way to find it. This layer also includes cafe hoppers (カフェ巡り) and visitors planning coffee stops.
+- **Focus for now: the core.** Launch posts, interviews, the go rule and the "yes" rule in §5 are aimed at espresso regulars. The wider layer is not targeted until the core is proven; it benefits from the same list anyway.
+
+Many Japanese coffee people are used to dark-roast drip; the espresso filter lets them find something different.
+
+**Identity:** a guide that makes it easy to try somewhere new, not a tool people can't do without.
 
 **Not for:** people happy with any coffee; people choosing on interior, desserts or photos.
 
@@ -343,7 +356,7 @@ The second number answers the reviewers' guess that almost every cafe here has a
 
 | Test | Status |
 |---|---|
-| 1. Interviews | 1 of 3 done. Pain rating "not a big problem" (casual drinker). |
+| 1. Interviews | 3 of 3 done ([research/interviews.md](research/interviews.md)). One said "not a big problem"; two weren't rated, but neither described a problem. **Read as not passed** (needs 2 of 3 at ≥ 4). None of the three was an espresso regular, so the primary user is still untested. |
 | 2. Uncertainty test | Done ([research/cafe-data/README.md](research/cafe-data/README.md)): 31 of 36 candidates (86%) had no findable espresso status (≥ 20% passes). 11 of the 31 clearly serve espresso but don't say which machine. If the question becomes "machine or not", about 20 of 36 (56%) stay unclear, which still passes. Not timed at 2 minutes exactly. |
 | 3. List test | Not started. The Reddit post asked a question without a list, so it doesn't count. |
 | 4. Names | Not started. |
@@ -445,4 +458,5 @@ Unchanged: the founder still reviews correction-form submissions (F5) and runs t
 |---|---|---|
 | 1 | The main question is "is there an espresso machine?", not semi- vs fully automatic. (2026-12-07/08, [plan 08](plans/08-espresso-machine-or-not.md); evidence in §2) | §1, §4 G2, §5: new code `espresso_machine`; semi and auto stay as a detail on the cafe page. §7 list card and F2: two states and one "Serves espresso" filter. F5: the form asks Yes / No / Not sure. |
 | 2 | "Yes" still means espresso or an Americano is on the menu; a latte alone doesn't count, so Doutor stays `espresso_none`. (2026-12-08) | §5 unchanged. |
+| 3 | Users in two layers: espresso regulars (pain) and people who drink espresso-based drinks such as lattes without thinking about it (finding somewhere new). The site is a guide, not a must-have tool. **Focus on the core first.** (2026-12-10, after the interviews; [research/interviews.md](research/interviews.md)) | §2 evidence, §3. The go rule in §14 stays as it is, now aimed at espresso regulars: the next interviews recruit them. |
 

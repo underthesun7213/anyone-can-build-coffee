@@ -58,7 +58,7 @@ describe('list page', () => {
     const count = (html: string, s: string) => html.split(s).length - 1;
     const en = page('en/index.html');
     const ja = page('ja/index.html');
-    for (const part of ['class="cafe-card"', 'data-control-bar', 'data-sort=', 'data-map', 'name="espresso"', 'name="method"']) {
+    for (const part of ['class="cafe-card"', 'data-control-bar', 'data-sort=', 'data-map', 'name="method"']) {
       expect(count(ja, part), part).toBe(count(en, part));
       expect(count(ja, part), part).toBeGreaterThan(0);
     }

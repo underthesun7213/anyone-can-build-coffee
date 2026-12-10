@@ -72,7 +72,7 @@ describe('cafe page', () => {
     expect(hero).toBeGreaterThan(-1);
     expect(hero).toBeLessThan(en.indexOf('data-section="other"'));
     expect(hero).toBeLessThan(en.indexOf('class="facts"'));
-    expect(en).toContain('Cafe website · checked 27 Nov 2026');
+    expect(en).toContain('Official website · checked 27 Nov 2026');
     expect(page('ja/cafe/sample-espresso-bar/index.html')).toContain('公式サイト・2026年11月27日確認');
     expect(en).toMatch(/class="[^"]*button-primary[^"]*directions/);
   });

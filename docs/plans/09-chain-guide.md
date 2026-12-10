@@ -8,7 +8,7 @@ Status: draft, waiting for the founder · Evidence: [PRD F9 and SC-06](../prd.md
 
 - **The problem:**
   - A chain store on the site only says "Chain store — information is for the chain as a whole", plus the chain's note. There is no page for the chain itself.
-  - So nobody can answer the question the Reddit post asked: "Which coffee chains in Japan actually serve espresso?" The answer exists in our data (Tully's: yes; Doutor: no), but only one store at a time.
+  - So nobody can answer the question the Reddit post asked: "Which coffee chains in Japan actually serve espresso?" The answer exists in our data (Tully's: yes; Doutor: yes, but not at every store), but only one store at a time.
   - The PRD already promises a chain guide (F9, SC-06) and a link "About {chain name}" on each chain store (F3). Neither exists.
   - Only 2 chains are in the database: Tully's and Doutor. The research covers 14 chains. At least 11 of them have stores in the launch area, and 2 more probably do.
 - **What it costs:**
@@ -101,7 +101,7 @@ The chain page reuses `EspressoBadge`, `MethodList` and `MACHINE_DETAIL` as they
 3. **What happens to the chain note on a chain store's page?**
    - (a) It moves to the chain page; the store page shows only "About {chain}".
    - (b) The store page keeps the note and adds the link.
-   - Recommendation: (b). Doutor's note (lattes, but no espresso or Americano) answers a real question at the store itself. *If you pick (a), the §2 row changes: the note moves to the chain page.*
+   - Recommendation: (b). Doutor's note (espresso on the menu, but not at every store) answers a real question at the store itself. *If you pick (a), the §2 row changes: the note moves to the chain page.*
 4. **The source label for a chain's own website.** Today `cafe_site` reads "Cafe website" in English, which is odd for Starbucks.
    - (a) Change the English label to "Official website" everywhere (the Japanese is already 公式サイト).
    - (b) Keep it.

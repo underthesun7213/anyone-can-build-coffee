@@ -36,7 +36,7 @@ export const METHOD_CODES = Object.keys(METHOD_LABELS) as MethodCode[];
 export const ESPRESSO_CODES: readonly MethodCode[] = METHOD_GROUPS.espresso;
 
 export const SOURCE_LABELS = {
-  cafe_site: { en: 'Cafe website', ja: '公式サイト' },
+  cafe_site: { en: 'Official website', ja: '公式サイト' },
   cafe_social: { en: "Cafe's post", ja: '店舗の投稿' },
   owner: { en: 'From the cafe', ja: '店舗からの情報' },
   third_party: { en: 'Article', ja: '記事' },

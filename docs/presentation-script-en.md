@@ -116,7 +116,13 @@ o1 is the long opening of section 1. A one-line version for the slide is the fou
 
 ## 3. Demo (2 min 30 s) — scored: ☐ Live, at the public address ☐ Key features ☐ What was difficult
 
-**Before:** sign in on the demo device. **Founder's decision (2026-12-11): "It's fine to just show my email."** The founder's own account and email may appear on screen. (Note: the grading page says "Never put a real person's data on a slide or in your demo".) The founder's account is already an admin, so the same account can show the review section. Screenshots as a backup if the Wi-Fi fails.
+**Before (founder's decision, 2026-12-11):** "I'll use screenshots for the account page. And I'll open three browsers: two each signed in, and one to show pressing the sign-in button."
+
+- **Browser A (signed in):** save → "✓ Saved" → My list; send a tip.
+- **Browser B (signed in as another account):** B's My list doesn't have what A saved (sent tips are listed on the account page, so those go in the screenshot), so each user sees only their own data (row-level security). This shows the grading line "each user sees only their own data" on screen.
+- **Browser C (signed out):** press "Sign in" on My list or Send. Use a **private window** with no Google account signed in: Google then shows only an email box, with no email on screen. In a normal window Google's chooser lists the signed-in emails. Stop there without typing.
+- **Account page as a screenshot:** the admin review section, with the "Signed in as (email)" line cropped or covered. The review list doesn't show submitters' emails.
+- Before the talk, check the saved lists and submissions are clean (0 submissions now). Screenshots as a backup if the Wi-Fi fails.
 
 **Order:**
 1. List and map: 40 cafes with a machine, 3 stations. The map comes first.

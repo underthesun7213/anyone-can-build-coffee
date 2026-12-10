@@ -86,6 +86,9 @@ test.describe('map', () => {
     await expect(card(page, id)).toBeInViewport();
     await expect(pin(page, name)).toHaveClass(/is-picked/);
     await expect(page.locator('.leaflet-popup')).toContainText(name);
+    // The popup is one card that links to the cafe (2026-12-11), not an underlined "Details".
+    await expect(page.locator('.leaflet-popup a.map-popup')).toHaveAttribute('href', new RegExp(`/en/cafe/${id}/$`));
+    await expect(page.locator('.leaflet-popup .map-popup-arrow')).toHaveText('→');
 
     // Picking another pin moves the mark.
     const firstName = (await page.locator('.cafe-card .cafe-name').first().textContent())!.trim();

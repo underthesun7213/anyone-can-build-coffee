@@ -49,6 +49,9 @@ test.describe('signed in', () => {
     await save.click();
     await expect(save).toHaveText('✓ Saved');
     await expect(save).toHaveAttribute('aria-pressed', 'true');
+    // Saved looks pressed, in the status block's grey (2026-12-11).
+    const grey = await page.locator('[data-section="espresso"]').evaluate((el) => getComputedStyle(el).backgroundColor);
+    await expect(save).toHaveCSS('background-color', grey);
 
     await page.goto('/en/my-list/');
     await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'list');

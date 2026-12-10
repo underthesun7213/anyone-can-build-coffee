@@ -62,7 +62,27 @@
 }
 
 /* Popup uses the same badge look as the list. */
-.map-popup { display: grid; gap: var(--space-2); font-family: var(--font-sans); }
+/* The whole popup is the link (a card, like a list row). Leaflet's own margin moves inside it,
+   so the hover grey reaches the popup's edges. */
+.leaflet-popup-content:has(> .map-popup) { margin: 0; }
+.map-popup {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  min-width: 13rem;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-4);
+  border-radius: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-sans);
+}
+.leaflet-container a.map-popup { color: var(--text); } /* over Leaflet's blue link colour */
+.map-popup:hover { background: color-mix(in srgb, var(--text) 6%, var(--surface)); }
+.map-popup:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.map-popup-name { grid-column: 1; }
+.map-popup .badge { grid-column: 1; }
+.map-popup-arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--text-muted); font-size: var(--text-lg); }
 .map-popup:lang(ja) { font-family: var(--font-ja); }
 .map-popup-name { font-size: var(--text-md); }
 .map-popup .badge {
@@ -77,13 +97,6 @@
 }
 .map-popup .badge-espresso_machine { background: var(--status-machine-bg); color: var(--status-machine-text); }
 .map-popup .badge-espresso_none { background: var(--status-none-bg); color: var(--status-none-text); }
-.map-popup-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-weight: 600;
-}
 
 .leaflet-container { font-family: var(--font-sans); }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }

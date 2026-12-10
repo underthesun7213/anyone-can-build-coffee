@@ -42,13 +42,16 @@ describe('map markers', () => {
     expect(status('sample-drip-house')).toBe('espresso_none');
   });
 
-  it('opens a popup with the name, the espresso badge and a link to the cafe page in the same language', () => {
+  it('opens a popup card that is itself the link to the cafe page in the same language', () => {
     const p = { ...points[0], name: 'Café <b>"Test"</b>' };
     const en = popupHtml(p, 'en', 'Details');
     expect(en).toContain('Café &lt;b&gt;&quot;Test&quot;&lt;/b&gt;'); // escaped, not injected
     expect(en).toContain(`badge-${p.status}`);
-    expect(en).toContain(`href="${p.href}"`);
-    expect(en).toContain('hreflang="en"');
+    // The card is the link (2026-12-11): no separate underlined "Details", a grey arrow instead.
+    expect(en).toMatch(new RegExp(`^<a class="map-popup"[^>]*href="${p.href}"[^>]*hreflang="en"`));
+    expect(en).toContain('class="map-popup-arrow" aria-hidden="true">→');
+    expect(en).toContain('<span class="sr-only">Details</span>');
+    expect(en).not.toContain('map-popup-link');
     const jaPoint = mapPoints(listed, 'ja', (c) => `/ja/cafe/${c.id}/`)[0];
     const ja = popupHtml(jaPoint, 'ja', '詳しく見る');
     expect(ja).toContain('/ja/cafe/');

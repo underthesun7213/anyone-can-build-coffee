@@ -81,15 +81,20 @@ export function markerHtml(status: EspressoStatus): string {
   return `<span class="map-marker badge-${status}" data-status="${status}">${iconSvg(status, 16, 'marker-icon')}</span>`;
 }
 
-/** Popup: name, badge, link to the cafe page in the same language. Text is escaped. */
+/**
+ * Popup: one card that is the link to the cafe page in the same language, with the name, the
+ * badge and a grey "→", like a list row (founder, 2026-12-11, after the Google and Apple Maps
+ * pin cards: no separate "Details" link). Screen readers hear "Details" at the end. Text is escaped.
+ */
 export function popupHtml(point: MapPoint, lang: Lang, detailsLabel: string): string {
   return (
-    `<div class="map-popup" data-cafe-id="${escapeHtml(point.id)}">` +
+    `<a class="map-popup" data-cafe-id="${escapeHtml(point.id)}" href="${escapeHtml(point.href)}" hreflang="${lang}">` +
     `<strong class="map-popup-name">${escapeHtml(point.name)}</strong>` +
     `<span class="badge badge-${point.status}" data-status="${point.status}">` +
     `${iconSvg(point.status)}<span class="badge-text">${escapeHtml(STATUS_SHORT[point.status][lang])}</span></span>` +
-    `<a class="map-popup-link" href="${escapeHtml(point.href)}" hreflang="${lang}">${escapeHtml(detailsLabel)}</a>` +
-    `</div>`
+    `<span class="map-popup-arrow" aria-hidden="true">→</span>` +
+    `<span class="sr-only">${escapeHtml(detailsLabel)}</span>` +
+    `</a>`
   );
 }
 

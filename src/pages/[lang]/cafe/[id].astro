@@ -27,6 +27,7 @@ const chain = cafe.chainId ? chains.find((c) => c.id === cafe.chainId) : undefin
 const other: Lang = lang === 'en' ? 'ja' : 'en';
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${cafe.lat},${cafe.lng}`;
 const otherList = otherMethods(cafe);
+// Founder, 2026-12-11: on a cafe with a machine, these are what it brews besides espresso.
 const status = markerStatus(cafe);
 // The method behind the headline status, for its source and checked date.
 const espresso = espressoMethods(cafe);
@@ -80,7 +81,7 @@ const sourceLine = lead
 
   {otherList.length > 0 && (
     <section class="block" data-section="other">
-      <h2>{t(lang, 'howTheyBrew')}</h2>
+      <h2>{t(lang, status === 'espresso_machine' ? 'alsoBrews' : 'howTheyBrew')}</h2>
       <MethodList lang={lang} methods={otherList} kind="other" />
     </section>
   )}

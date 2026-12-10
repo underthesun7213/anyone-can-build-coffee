@@ -79,6 +79,13 @@ describe('list page', () => {
 });
 
 describe('cafe page', () => {
+  it('heads the other methods "Also brews" when the cafe has a machine, "How they brew" when not', () => {
+    const heading = (html: string) => html.match(/data-section="other"[^>]*>\s*<h2[^>]*>([^<]*)</)?.[1];
+    expect(heading(page('en/cafe/sample-espresso-bar/index.html'))).toBe('Also brews');
+    expect(heading(page('ja/cafe/sample-espresso-bar/index.html'))).toBe('その他の淹れ方');
+    expect(heading(page('en/cafe/sample-drip-house/index.html'))).toBe('How they brew');
+  });
+
   it('leads with the espresso status, its source and the checked date', () => {
     const en = page('en/cafe/sample-espresso-bar/index.html');
     const hero = en.indexOf('class="status-hero');

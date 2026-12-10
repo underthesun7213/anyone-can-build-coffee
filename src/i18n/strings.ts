@@ -43,6 +43,7 @@ export const STRINGS = {
   espressoStatus: { en: 'Espresso status', ja: 'エスプレッソの設備' },
   sourceChecked: { en: '{source} · checked {date}', ja: '{source}・{date}確認' },
   howTheyBrew: { en: 'How they brew', ja: '淹れ方' },
+  alsoBrews: { en: 'Also brews', ja: 'その他の淹れ方' },
   findThem: { en: 'Find them', ja: '場所' },
   mapLabel: { en: 'Map of the cafes', ja: 'カフェの地図' },
   mapLoading: { en: 'Loading the map…', ja: '地図を読み込み中…' },

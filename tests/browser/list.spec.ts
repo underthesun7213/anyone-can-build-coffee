@@ -1,4 +1,4 @@
-// List page in a real browser (plans 04, 08 and 13): what the page tests can't see.
+// List page in a real browser (plans 04, 08 and 13; the filter was removed on 2026-12-11): what the page tests can't see.
 
 import { expect, test } from '@playwright/test';
 import { blockTiles, LISTED } from './helpers.ts';
@@ -106,38 +106,10 @@ test.describe('map', () => {
   });
 });
 
-test.describe('filter', () => {
-  test('shows only cafes with the chosen method, on the list and the map, and clears', async ({ page }) => {
-    await page.getByRole('button', { name: 'Filter' }).click();
-    const dialog = page.locator('[data-filter-dialog]');
-    await expect(dialog).toBeVisible();
-    await dialog.getByText('Hand drip', { exact: false }).click();
-    await expect(dialog.locator('[data-apply]')).toHaveText('Show 2 cafes');
-    await dialog.locator('[data-apply]').click();
-    await expect(dialog).toBeHidden();
-    await expect(page.locator('.cafe-card:visible')).toHaveCount(2);
-    await expect(page.locator('[data-count]')).toHaveText('2 cafes');
-    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(2);
-    await expect(page.locator('[data-filter-count]')).toHaveText('1');
-
-    await page.getByRole('button', { name: 'Filter' }).click();
-    await dialog.locator('[data-clear-filters]').click();
-    await expect(page.locator('.cafe-card:visible')).toHaveCount(LISTED.length);
-    await expect(page.locator('.leaflet-marker-icon')).toHaveCount(LISTED.length);
-  });
-
-  // Found a bug on first run: Escape applied the filter in Chromium (fixed in src/client/list.ts).
-  test('closes without changing anything on Escape', async ({ page }, info) => {
-    test.skip(info.project.name !== 'computer', 'keyboard');
-    await page.getByRole('button', { name: 'Filter' }).click();
-    await page.locator('[data-filter-dialog]').getByText('Hand drip', { exact: false }).click();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('.cafe-card:visible')).toHaveCount(LISTED.length);
-    await expect(page.locator('[data-filter-count]')).toBeHidden();
-    // Opening it again shows what the list shows, not the cancelled choice.
-    await page.getByRole('button', { name: 'Filter' }).click();
-    await expect(page.locator('input[name="method"][value="hand_drip"]')).not.toBeChecked();
-  });
+test('has no filter (removed 2026-12-11): every listed cafe already has a machine', async ({ page }) => {
+  await expect(page.getByRole('button', { name: 'Filter' })).toHaveCount(0);
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await expect(page.locator('.cafe-card:visible')).toHaveCount(LISTED.length);
 });
 
 test.describe('near me', () => {

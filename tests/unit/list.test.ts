@@ -1,6 +1,6 @@
-// List-page logic (docs/plans/04-ui.md): Near me sort, filter, dates.
+// List-page logic (docs/plans/04-ui.md): Near me sort, dates.
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatDistance, matchesFilter, sortByDistance } from '../../src/lib/list.ts';
+import { formatDate, formatDistance, sortByDistance } from '../../src/lib/list.ts';
 
 describe('list logic', () => {
   it('sorts cafes nearest first and shows rounded distances', () => {
@@ -17,17 +17,6 @@ describe('list logic', () => {
     expect(formatDistance(3)).toBe('10 m');
     expect(formatDistance(347)).toBe('350 m');
     expect(formatDistance(1449)).toBe('1.4 km');
-  });
-
-  it('filters by "serves espresso" and by every chosen method (plan 08)', () => {
-    const semi = { status: 'espresso_machine' as const, methods: ['espresso_semi', 'pour_over'] };
-    const unknownType = { status: 'espresso_machine' as const, methods: ['espresso_machine'] };
-    const none = { status: 'espresso_none' as const, methods: ['espresso_none', 'pour_over', 'siphon'] };
-    const rows = [semi, unknownType, none];
-    expect(rows.filter((r) => matchesFilter(r, 'all', []))).toHaveLength(3);
-    expect(rows.filter((r) => matchesFilter(r, 'yes', []))).toEqual([semi, unknownType]);
-    expect(rows.filter((r) => matchesFilter(r, 'all', ['pour_over']))).toEqual([semi, none]);
-    expect(rows.filter((r) => matchesFilter(r, 'all', ['pour_over', 'siphon']))).toEqual([none]);
   });
 
   it('writes checked dates for each language', () => {

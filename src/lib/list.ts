@@ -27,22 +27,6 @@ export function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(1)} km`;
 }
 
-export type EspressoFilter = 'all' | 'yes';
-
-export interface FilterRow {
-  status: EspressoStatus;
-  methods: string[];
-}
-
-/**
- * Espresso filter (plan 08): all cafes, or only cafes with an espresso machine.
- * Method chips: the cafe must have every chosen method.
- */
-export function matchesFilter(row: FilterRow, espresso: EspressoFilter, methods: string[]): boolean {
-  if (espresso === 'yes' && row.status !== 'espresso_machine') return false;
-  return methods.every((m) => row.methods.includes(m));
-}
-
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 /** A checked-on date: "27 Nov 2026" or "2026年11月27日". The input is YYYY-MM-DD. */

@@ -19,7 +19,7 @@ function sourceFiles(dir: string): string[] {
 }
 
 describe('list page', () => {
-  it('has a sticky control bar with sort, filter and count above the list', () => {
+  it('has a sticky control bar with sort and count above the list, and no filter (removed 2026-12-11)', () => {
     for (const lang of ['en', 'ja']) {
       const html = page(`${lang}/index.html`);
       const bar = html.indexOf('data-control-bar');
@@ -27,8 +27,8 @@ describe('list page', () => {
       expect(bar).toBeLessThan(html.indexOf('class="cafe-list"'));
       expect(html).toMatch(/data-sort="near"/);
       expect(html).toMatch(/data-sort="station"[^>]*aria-pressed="true"/);
-      expect(html).toContain('data-open-filter');
-      expect(html).toMatch(/<dialog[^>]*data-filter-dialog/);
+      expect(html).not.toContain('data-open-filter');
+      expect(html).not.toContain('<dialog');
       expect(html).toContain('role="status"');
     }
     expect(listPage).toMatch(/\.control-bar\s*\{[^}]*position:\s*sticky;/);
@@ -71,7 +71,7 @@ describe('list page', () => {
     const count = (html: string, s: string) => html.split(s).length - 1;
     const en = page('en/index.html');
     const ja = page('ja/index.html');
-    for (const part of ['class="cafe-card"', 'data-control-bar', 'data-sort=', 'data-map', 'name="method"']) {
+    for (const part of ['class="cafe-card"', 'data-control-bar', 'data-sort=', 'data-map']) {
       expect(count(ja, part), part).toBe(count(en, part));
       expect(count(ja, part), part).toBeGreaterThan(0);
     }
@@ -102,7 +102,7 @@ describe('sizes', () => {
       }
     }
     expect(src('src/styles/tokens.css')).toMatch(/--text-sm:\s*0\.875rem;/);
-    for (const sel of ['\\.sort-switch button', '\\.filter-button', '\\.segmented span', '\\.check-chips span']) {
+    for (const sel of ['\\.sort-switch button']) {
       expect(listPage, sel).toMatch(new RegExp(`${sel}\\s*\\{[^}]*min-height:\\s*var\\(--tap\\)`));
     }
     expect(src('src/styles/tokens.css')).toMatch(/--tap:\s*44px;/);

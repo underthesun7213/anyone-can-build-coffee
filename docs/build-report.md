@@ -47,9 +47,25 @@ A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae 
 
 ## 4. Numbers
 
-- Tests: 49, all passing (`npm run check`); 39 before 04-ui.
-- Pull requests: 12 (8 merged, 4 in review).
-- Commits: 35, from 2026-11-20 to 2026-12-04.
+- Tests: 103, all passing: 58 site and unit (`npx vitest run`), 21 database (`npm run test:db`, real RLS and constraints), 24 in real browsers (`npx playwright test`, run on a desktop Chrome and an iPhone engine). CI runs all three on every pull request. (49 on 2026-12-04; 39 before 04-ui.)
+- Pull requests: 37 merged, as of 2026-12-11.
+- Commits: 108 on `main`, from 2026-11-20 to 2026-12-11.
+
+### Live end-to-end check (2026-12-11)
+
+What the automated tests can't cover: real Google sign-in and the real database. Run on espresso-japan.juha.dev with two signed-in browsers, one admin and one ordinary account. Test submissions were deleted afterwards.
+
+| # | What | Who | Result |
+|---|---|---|---|
+| 1 | Delete an account: two steps, email typed | Founder | Tried by the founder |
+| 2 | Admin accepts a submission; the sender sees "Accepted" and the note; no cafe data changes | Claude | Passed |
+| 3 | Send a new cafe "seen online" with a link | Claude | Passed |
+| 4 | Edit a pending submission: the form opens filled in, saving changes the same row | Claude | Passed |
+| 5 | Sign in from a cafe page: Google's account chooser, then back to that cafe page with "Account" in the header | Claude | Passed |
+| 6 | A real phone, in Japanese | Founder | Tried by the founder |
+| – | Save → My list → remove; a correction "seen at the cafe" with no link; admin rejects with a note; the review section hidden from a non-admin | Claude | Passed |
+
+Found and fixed during the check: Google signed in with the last account without asking ([#36](https://github.com/underthesun7213/anyone-can-build-coffee/pull/36)); submission dates showed the UTC day ([#37](https://github.com/underthesun7213/anyone-can-build-coffee/pull/37)).
 - PRD versions: 7; council review rounds: 4.
 
 ## 5. What's next

@@ -152,6 +152,24 @@ Three lines for each plan: what the change does · one decision that was mine, n
 
    No code change. Review stays in the account page’s admin section, and the founder’s account was added to `public.admins`. "Accept" only records the decision; the data is edited in the Supabase dashboard, as decided in plan 06 (question 4, answer (a)). Claude’s notes: use the Table Editor rather than the SQL Editor for everyday edits, turn on two-step sign-in for the admin’s Google account and the Supabase account, and build an "accept and publish" screen once submissions are regular or someone else helps review.
 
+16. > 2번으로 해
+
+   *Do option 2.* (Asked whether to fix the site or add a second Google account by hand, after "Continue with Google" kept signing in with the same account.)
+
+   Sign-in always shows Google's account chooser (`prompt=select_account`). [#36](https://github.com/underthesun7213/anyone-can-build-coffee/pull/36)
+
+17. > 1번 내가 했고 2번 3번 4번 5번 해봐 6번 내가 함
+
+   *I did 1; you try 2, 3, 4 and 5; I'll do 6.* (The live end-to-end check: 1 was deleting an account and 6 a real phone in Japanese; 2–5 were accepting a submission, an online tip with a link, editing a pending tip, and coming back to the page after signing in.)
+
+   Claude ran 2–5 on the live site with two signed-in browsers; all passed. The check also found that submission dates showed the UTC day ("Yes, fix it"), fixed in [#37](https://github.com/underthesun7213/anyone-can-build-coffee/pull/37). The steps are in [build-report.md §4](build-report.md#4-numbers).
+
+18. > 테스트 제보 두 줄 지워 gg cafe 지워.
+
+   *Delete the two test submissions. Delete GG cafe.*
+
+   The three submissions were deleted from the live database; no submissions are left.
+
 Still open: whether the course’s "sign-in" requirement needs email sign-in, or whether Google sign-in through Supabase Auth is enough. The founder asked: "교수가 요구한 조건 중에 로그인 기능이라는데 이메일 로그인이어야하나?" (*"One of the professor’s requirements is a sign-in feature. Does it have to be email sign-in?"*)
 
 ## Decisions by SDLC stage

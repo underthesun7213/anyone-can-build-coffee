@@ -9,7 +9,6 @@ import {
   matchesFilter,
   NEARBY_METERS,
   sortByDistance,
-  SPLIT_MIN_WIDTH,
   type EspressoFilter,
 } from '../lib/list.ts';
 import type { EspressoStatus } from '../lib/icons.ts';
@@ -46,9 +45,13 @@ function initList(panel: HTMLElement) {
     statusLine.classList.toggle('sr-only', !visible);
   };
 
+  // The list scrolls inside its own box (plan 13); a new order or filter starts at the top.
+  const toTop = () => panel.scrollTo({ top: 0 });
+
   function byStation() {
     setPressed('station');
     list!.append(...stationOrder);
+    toTop();
     items.forEach((li) => (cardOf(li).querySelector<HTMLElement>('[data-distance]')!.textContent = ''));
     say(msg.msgStation, false);
   }
@@ -75,6 +78,7 @@ function initList(panel: HTMLElement) {
           cardOf(li).querySelector<HTMLElement>('[data-distance]')!.textContent = formatDistance(meters);
           list!.append(li);
         }
+        toTop();
         const anyNear = sorted.some((s) => s.meters <= NEARBY_METERS);
         say(anyNear ? msg.msgNearby : msg.msgNoneNearby, true);
       },
@@ -128,6 +132,7 @@ function initList(panel: HTMLElement) {
     items.forEach((li) => (li.hidden = !shown.has(li)));
     countEl.textContent = fill(msg.countTemplate ?? '{n}', shown.size);
     emptyEl.hidden = shown.size > 0;
+    toTop();
     const active = (espresso === 'all' ? 0 : 1) + methods.length;
     if (filterCount) {
       filterCount.hidden = active === 0;
@@ -185,8 +190,8 @@ function initList(panel: HTMLElement) {
       card.dataset.active = String(on);
       if (on) target = card;
     });
-    // Scroll the row into view only in the desktop split, where the list scrolls beside the map.
-    if (target && window.innerWidth >= SPLIT_MIN_WIDTH) {
+    // Scroll the row into view inside the list box, on every screen size (plan 13).
+    if (target) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     }

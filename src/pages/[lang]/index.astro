@@ -29,41 +29,11 @@ const points = jsonForScript(mapPoints(listed, lang, hrefOf));
 const filterMethods = [...new Set(listed.flatMap((c) => c.methods.map((m) => m.code)))]
   .filter((code) => !isEspresso(code))
   .sort((a, b) => methodOrder(a as MethodCode) - methodOrder(b as MethodCode)) as MethodCode[];
-const headlineEm = t(lang, 'headlineEm');
 ---
-<Base lang={lang} title={t(lang, 'listTitle')} rest="" wide lastUpdated={lastUpdated}>
-  <section class="intro">
-    <p class="eyebrow">{t(lang, 'area')}</p>
-    <h1>{t(lang, 'headlineBefore')}{headlineEm && <em>{headlineEm}</em>}{t(lang, 'headlineAfter')}</h1>
-    <p class="intro-note">{t(lang, 'introNote')}</p>
-  </section>
-
+<Base lang={lang} title={t(lang, 'listTitle')} rest="" app>
+  <!-- Map-first shell (docs/plans/13-map-first-layout.md): the list comes first in the source
+       for keyboard and screen readers; CSS draws the map on top on a phone, right on a computer. -->
   <div class="explorer">
-    <div class="map-col">
-      <p id="map-help" class="sr-only">{t(lang, 'mapKeyboardHelp')}</p>
-      <div
-        class="map"
-        data-map
-        data-state="loading"
-        data-lang={lang}
-        data-details={t(lang, 'details')}
-        data-hint-touch={t(lang, 'mapHintTouch')}
-        data-hint-wheel={t(lang, 'mapHintWheel')}
-        data-hint-wheel-mac={t(lang, 'mapHintWheelMac')}
-        data-toggle-label={t(lang, 'mapMoveToggle')}
-        role="region"
-        aria-label={t(lang, 'mapLabel')}
-        aria-describedby="map-help"
-      >
-        <p class="map-fallback">
-          <span class="map-loading">{t(lang, 'mapLoading')}</span>
-          <span class="map-failed">{t(lang, 'mapFailed')}</span>
-        </p>
-        <noscript><p class="map-fallback map-noscript">{t(lang, 'mapFailed')}</p></noscript>
-      </div>
-      <script type="application/json" id="map-data" set:html={points} />
-    </div>
-
     <section
       class="list-panel"
       aria-labelledby="list-heading"
@@ -76,7 +46,10 @@ const headlineEm = t(lang, 'headlineEm');
       data-count-template={t(lang, 'cafeCount')}
       data-show-template={t(lang, 'showCafes')}
     >
-      <h2 id="list-heading" class="sr-only">{t(lang, 'listTitle')}</h2>
+      <h1 id="list-heading" class="panel-title">
+        {t(lang, 'listHeading', { n: listed.length })}
+        <span class="panel-area">{t(lang, 'area')}</span>
+      </h1>
       <div class="control-bar" data-control-bar>
         <div class="sort-switch" role="group" aria-label={t(lang, 'sortLabel')} data-needs-js hidden>
           <button type="button" data-sort="near" aria-pressed="false">{t(lang, 'nearMe')}</button>
@@ -106,7 +79,32 @@ const headlineEm = t(lang, 'headlineEm');
         <p>{t(lang, 'noMatch')}</p>
         <button type="button" class="button tap" data-clear-filters>{t(lang, 'clearFilters')}</button>
       </div>
+      <footer class="panel-footer">
+        {lastUpdated && <p>{t(lang, 'dataUpdated', { date: lastUpdated })}</p>}
+        <p><a href={withBase(base, `${lang}/about/`)}>{t(lang, 'navAbout')}</a></p>
+      </footer>
     </section>
+
+    <div class="map-col">
+      <p id="map-help" class="sr-only">{t(lang, 'mapKeyboardHelp')}</p>
+      <div
+        class="map"
+        data-map
+        data-state="loading"
+        data-lang={lang}
+        data-details={t(lang, 'details')}
+        role="region"
+        aria-label={t(lang, 'mapLabel')}
+        aria-describedby="map-help"
+      >
+        <p class="map-fallback">
+          <span class="map-loading">{t(lang, 'mapLoading')}</span>
+          <span class="map-failed">{t(lang, 'mapFailed')}</span>
+        </p>
+        <noscript><p class="map-fallback map-noscript">{t(lang, 'mapFailed')}</p></noscript>
+      </div>
+      <script type="application/json" id="map-data" set:html={points} />
+    </div>
   </div>
 
   <dialog class="filter-dialog" aria-labelledby="filter-title" data-filter-dialog>
@@ -139,31 +137,45 @@ const headlineEm = t(lang, 'headlineEm');
 </script>
 
 <style>
-  .intro {
-    padding: var(--space-3) var(--space-4);
+  /* The shell fills the screen under the header; only the list scrolls (plan 13). */
+  .explorer {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
-  .intro h1 {
+  .map-col { order: 1; flex: 0 0 45%; min-height: 0; border-bottom: 1px solid var(--border); }
+  .list-panel {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 0 var(--space-4);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--tap) + var(--space-4));
+  }
+  .panel-title {
     margin: 0;
-    font-size: var(--text-xl);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    padding: var(--space-3) 0 var(--space-2);
+    font-size: var(--text-md);
+    line-height: 1.3;
   }
-  .intro h1 em {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    color: var(--accent);
-  }
-  .intro .eyebrow,
-  .intro-note { display: none; }
-  .intro-note {
-    margin: 0;
+  .panel-area {
+    display: block;
     color: var(--text-muted);
-    font-family: var(--font-serif);
-    font-style: italic;
+    font-size: var(--text-sm);
+    font-weight: 400;
   }
-  .intro-note:lang(ja) { font-family: var(--font-ja); font-style: normal; }
-
-  .list-panel { min-width: 0; padding: 0 var(--space-4); }
+  .panel-footer {
+    margin-top: var(--space-6);
+    padding: var(--space-4) 0 var(--space-6);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+  .panel-footer p { margin: var(--space-1) 0; }
+  .panel-footer a { color: var(--text-muted); }
 
   .control-bar {
     position: sticky;
@@ -326,32 +338,19 @@ const headlineEm = t(lang, 'headlineEm');
   .dialog-actions .clear[hidden] { display: none; }
   .apply { margin-left: auto; padding: 0 var(--space-5); }
 
-  /* Wider phones and tablets: room for the intro and the method chips. */
   @media (min-width: 600px) {
-    .intro { padding: var(--space-8) var(--space-6) var(--space-6); }
-    .intro .eyebrow { display: block; }
-    .intro h1 { font-size: var(--text-3xl); line-height: 1; }
-    .intro-note { display: block; margin-top: var(--space-3); }
     .list-panel { padding: 0 var(--space-6); }
     .control-bar { margin: 0 calc(-1 * var(--space-6)); padding: var(--space-2) var(--space-6); }
   }
 
-  /* Desktop split: list left, sticky map right (04-ui §4). */
-  @media (min-width: 1100px) {
+  /* Computer: list panel left, the map fills the rest (plan 13; was 1100 px in 04-ui). */
+  @media (min-width: 900px) {
     .explorer {
       display: grid;
-      grid-template-columns: minmax(26rem, 0.9fr) minmax(0, 1.1fr);
-      border-top: 1px solid var(--border);
+      grid-template-columns: minmax(22rem, 26rem) minmax(0, 1fr);
     }
-    .map-col {
-      order: 2;
-      position: sticky;
-      top: 0;
-      align-self: start;
-      height: 100vh;
-      border-left: 1px solid var(--border);
-    }
-    .list-panel { order: 1; padding: 0 var(--space-8); }
-    .control-bar { margin: 0 calc(-1 * var(--space-8)); padding: var(--space-3) var(--space-8); }
+    .map-col { order: 2; height: 100%; border-bottom: 0; border-left: 1px solid var(--border); }
+    .list-panel { order: 1; height: 100%; }
+    .panel-title { padding-top: var(--space-4); font-size: var(--text-lg); }
   }
 </style>

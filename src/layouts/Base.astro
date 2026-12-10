@@ -11,13 +11,15 @@ interface Props {
   title: string;
   /** Path after the language segment, e.g. "" for the list or "cafe/x/" for a cafe. */
   rest: string;
-  /** Full-width main area (the list page's list + map split). */
+  /** Full-width main area. */
   wide?: boolean;
+  /** Map-first app shell (the list page, plan 13): main fills the screen under the header, no page footer. */
+  app?: boolean;
   /** Latest checked date of the cafe data, on pages that read it. */
   lastUpdated?: string;
 }
 
-const { lang, title, rest, wide = false, lastUpdated } = Astro.props;
+const { lang, title, rest, wide = false, app = false, lastUpdated } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const other: Lang = lang === 'en' ? 'ja' : 'en';
 ---
@@ -41,13 +43,15 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
         <a class="lang-switch tap" href={langPath(base, other, rest)} hreflang={other} lang={other} data-lang-switch={other}>{t(lang, 'switchTo')}</a>
       </nav>
     </header>
-    <main class={wide ? 'main-wide' : 'page'}>
+    <main class={app ? 'main-app' : wide ? 'main-wide' : 'page'}>
       <slot />
     </main>
-    <footer class="site-footer">
-      {lastUpdated && <p>{t(lang, 'dataUpdated', { date: lastUpdated })}</p>}
-      <p><a href={withBase(base, `${lang}/about/`)}>{t(lang, 'navAbout')}</a></p>
-    </footer>
+    {!app && (
+      <footer class="site-footer">
+        {lastUpdated && <p>{t(lang, 'dataUpdated', { date: lastUpdated })}</p>}
+        <p><a href={withBase(base, `${lang}/about/`)}>{t(lang, 'navAbout')}</a></p>
+      </footer>
+    )}
     <script is:inline define:vars={{ key: LANG_STORAGE_KEY, lang }}>
       // Remember the language last used, for the root redirect (PRD v0.6 §10).
       try { localStorage.setItem(key, lang); } catch {}
@@ -65,6 +69,13 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
 </html>
 
 <style>
+  /* The list page's shell: fixed under the header, so the page itself never scrolls (plan 13). */
+  .main-app {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
   .site-header {
     display: flex;
     align-items: center;

@@ -34,11 +34,24 @@ describe('list page', () => {
     expect(listPage).toMatch(/\.control-bar\s*\{[^}]*position:\s*sticky;/);
   });
 
-  it('splits list left and a sticky map right from 1100 px', () => {
-    const desktop = listPage.slice(listPage.indexOf('@media (min-width: 1100px)'));
-    expect(desktop).toMatch(/\.map-col\s*\{[^}]*order:\s*2;[^}]*position:\s*sticky;/);
+  it('is one screen: map on top on a phone, list panel left and map right from 900 px (plan 13)', () => {
+    for (const lang of ['en', 'ja']) {
+      const html = page(`${lang}/index.html`);
+      expect(html).toMatch(/<main class="main-app"/);
+      expect(html).not.toContain('class="site-footer"');
+      expect(html).toContain('class="panel-footer"');
+    }
+    expect(page('en/index.html')).toMatch(/<h1[^>]*class="panel-title"[^>]*>\s*\d+ cafes with an espresso machine/);
+    expect(page('ja/index.html')).toMatch(/<h1[^>]*class="panel-title"[^>]*>\s*エスプレッソマシンのあるカフェ \d+件/);
+    const base = src('src/layouts/Base.astro');
+    expect(base).toMatch(/\.main-app\s*\{[^}]*position:\s*fixed;[^}]*overflow:\s*hidden;/);
+    expect(listPage).toMatch(/\.map-col\s*\{[^}]*order:\s*1;/);
+    expect(listPage).toMatch(/\.list-panel\s*\{[^}]*order:\s*2;[^}]*overflow-y:\s*auto;/);
+    const desktop = listPage.slice(listPage.indexOf('@media (min-width: 900px)'));
+    expect(desktop).toMatch(/\.map-col\s*\{[^}]*order:\s*2;/);
     expect(desktop).toMatch(/\.list-panel\s*\{[^}]*order:\s*1;/);
-    expect(src('src/lib/list.ts')).toMatch(/SPLIT_MIN_WIDTH = 1100/);
+    // Other pages keep the normal footer.
+    expect(page('en/about/index.html')).toContain('class="site-footer"');
   });
 
   it('links list rows and map markers both ways', () => {

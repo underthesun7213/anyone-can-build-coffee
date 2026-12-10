@@ -48,10 +48,11 @@ describe('map on the list page', () => {
     expect(html).not.toMatch(/leaflet/i);
   });
 
-  it('gives the map about half the screen height on a phone, with the list below', () => {
+  it('fills its part of the screen; the list comes first in the source (plan 13)', () => {
     const css = readFileSync('src/styles/map.css', 'utf8');
-    expect(css).toMatch(/\.map\s*\{[^}]*height:\s*50svh;/);
+    expect(css).toMatch(/\.map\s*\{[^}]*height:\s*100%;/);
+    expect(css).not.toMatch(/max-height:\s*480px/);
     const html = page('en/index.html');
-    expect(html.indexOf('data-map')).toBeLessThan(html.indexOf('class="cafe-list"'));
+    expect(html.indexOf('class="cafe-list"')).toBeLessThan(html.indexOf('data-map'));
   });
 });

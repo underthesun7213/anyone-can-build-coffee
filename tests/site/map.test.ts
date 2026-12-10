@@ -48,9 +48,9 @@ describe('map on the list page', () => {
     expect(html).not.toMatch(/leaflet/i);
   });
 
-  it('gives the map about 28% of the screen height on a phone (04-ui), with the list below', () => {
+  it('gives the map about half the screen height on a phone, with the list below', () => {
     const css = readFileSync('src/styles/map.css', 'utf8');
-    expect(css).toMatch(/\.map\s*\{[^}]*height:\s*28vh;/);
+    expect(css).toMatch(/\.map\s*\{[^}]*height:\s*50svh;/);
     const html = page('en/index.html');
     expect(html.indexOf('data-map')).toBeLessThan(html.indexOf('class="cafe-list"'));
   });

@@ -1,11 +1,13 @@
 /* Map on the list page (docs/plans/03-map.md). Colours from tokens only. */
 
-/* Phones: a short strip above the list, so two cafe rows still fit on the first screen (04-ui §4). */
+/* Phones: about half the screen above the list, so the map is usable and the first
+   cafe row still peeks in below it (enlarged 2026-12-10; 28vh was too small to read). */
 .map {
   position: relative;
-  height: 28vh;
-  min-height: 170px;
-  max-height: 280px;
+  height: 50vh;
+  height: 50svh;
+  min-height: 280px;
+  max-height: 480px;
   border-block: 1px solid var(--border);
   background: var(--map-bg);
   overflow: hidden;

@@ -1,7 +1,7 @@
 // Done when 5 (docs/plans/05-accounts.md): the form's input checks match the database's.
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { checkSubmission, ESPRESSO_VALUES, LIMITS, SEEN_VALUES, toSubmissionRow } from '../../src/lib/submission.ts';
+import { checkSubmission, ESPRESSO_VALUES, LIMITS, SEEN_VALUES, sentOn, toSubmissionRow } from '../../src/lib/submission.ts';
 
 const ok = {
   kind: 'new_cafe',
@@ -43,6 +43,12 @@ describe('submission checks', () => {
     expect(checkSubmission({ ...ok, seen: 'online', source_url: '' })).toEqual({ source_url: 'required' });
     // A link left in the hidden field is dropped, not sent.
     expect(toSubmissionRow({ ...ok, seen: 'in_person', source_url: 'https://example.com/x' }).source_url).toBe('');
+  });
+
+  it('shows the day it was sent in Japan, not in UTC (2026-12-11)', () => {
+    expect(sentOn('2026-12-10T20:30:00+00:00')).toBe('2026-12-11'); // 05:30 in Japan
+    expect(sentOn('2026-12-11T14:59:59Z')).toBe('2026-12-11'); // 23:59 in Japan
+    expect(sentOn('2026-12-11T15:00:00Z')).toBe('2026-12-12');
   });
 
   it('only takes http(s) source links', () => {

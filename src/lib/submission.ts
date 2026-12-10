@@ -77,6 +77,14 @@ export function checkSubmission(input: SubmissionInput): Partial<Record<Submissi
   return errors;
 }
 
+/**
+ * The day a submission was sent, in Japan (YYYY-MM-DD). The database stores UTC, so cutting the
+ * timestamp showed the day before for anything sent before 9:00 in Japan (found 2026-12-11).
+ */
+export function sentOn(createdAt: string): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(createdAt));
+}
+
 /** The row to insert: trimmed, with empty optional fields as null. */
 export function toSubmissionRow(input: SubmissionInput) {
   const opt = (v: string | undefined | null) => (v ?? '').trim() || null;

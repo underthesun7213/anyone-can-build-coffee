@@ -4,6 +4,7 @@
 import { supabase } from '../lib/supabase.ts';
 import { showSignedIn } from '../lib/session-hint.ts';
 import { el, page, safeNext, showState, t } from './common.ts';
+import { sentOn } from '../lib/submission.ts';
 import type { StringKey } from '../i18n/strings.ts';
 
 interface Submission {
@@ -119,7 +120,7 @@ function submissionItem(s: Submission): HTMLLIElement {
       el('span', { className: 'sub-name', text: s.cafe_name }),
       el('span', { className: 'sub-status', text: t(STATUS_TEXT[s.status]) }),
     ]),
-    el('span', { className: 'sub-meta', text: `${kind} · ${s.location} · ${s.created_at.slice(0, 10)}` }),
+    el('span', { className: 'sub-meta', text: `${kind} · ${s.location} · ${sentOn(s.created_at)}` }),
     s.details ? el('span', { className: 'sub-meta', text: s.details }) : null,
     s.source_url
       ? el('a', { className: 'sub-meta', text: s.source_url, attrs: { href: s.source_url, rel: 'noopener noreferrer nofollow', target: '_blank' } })

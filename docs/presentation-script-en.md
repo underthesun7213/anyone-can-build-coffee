@@ -91,7 +91,7 @@ Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes:
 
 ## 10. How we built it, and what we learned (60 s)
 
-**Screen:** PRD 7 versions, 4 rounds of five-persona review · 13 plans · 102 tests (57 site + 21 database + 24 in real browsers, computer and iPhone engine) · Astro + Cloudflare Workers + Supabase
+**Screen:** PRD 7 versions, 4 rounds of five-persona review · 13 plans · 103 tests (58 site + 21 database + 24 in real browsers, computer and iPhone engine) · Astro + Cloudflare Workers + Supabase
 
 > We worked in a loop: plan, functional review, founder review, rework, review again, build, review the result. For the map we used Leaflet and OpenStreetMap instead of the Google Maps API, because of cost.
 >

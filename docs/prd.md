@@ -88,11 +88,12 @@ A cafe can have several methods. Each method has a code, used in the data, filte
 - **Priority:** the Espresso group is primary. Every listed cafe must have its espresso status recorded: `espresso_machine`, `espresso_semi`, `espresso_auto` or `espresso_none`. For a chain store, the chain's status is its status (F9). The other groups are secondary: recorded when found, never required.
 - **What is shown first (v0.8):** machine or no machine. The badge, the map colours and the filter use only that. `espresso_semi` and `espresso_auto` show as "Espresso machine", with the type as a detail line on the cafe page.
 - **What is recorded:** the type when a source names it (semi-automatic or fully automatic); otherwise `espresso_machine`. `espresso_machine` is never listed together with a known type. Brands and models are not recorded.
-- **Which status (decided 2026-11-27):** what counts is whether the cafe **serves espresso or an Americano**.
-  - Serves them, made on an espresso machine → `espresso_machine`. If a source says the machine is semi-automatic → `espresso_semi`; fully automatic → `espresso_auto`.
+- **Which status (decided 2026-11-27, widened 2026-12-10, §21 decision 5):** what counts is whether the cafe **serves espresso-based coffee**: espresso, an Americano or a lungo, whatever the menu calls it. An item named "espresso" or "Americano" is not needed; black coffee made on an espresso machine counts.
+  - Serves it, made on an espresso machine → `espresso_machine`. If a source says the machine is semi-automatic → `espresso_semi`; fully automatic → `espresso_auto`.
   - Does not serve them → `espresso_none`. This applies even if it sells lattes or other milk drinks made with espresso. Mention those in the chain note or cafe note.
 - **Examples:**
   - Tully's Coffee is `espresso_semi`.
+  - Lawson is `espresso_machine`: its black coffee is made on espresso machines, though the menu just calls it "coffee". FamilyMart and 7-Eleven are `espresso_none` (drip machines). Checked on their official sites, 2026-12-10.
   - Doutor is `espresso_machine` + `batch_brew` (changed 2026-12-10, §21). Its official menu lists espresso, and it makes lattes on espresso machines. Some stores don't serve espresso, and the official site doesn't say which. The chain note says so, under the badge on each store's page ([research/chains-data-a.md](research/chains-data-a.md) §2).
 - **Curation order:** cafes that make espresso on a machine are researched and added first.
 - `premade` is recorded **only when known**. It appears on the detail page and has no filter.
@@ -107,7 +108,7 @@ Any of these sources is enough for the espresso status, including an article or 
 
 | Code | Source | EN label | JA label |
 |---|---|---|---|
-| `cafe_site` | Cafe's website or menu | Cafe website | 公式サイト |
+| `cafe_site` | Cafe's website or menu | Official website | 公式サイト |
 | `cafe_social` | Cafe's own social account (linked, never copied) | Cafe's post | 店舗の投稿 |
 | `owner` | Owner correction via the form | From the cafe | 店舗からの情報 |
 | `third_party` | Blog or article | Article | 記事 |
@@ -457,7 +458,8 @@ Unchanged: the founder still reviews correction-form submissions (F5) and runs t
 | # | Decision | What changed |
 |---|---|---|
 | 1 | The main question is "is there an espresso machine?", not semi- vs fully automatic. (2026-12-07/08, [plan 08](plans/08-espresso-machine-or-not.md); evidence in §2) | §1, §4 G2, §5: new code `espresso_machine`; semi and auto stay as a detail on the cafe page. §7 list card and F2: two states and one "Serves espresso" filter. F5: the form asks Yes / No / Not sure. |
-| 2 | "Yes" still means espresso or an Americano is on the menu; a latte alone doesn't count. (2026-12-08) Doutor was kept as `espresso_none` under this rule, but its official menu does list espresso, so it became `espresso_machine` on 2026-12-10 (decision 4). | §5 unchanged. |
+| 2 | "Yes" still means espresso or an Americano is on the menu; a latte alone doesn't count. (2026-12-08) Doutor was kept as `espresso_none` under this rule, but its official menu does list espresso, so it became `espresso_machine` on 2026-12-10 (decision 4). | §5 unchanged at the time; widened by decision 5. |
 | 3 | Users in two layers: espresso regulars (pain) and people who drink espresso-based drinks such as lattes without thinking about it (finding somewhere new). The site is a guide, not a must-have tool. **Focus on the core first.** (2026-12-10, after the interviews; [research/interviews.md](research/interviews.md)) | §2 evidence, §3. The go rule in §14 stays as it is, now aimed at espresso regulars: the next interviews recruit them. |
 | 4 | Doutor is `espresso_machine`, with a chain note that some stores don't serve espresso. The official menu lists espresso (S/M), but per-store availability isn't published. "American coffee" on its menu is not counted as an Americano. (2026-12-10) | §5 example; chain store pages show the chain note under the badge. Migration `20261210120000_doutor_espresso.sql`. |
+| 5 | What counts is espresso-based coffee. A menu item named espresso is not needed: most people drink an Americano or a lungo. Lawson is `espresso_machine` (its coffee is made on espresso machines); FamilyMart and 7-Eleven are `espresso_none` (drip). (2026-12-10) | §5 "Which status" and examples. Migration `20261210130000_convenience_store_chains.sql`, chain level only, no store rows. |
 

@@ -84,7 +84,7 @@ Checked against the course rubric on 2026-12-04, against the files on `main` and
 | 1 | Merge #9 → #10 → #11 → #12 and deploy | The live site shows the map, the new UI and PRD v0.7; plans 03–04 are on `main` |
 | 2 | Turn on accounts: Supabase project (Tokyo), Google OAuth client, two Actions secrets | Sign-in works on the live site (code and tests done in plan 05) |
 | 5 | Architecture pass: names and dead code | No unused code; names match across data, code, CSS and tests; noted in the design doc |
-| 6 | Brainstorming and the press release | Both in `docs/` |
+| 6 | Brainstorming and the press release (done 2026-12-10) | Both in `docs/` |
 | 7 | Tracker: my two lines for each plan, and the weekly journal (plan lines and SDLC table done 2026-12-10) | Every plan and every week filled in, in my own words |
 | 8 | Retrospective, five lines, one per SDLC stage (done 2026-12-10) | `docs/retrospective.md` |
 | 9 | Presentation: the four lines at the top (problem · what it costs · the change · what gets better) | Written and in the deck |

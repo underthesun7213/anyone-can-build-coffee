@@ -71,14 +71,6 @@ export function initMap(el: HTMLElement) {
     lifted?.getElement()?.classList.add('is-active');
     lifted?.setZIndexOffset(Z_LIFTED);
   });
-  // Filter: show only the markers of the cafes still in the list.
-  window.addEventListener('cafe:filter', (e) => {
-    const ids = new Set((e as CustomEvent<{ ids: string[] }>).detail.ids);
-    for (const [id, marker] of markers) {
-      if (ids.has(id)) marker.addTo(map);
-      else marker.remove();
-    }
-  });
 
   const bounds = boundsOf(points);
   const fitAll = () => bounds && map.fitBounds(bounds, { padding: [24, 24], maxZoom: 16 });

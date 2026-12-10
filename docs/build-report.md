@@ -30,7 +30,7 @@ A bilingual (EN/JA) list of cafes around Shibuya, Omotesando and Meiji-jingumae 
 | Chain stores show their chain's methods and note | In review | #9 |
 | F10 Map: Leaflet + OSM, status markers, popups, gesture rules | In review | [03-map](plans/03-map.md), #10 |
 | F1 Near me (location only on tap) / by station | In review | 04-ui, #12 |
-| F2 Filters: espresso setup and methods | In review | 04-ui, #12 |
+| F2 Filters: espresso setup and methods | Removed 2026-12-11 (founder decision; the list already shows only cafes with a machine) | 04-ui, #12 |
 | Desktop split: list and map highlight each other | In review | 04-ui, #12 |
 | F8 Empty states | Partly: 404, "no cafes match", location off | 01-skeleton, 04-ui |
 | SC-02 Station picker | Not built | — |

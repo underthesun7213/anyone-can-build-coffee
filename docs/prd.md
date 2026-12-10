@@ -150,6 +150,8 @@ Every route starts with a language prefix: `/en/` or `/ja/` (§10).
 - Sort choice and selected station are kept in the URL: `?sort=near` or `?st={station_id}`.
 
 ### F2 — Filters
+> **Removed on 2026-12-11** (decision 6 in §21). Since 2026-12-10 the list shows only cafes with an espresso machine, so the espresso filter had nothing to do, and the founder chose to remove what was left (other brewing methods). The rest of this section is kept as the record of what was planned.
+
 - **All filters are off by default.**
 - **Espresso** (v0.8): one choice, "Serves espresso". It keeps cafes with any machine code (`espresso_machine`, `espresso_semi`, `espresso_auto`). There is no semi-automatic-only filter.
 - **Hand-brewed group** (any number): Hand drip, Siphon, French press, AeroPress. Within the group, **OR**: the cafe needs at least one of the chosen methods.
@@ -462,4 +464,5 @@ Unchanged: the founder still reviews correction-form submissions (F5) and runs t
 | 3 | Users in two layers: espresso regulars (pain) and people who drink espresso-based drinks such as lattes without thinking about it (finding somewhere new). The site is a guide, not a must-have tool. **Focus on the core first.** (2026-12-10, after the interviews; [research/interviews.md](research/interviews.md)) | §2 evidence, §3. The go rule in §14 stays as it is, now aimed at espresso regulars: the next interviews recruit them. |
 | 4 | Doutor is `espresso_machine`, with a chain note that some stores don't serve espresso. The official menu lists espresso (S/M), but per-store availability isn't published. "American coffee" on its menu is not counted as an Americano. (2026-12-10) | §5 example; chain store pages show the chain note under the badge. Migration `20261210120000_doutor_espresso.sql`. |
 | 5 | What counts is espresso-based coffee. A menu item named espresso is not needed: most people drink an Americano or a lungo. Lawson is `espresso_machine` (its coffee is made on espresso machines); FamilyMart and 7-Eleven are `espresso_none` (drip). (2026-12-10) | §5 "Which status" and examples. Migration `20261210130000_convenience_store_chains.sql`, chain level only, no store rows. |
+| 6 | Remove the filter. (2026-12-11; the founder: "아니 없애 필터", "No, remove the filter.") | §8 F2 removed. The list page has Near me / By station and the count; the filter button, dialog and their strings and tests are gone. |
 

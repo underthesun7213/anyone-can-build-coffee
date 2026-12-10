@@ -19,10 +19,9 @@ interface Props {
 
 const { lang, cafe, href, stationName, stationLabel, chainNote } = Astro.props;
 const other: Lang = lang === 'en' ? 'ja' : 'en';
-const methodCodes = cafe.methods.map((m) => m.code).join(' ');
 const status = markerStatus(cafe);
 ---
-<a class="cafe-card" data-cafe-id={cafe.id} href={href} data-status={status} data-lat={cafe.lat} data-lng={cafe.lng} data-methods={methodCodes}>
+<a class="cafe-card" data-cafe-id={cafe.id} href={href} data-status={status} data-lat={cafe.lat} data-lng={cafe.lng}>
   <span class="cafe-head">
     <span class="cafe-name">{cafe.name[lang]}</span>
     <span class="cafe-alt" lang={other}>{cafe.name[other]}</span>

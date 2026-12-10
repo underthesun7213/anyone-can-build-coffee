@@ -1,24 +1,13 @@
-// List page controls (docs/plans/04-ui.md): Near me / By station sort, the filter dialog,
-// and the card <-> marker highlight. Decisions live in src/lib/list.ts.
+// List page controls (docs/plans/04-ui.md): Near me / By station sort and the card <-> marker
+// highlight. (The filter dialog was removed on 2026-12-11.) Decisions live in src/lib/list.ts.
 // Talks to the map through two window events:
 //   cafe:focus  { id | null }  list -> map: a card is hovered or focused
 //   cafe:select { id }         map -> list: a marker was clicked
 
-import {
-  formatDistance,
-  matchesFilter,
-  NEARBY_METERS,
-  sortByDistance,
-  type EspressoFilter,
-} from '../lib/list.ts';
-import type { EspressoStatus } from '../lib/icons.ts';
+import { formatDistance, NEARBY_METERS, sortByDistance } from '../lib/list.ts';
 
 const panel = document.querySelector<HTMLElement>('[data-list]');
 if (panel) initList(panel);
-
-function fill(template: string, n: number) {
-  return template.replace('{n}', String(n));
-}
 
 function initList(panel: HTMLElement) {
   const list = panel.querySelector<HTMLOListElement>('.cafe-list');
@@ -27,8 +16,6 @@ function initList(panel: HTMLElement) {
   const cardOf = (li: HTMLLIElement) => li.querySelector<HTMLAnchorElement>('.cafe-card')!;
   const stationOrder = [...items];
   const statusLine = panel.querySelector<HTMLElement>('[data-status-line]')!;
-  const countEl = panel.querySelector<HTMLElement>('[data-count]')!;
-  const emptyEl = panel.querySelector<HTMLElement>('[data-empty]')!;
   const msg = panel.dataset;
 
   // Controls that need JS start hidden, so a no-JS visitor never sees dead buttons.
@@ -45,7 +32,7 @@ function initList(panel: HTMLElement) {
     statusLine.classList.toggle('sr-only', !visible);
   };
 
-  // The list scrolls inside its own box (plan 13); a new order or filter starts at the top.
+  // The list scrolls inside its own box (plan 13); a new order starts at the top.
   const toTop = () => panel.scrollTo({ top: 0 });
 
   function byStation() {
@@ -92,95 +79,6 @@ function initList(panel: HTMLElement) {
 
   sortButtons.forEach((b) =>
     b.addEventListener('click', () => (b.dataset.sort === 'near' ? nearMe() : byStation())),
-  );
-
-  // ---- Filter ----
-  const dialog = document.querySelector<HTMLDialogElement>('[data-filter-dialog]');
-  const openBtn = panel.querySelector<HTMLButtonElement>('[data-open-filter]');
-  const filterCount = panel.querySelector<HTMLElement>('[data-filter-count]');
-  const applyBtn = dialog?.querySelector<HTMLButtonElement>('[data-apply]');
-  const dialogClear = dialog?.querySelector<HTMLButtonElement>('[data-clear-filters]');
-
-  const readForm = () => {
-    const espresso = (dialog?.querySelector<HTMLInputElement>('input[name="espresso"]:checked')?.value ??
-      'all') as EspressoFilter;
-    const methods = [...(dialog?.querySelectorAll<HTMLInputElement>('input[name="method"]:checked') ?? [])].map(
-      (i) => i.value,
-    );
-    return { espresso, methods };
-  };
-  const matching = (espresso: EspressoFilter, methods: string[]) =>
-    items.filter((li) => {
-      const c = cardOf(li);
-      return matchesFilter(
-        { status: c.dataset.status as EspressoStatus, methods: (c.dataset.methods ?? '').split(' ') },
-        espresso,
-        methods,
-      );
-    });
-
-  // Live preview of the result count on the dialog's button.
-  function preview() {
-    const { espresso, methods } = readForm();
-    if (applyBtn) applyBtn.textContent = fill(msg.showTemplate ?? '{n}', matching(espresso, methods).length);
-    if (dialogClear) dialogClear.hidden = espresso === 'all' && methods.length === 0;
-  }
-
-  // What the list shows now, so closing the dialog without applying puts the boxes back.
-  let applied: string[] = [];
-
-  function apply() {
-    const { espresso, methods } = readForm();
-    applied = methods;
-    const shown = new Set(matching(espresso, methods));
-    items.forEach((li) => (li.hidden = !shown.has(li)));
-    countEl.textContent = fill(msg.countTemplate ?? '{n}', shown.size);
-    emptyEl.hidden = shown.size > 0;
-    toTop();
-    const active = (espresso === 'all' ? 0 : 1) + methods.length;
-    if (filterCount) {
-      filterCount.hidden = active === 0;
-      filterCount.textContent = String(active);
-    }
-    window.dispatchEvent(new CustomEvent('cafe:filter', { detail: { ids: [...shown].map((li) => cardOf(li).dataset.cafeId) } }));
-  }
-
-  function clearAll() {
-    dialog?.querySelectorAll<HTMLInputElement>('input[name="method"]').forEach((i) => (i.checked = false));
-    const all = dialog?.querySelector<HTMLInputElement>('input[name="espresso"][value="all"]');
-    if (all) all.checked = true;
-    preview();
-    apply();
-  }
-
-  // Escape, ×, or a click on the backdrop cancel. Browsers differ in what returnValue holds
-  // after Escape (found by tests/browser), so a flag records the cancel instead.
-  let cancelled = false;
-  const restore = () =>
-    dialog?.querySelectorAll<HTMLInputElement>('input[name="method"]').forEach((i) => (i.checked = applied.includes(i.value)));
-
-  openBtn?.addEventListener('click', () => {
-    cancelled = false;
-    preview();
-    dialog?.showModal();
-  });
-  dialog?.addEventListener('cancel', () => (cancelled = true)); // Escape key
-  dialog?.addEventListener('change', preview);
-  dialog?.addEventListener('close', () => {
-    if (cancelled || dialog.returnValue === 'cancel') restore();
-    else apply();
-    cancelled = false;
-    dialog.returnValue = '';
-  });
-  dialog?.querySelector('[data-close-filter]')?.addEventListener('click', () => dialog.close('cancel'));
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close('cancel'); // click on the backdrop
-  });
-  document.querySelectorAll<HTMLButtonElement>('[data-clear-filters]').forEach((b) =>
-    b.addEventListener('click', () => {
-      clearAll();
-      if (dialog?.open) dialog.close('cancel');
-    }),
   );
 
   // ---- Card <-> marker highlight ----

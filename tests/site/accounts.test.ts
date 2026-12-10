@@ -67,11 +67,11 @@ describe('account pages', () => {
 
   it('explain what is stored, why, how long and how to delete it (APPI)', () => {
     const en = page('en/about/index.html');
-    for (const s of ['email address', 'The cafes you save', 'Tokyo region', 'until you delete your account', 'Delete my account', 'never sent to us']) {
+    for (const s of ['email address', 'The cafes you save', 'Sydney region', 'until you delete your account', 'Delete my account', 'never sent to us']) {
       expect(en, s).toContain(s);
     }
     const ja = page('ja/about/index.html');
-    for (const s of ['メールアドレス', '保存したカフェ', '東京リージョン', 'アカウントを削除するまで', 'アカウントを削除']) {
+    for (const s of ['メールアドレス', '保存したカフェ', 'シドニーリージョン', 'アカウントを削除するまで', 'アカウントを削除']) {
       expect(ja, s).toContain(s);
     }
   });

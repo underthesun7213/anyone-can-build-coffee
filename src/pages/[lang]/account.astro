@@ -22,9 +22,26 @@ const lang = Astro.params.lang as Lang;
     <p class="notice-box" data-when="deleted" hidden>{t(lang, 'accountDeleted')}</p>
     <p class="notice-box error" data-error hidden role="alert"></p>
 
-    <section data-when="signed-out" hidden>
-      <p>{t(lang, 'signInWhy')}</p>
-      <button type="button" class="button button-primary tap" data-sign-in>{t(lang, 'signInGoogle')}</button>
+    <section class="sign-in" data-when="signed-out" hidden aria-labelledby="sign-in-title">
+      <h2 id="sign-in-title" class="sign-in-title">{t(lang, 'signInTitle')}</h2>
+      <p class="sign-in-next" data-next-note hidden>{t(lang, 'signInNext')}</p>
+      <p class="sign-in-lead">{t(lang, 'signInLead')}</p>
+      <ul class="perks">
+        <li>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+          <span>{t(lang, 'signInPerkSave')}</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 11.5 21 3l-8.5 18-2-7.5L3 11.5z"/></svg>
+          <span>{t(lang, 'signInPerkSend')}</span>
+        </li>
+      </ul>
+      <button type="button" class="gsi" data-sign-in>
+        <svg class="gsi-logo" viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>{t(lang, 'signInGoogle')}</span>
+      </button>
+      <p class="sign-in-fine">{t(lang, 'signInPrivacy')} <a href="../about/#signing-in">{t(lang, 'signInPrivacyLink')}</a></p>
+      <p class="sign-in-skip"><a class="tap" href="../">{t(lang, 'keepBrowsing')}</a></p>
     </section>
 
     <section data-when="signed-in" hidden>
@@ -58,6 +75,59 @@ const lang = Astro.params.lang as Lang;
 
 <style>
   .account h1 { margin-bottom: var(--space-4); }
+  /* Signed out: one centred column; the section has its own heading. */
+  .account[data-state="signed-out"] > h1 { display: none; }
+  .sign-in {
+    max-width: 400px;
+    margin: var(--space-8) auto var(--space-6);
+    padding: var(--space-8) var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    text-align: center;
+  }
+  .sign-in .sign-in-title { margin: 0 0 var(--space-3); font-size: var(--text-2xl); }
+  .sign-in-next { margin: 0 0 var(--space-3); font-weight: 600; }
+  .sign-in-lead { margin: 0 0 var(--space-4); color: var(--text-muted); }
+  .perks { display: grid; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 0; list-style: none; text-align: left; }
+  .perks li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--bg);
+    font-weight: 600;
+  }
+  .perks svg { flex: none; color: var(--accent); }
+  /* Google's own button style: logo 12 px in, 10 px to the label, pill shape. */
+  .gsi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: var(--tap);
+    padding: 0 12px;
+    border: 1px solid var(--gsi-border);
+    border-radius: var(--radius-pill);
+    background: var(--gsi-bg);
+    color: var(--gsi-text);
+    font: inherit;
+    font-size: var(--text-md);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .gsi:hover { filter: brightness(0.96); }
+  .gsi:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .gsi-logo { flex: none; }
+  .sign-in-fine { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+  .sign-in-fine a { color: inherit; }
+  .sign-in-skip { margin: var(--space-2) 0 0; }
+  .sign-in-skip a { color: var(--text); font-size: var(--text-sm); }
+  @media (max-width: 479px) {
+    .sign-in { margin-top: var(--space-4); padding: var(--space-6) var(--space-4); }
+  }
   .account h2 { margin: var(--space-8) 0 var(--space-3); }
   .muted { color: var(--text-muted); }
   .notice-box { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); }

@@ -112,7 +112,7 @@ describe('sizes', () => {
   // with the espresso green of the badge as the only accent.
   it('uses a neutral palette with the espresso green as the one accent', () => {
     const tokens = src('src/styles/tokens.css');
-    const light = tokens.slice(0, tokens.indexOf('@media'));
+    const light = tokens.slice(0, tokens.indexOf(":root[data-theme='dark']"));
     const neutral = { bg: '#ffffff', text: '#1f2124', 'text-muted': '#5f6368', border: '#dadce0', accent: '#286149', 'status-machine-bg': '#286149' };
     for (const [token, hex] of Object.entries(neutral)) expect(light, token).toMatch(new RegExp(`--${token}:\\s*${hex};`));
     expect(tokens).not.toMatch(/#f5f3ed|#b34b32/);

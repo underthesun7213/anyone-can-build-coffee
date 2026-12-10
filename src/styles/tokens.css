@@ -1,10 +1,11 @@
 /* Design tokens (docs/plans/04-ui.md §2, based on the v0 prototype's look; values and
    contrast in docs/architecture/design-system.md). This is the only file with literal
-   colours; everything else uses var(--…). Light values on :root, dark values follow the
-   browser setting. */
+   colours; everything else uses var(--…). Light values on :root; dark values apply when
+   the visitor picks dark with the header button (<html data-theme="dark">). Light is the
+   default whatever the browser setting (founder, 2026-12-11). */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Neutral, like a maps app (2026-12-11): white panels and grey rules, so the colour
      on screen comes from the map tiles and the espresso-green pins. */
@@ -65,30 +66,30 @@
   --header-h: 60px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1f1f1f;
-    --surface: #2a2b2d;
-    --text: #e8eaed;
-    --text-muted: #a8abb0;
-    --border: #3c3d3f;
-    --map-bg: #2a2b2d;
+/* Dark theme: chosen in the header, saved in this browser. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1f1f1f;
+  --surface: #2a2b2d;
+  --text: #e8eaed;
+  --text-muted: #a8abb0;
+  --border: #3c3d3f;
+  --map-bg: #2a2b2d;
 
-    --accent: #81c995;
-    --accent-text: #1f1f1f;
+  --accent: #81c995;
+  --accent-text: #1f1f1f;
 
-    --status-machine-bg: #28543c;
-    --status-machine-text: #e4f3e7;
-    --status-none-bg: #45474a;
-    --status-none-text: #e8eaed;
+  --status-machine-bg: #28543c;
+  --status-machine-text: #e4f3e7;
+  --status-none-bg: #45474a;
+  --status-none-text: #e8eaed;
 
-    --pin-machine: #2f7a59;
-    --pin-none: #686c71;
-    --pin-text: #ffffff;
+  --pin-machine: #2f7a59;
+  --pin-none: #686c71;
+  --pin-text: #ffffff;
 
-    /* Google's Dark style */
-    --gsi-bg: #131314;
-    --gsi-border: #8e918f;
-    --gsi-text: #e3e3e3;
-  }
+  /* Google's Dark style */
+  --gsi-bg: #131314;
+  --gsi-border: #8e918f;
+  --gsi-text: #e3e3e3;
 }

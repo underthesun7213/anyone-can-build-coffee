@@ -8,6 +8,8 @@ export function langParam(value: string | undefined): Lang | undefined {
 }
 
 export const LANG_STORAGE_KEY = 'lang';
+/** Light or dark, picked with the header button; light when nothing is saved. */
+export const THEME_STORAGE_KEY = 'theme';
 
 /** Last chosen language if valid; otherwise Japanese browsers get `ja`, everyone else `en`. */
 export function pickLanguage(stored: string | null | undefined, browserLanguages: readonly string[]): Lang {

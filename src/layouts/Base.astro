@@ -3,7 +3,7 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import type { Lang } from '../lib/codes.ts';
-import { langPath, LANG_STORAGE_KEY, withBase } from '../lib/lang.ts';
+import { langPath, LANG_STORAGE_KEY, THEME_STORAGE_KEY, withBase } from '../lib/lang.ts';
 import { t } from '../i18n/strings.ts';
 
 interface Props {
@@ -30,6 +30,10 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · {t(lang, 'siteName')}</title>
     <link rel="alternate" hreflang={other} href={langPath(base, other, rest)} />
+    <script is:inline define:vars={{ themeKey: THEME_STORAGE_KEY }}>
+      // Apply a saved dark theme before the page paints, so it never flashes light first.
+      try { if (localStorage.getItem(themeKey) === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+    </script>
   </head>
   <body data-lang={lang}>
     <header class="site-header">
@@ -40,6 +44,10 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
       <nav class="site-nav">
         <a class="nav-link tap" href={withBase(base, `${lang}/my-list/`)}>{t(lang, 'navMyList')}</a>
         <a class="nav-link tap" href={withBase(base, `${lang}/account/`)} data-account-link data-label-in={t(lang, 'navAccount')}>{t(lang, 'navSignIn')}</a>
+        <button type="button" class="theme-toggle tap" aria-pressed="false" aria-label={t(lang, 'themeDark')} title={t(lang, 'themeDark')} data-theme-toggle>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.6.6 0 0 0-.8-.7A9.7 9.7 0 1 0 21.4 15.4a.6.6 0 0 0-.7-.8Z"/></svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
         <a class="lang-switch tap" href={langPath(base, other, rest)} hreflang={other} lang={other} data-lang-switch={other}>{t(lang, 'switchTo')}</a>
       </nav>
     </header>
@@ -55,6 +63,21 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
     <script is:inline define:vars={{ key: LANG_STORAGE_KEY, lang }}>
       // Remember the language last used, for the root redirect (PRD v0.6 §10).
       try { localStorage.setItem(key, lang); } catch {}
+    </script>
+    <script>
+      // Light/dark button: dark is saved in this browser; light is the default (tokens.css).
+      import { THEME_STORAGE_KEY } from '../lib/lang.ts';
+      const themeButton = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const root = document.documentElement;
+      const showTheme = () => themeButton?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      showTheme();
+      themeButton?.addEventListener('click', () => {
+        const dark = root.dataset.theme !== 'dark';
+        if (dark) root.dataset.theme = 'dark';
+        else delete root.dataset.theme;
+        try { localStorage.setItem(THEME_STORAGE_KEY, dark ? 'dark' : 'light'); } catch {}
+        showTheme();
+      });
     </script>
     <script>
       // "Sign in" becomes "Account" when this browser has a session. localStorage only: no
@@ -125,6 +148,21 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
   @media (max-width: 479px) {
     .brand-name { display: none; }
   }
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .theme-toggle:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+  /* Show the moon in light (switch to dark), the sun in dark (switch back). */
+  .theme-toggle .icon-sun { display: none; }
+  :global([data-theme='dark']) .theme-toggle .icon-sun { display: block; }
+  :global([data-theme='dark']) .theme-toggle .icon-moon { display: none; }
   .lang-switch {
     flex: none;
     color: var(--text);

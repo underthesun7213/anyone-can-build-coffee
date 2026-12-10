@@ -142,6 +142,16 @@ Three lines for each plan: what the change does · one decision that was mine, n
 
    The form asks "How do you know?": at the cafe needs no link, online needs the link. Facts on the site still need a source, so the founder finds one before publishing a tip seen at the cafe. PRD §21 decision 7. [#34](https://github.com/underthesun7213/anyone-can-build-coffee/pull/34)
 
+15. > 저 서브미션은 어디서 볼 수 있는 거야? 우리 어드민 페이지 따로 없는디
+   >
+   > 수락 누르면 그럼 뭐가 되는데. 관리자는 어떤 작업 순으로 저걸 등록함 ? 걍 DB에 냅다 푸시해?
+   >
+   > SQL editor로 수정하기, 관리자 인터페이스 제작 뭐가 더 낫지? 내 생각엔 관리자 권한 탈취 등 (뭐 그럴일은 없겠으나) 그런거 ? 생각해보면 SQL eitor써도 될 것 같기도 하고 supabase자체가 또 인터페이스니까 걍 프로그레SQL 에 냅다 데이터 insert 하는것도 아니고
+
+   *Where can those submissions be seen? We don’t have a separate admin page. → So what happens when you press Accept? In what order does the admin get it onto the site? Just push it straight into the DB? → Which is better, editing in the SQL editor or building an admin interface? I was thinking of things like the admin rights being stolen (not that it would happen). Thinking about it, the SQL editor might be fine, and Supabase is itself an interface, so it isn’t like inserting data straight into PostgreSQL.*
+
+   No code change. Review stays in the account page’s admin section, and the founder’s account was added to `public.admins`. "Accept" only records the decision; the data is edited in the Supabase dashboard, as decided in plan 06 (question 4, answer (a)). Claude’s notes: use the Table Editor rather than the SQL Editor for everyday edits, turn on two-step sign-in for the admin’s Google account and the Supabase account, and build an "accept and publish" screen once submissions are regular or someone else helps review.
+
 Still open: whether the course’s "sign-in" requirement needs email sign-in, or whether Google sign-in through Supabase Auth is enough. The founder asked: "교수가 요구한 조건 중에 로그인 기능이라는데 이메일 로그인이어야하나?" (*"One of the professor’s requirements is a sign-in feature. Does it have to be email sign-in?"*)
 
 ## Decisions by SDLC stage

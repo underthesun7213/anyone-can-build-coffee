@@ -78,11 +78,28 @@ test.describe('signed in', () => {
 
     await page.locator('#f-name').fill('Test Espresso Stand');
     await page.locator('#f-location').fill('Near Shibuya station');
+    await page.locator('[data-submit-button]').click();
+    await expect(page.locator('[data-error-for="seen"]')).toHaveText('Required');
+    // The link field appears only for "I saw it online" (2026-12-11).
+    await expect(page.locator('[name="source_url"]')).toBeHidden();
+    await page.getByLabel('I saw it online').check();
     await page.locator('[name="source_url"]').fill('not a link');
     await page.locator('[data-submit-button]').click();
     await expect(page.locator('[data-error-for="source_url"]')).not.toHaveText('');
 
     await page.locator('[name="source_url"]').fill('https://example.com/menu');
+    await page.locator('[data-submit-button]').click();
+    await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'sent');
+  });
+
+  test('sends what was seen at the cafe without a link', async ({ page }) => {
+    await page.goto('/en/submit/?cafe=sample-roastery');
+    await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'form');
+    await expect(page.locator('label[for="f-details"] [data-for-kind="correction"]')).toBeVisible();
+    await expect(page.locator('label[for="f-details"] [data-for-kind="new_cafe"]')).toBeHidden();
+    await page.getByLabel('I saw it at the cafe').check();
+    await expect(page.locator('[name="source_url"]')).toBeHidden();
+    await page.locator('#f-details').fill('They have an espresso machine now.');
     await page.locator('[data-submit-button]').click();
     await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'sent');
   });

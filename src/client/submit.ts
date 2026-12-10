@@ -41,6 +41,10 @@ async function init(root: HTMLElement) {
     form.querySelectorAll<HTMLElement>('[data-for-kind]').forEach((n) => (n.hidden = n.dataset.forKind !== kind));
   };
   form.querySelectorAll('input[name="kind"]').forEach((r) => r.addEventListener('change', syncKind));
+  // "I saw it online" shows the link field; "at the cafe" hides it (2026-12-11).
+  const seen = () => form.querySelector<HTMLInputElement>('input[name="seen"]:checked')?.value ?? '';
+  const syncSeen = () => form.querySelectorAll<HTMLElement>('[data-for-seen]').forEach((n) => (n.hidden = n.dataset.forSeen !== seen()));
+  form.querySelectorAll('input[name="seen"]').forEach((r) => r.addEventListener('change', syncSeen));
   // Choosing the cafe for a correction fills in its name.
   field<HTMLSelectElement>('cafe_id').addEventListener('change', (e) => {
     const c = cafes.get((e.target as HTMLSelectElement).value);
@@ -58,6 +62,8 @@ async function init(root: HTMLElement) {
       for (const name of ['cafe_id', 'cafe_name', 'location', 'espresso', 'details', 'source_url']) {
         field(name).value = (row as Record<string, string | null>)[name] ?? '';
       }
+      const was = form.querySelector<HTMLInputElement>(`input[name="seen"][value="${row.seen === 'in_person' ? 'in_person' : 'online'}"]`);
+      if (was) was.checked = true;
       const btn = root.querySelector<HTMLButtonElement>('[data-submit-button]')!;
       btn.textContent = btn.dataset.labelEdit ?? btn.textContent;
     }
@@ -70,6 +76,7 @@ async function init(root: HTMLElement) {
     field('location').value = c.station;
   }
   syncKind();
+  syncSeen();
   showState(root, 'form');
 
   form.addEventListener('submit', async (e) => {
@@ -82,6 +89,7 @@ async function init(root: HTMLElement) {
       location: field('location').value,
       espresso: field('espresso').value,
       details: field<HTMLTextAreaElement>('details').value,
+      seen: seen(),
       source_url: field('source_url').value,
     };
     if (input.kind === 'new_cafe') input.cafe_id = '';
@@ -90,9 +98,10 @@ async function init(root: HTMLElement) {
       const name = p.dataset.errorFor as keyof SubmissionInput;
       const problem = errors[name];
       p.textContent = problem ? (name === 'source_url' && problem === 'invalid' ? t('errUrl') : ERROR_TEXT[problem]()) : '';
-      field(name)?.setAttribute('aria-invalid', String(Boolean(problem)));
+      if (name !== 'seen') field(name)?.setAttribute('aria-invalid', String(Boolean(problem)));
     });
     const first = Object.keys(errors)[0];
+    if (first === 'seen') return form.querySelector<HTMLInputElement>('input[name="seen"]')!.focus();
     if (first) return field(first)?.focus();
 
     const row = toSubmissionRow(input);
@@ -101,6 +110,7 @@ async function init(root: HTMLElement) {
       : await db.from('submissions').insert(row);
     if (res.error) return fail(res.error);
     form.reset();
+    syncSeen();
     showState(root, 'sent');
   });
 }

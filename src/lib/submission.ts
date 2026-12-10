@@ -5,6 +5,9 @@
 export const SUBMISSION_KINDS = ['new_cafe', 'correction'] as const;
 export type SubmissionKind = (typeof SUBMISSION_KINDS)[number];
 
+// How the sender knows (2026-12-11): at the cafe needs no link; online needs the page they saw.
+export const SEEN_VALUES = ['in_person', 'online'] as const;
+
 // The form offers machine / none / not sure (plan 08); semi and auto stay valid for older rows.
 export const ESPRESSO_VALUES = ['espresso_machine', 'espresso_semi', 'espresso_auto', 'espresso_none'] as const;
 
@@ -19,6 +22,7 @@ export interface SubmissionInput {
   location: string;
   espresso?: string | null;
   details?: string;
+  seen: string;
   source_url: string;
 }
 
@@ -60,8 +64,13 @@ export function checkSubmission(input: SubmissionInput): Partial<Record<Submissi
 
   if ((input.details ?? '').length > LIMITS.details) errors.details = 'too_long';
 
-  const url = text(input.source_url);
-  if (!url) errors.source_url = 'required';
+  if (!(SEEN_VALUES as readonly string[]).includes(input.seen)) errors.seen = input.seen ? 'invalid' : 'required';
+
+  // Seen at the cafe: no link (the founder finds one before publishing).
+  const url = input.seen === 'in_person' ? '' : text(input.source_url);
+  if (input.seen === 'in_person') {
+    // nothing to check
+  } else if (!url) errors.source_url = 'required';
   else if (url.length > LIMITS.sourceUrl) errors.source_url = 'too_long';
   else if (!isSourceUrl(url)) errors.source_url = 'invalid';
 
@@ -78,6 +87,7 @@ export function toSubmissionRow(input: SubmissionInput) {
     location: input.location.trim(),
     espresso: opt(input.espresso),
     details: (input.details ?? '').trim(),
-    source_url: input.source_url.trim(),
+    seen: input.seen as (typeof SEEN_VALUES)[number],
+    source_url: input.seen === 'in_person' ? '' : input.source_url.trim(),
   };
 }

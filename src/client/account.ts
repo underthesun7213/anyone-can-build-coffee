@@ -15,6 +15,7 @@ interface Submission {
   location: string;
   espresso: string | null;
   details: string;
+  seen?: 'in_person' | 'online';
   source_url: string;
   status: 'pending' | 'accepted' | 'rejected';
   review_note: string | null;
@@ -115,7 +116,9 @@ function submissionItem(s: Submission): HTMLLIElement {
     ]),
     el('span', { className: 'sub-meta', text: `${kind} · ${s.location} · ${s.created_at.slice(0, 10)}` }),
     s.details ? el('span', { className: 'sub-meta', text: s.details }) : null,
-    el('a', { className: 'sub-meta', text: s.source_url, attrs: { href: s.source_url, rel: 'noopener noreferrer nofollow', target: '_blank' } }),
+    s.source_url
+      ? el('a', { className: 'sub-meta', text: s.source_url, attrs: { href: s.source_url, rel: 'noopener noreferrer nofollow', target: '_blank' } })
+      : el('span', { className: 'sub-meta', text: t('seenAtCafe') }),
     s.review_note ? el('span', { className: 'sub-note', text: `${t('reviewNote')}: ${s.review_note}` }) : null,
   ]);
 }

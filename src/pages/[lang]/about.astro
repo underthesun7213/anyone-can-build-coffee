@@ -22,6 +22,7 @@ const updated = '2026-12-06';
 ---
 <Base lang={lang} title={t(lang, 'aboutTitle')} rest="about/">
   <article class="about">
+    <p class="back-row"><a class="tap back" href={withBase(base, `${lang}/`)}>← {t(lang, 'backToList')}</a></p>
     <h1>{t(lang, 'aboutTitle')}</h1>
 
     {lang === 'en' ? (

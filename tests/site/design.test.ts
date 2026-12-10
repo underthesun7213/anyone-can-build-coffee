@@ -21,18 +21,16 @@ function badgesIn(html: string) {
 
 describe('espresso status badges', () => {
   it('gives each of the two statuses its own text, icon and colour (plan 08)', () => {
-    const html = page('en/index.html') + page('en/cafe/sample-roastery/index.html');
-    const found = new Map(badgesIn(html).map((b) => [b.status, b.body]));
-    expect([...found.keys()].sort()).toEqual(['espresso_machine', 'espresso_none']);
-
-    const icons = new Set<string>();
-    const texts = new Set<string>();
-    for (const body of found.values()) {
-      icons.add(body.match(/data-icon="([^"]+)"/)![1]);
-      texts.add(body.match(/class="badge-text"[^>]*>([^<]+)/)![1].trim());
-    }
-    expect(icons.size).toBe(2);
-    expect(texts.size).toBe(2);
+    // The list shows only cafes with a machine (decision 2026-12-10), so every badge there says so.
+    const list = page('en/index.html');
+    const found = new Map(badgesIn(list).map((b) => [b.status, b.body]));
+    expect([...found.keys()]).toEqual(['espresso_machine']);
+    expect(list).not.toContain('sample-drip-house');
+    // A cafe with no machine stays in the data, and its own page still says so in words.
+    const none = page('en/cafe/sample-drip-house/index.html');
+    expect(none).toContain('status-espresso_none');
+    expect(none).toContain('No espresso machine');
+    expect(found.get('espresso_machine')).toMatch(/data-icon="[^"]+"/);
 
     // Each status has its own colour tokens, with different values.
     const value = (name: string) => lightCss.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]+)`))![1];

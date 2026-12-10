@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CafeCard from '../../components/CafeCard.astro';
-import { METHOD_LABELS, isEspresso, methodOrder, type Lang, type MethodCode } from '../../lib/codes.ts';
+import { METHOD_LABELS, hasMachine, isEspresso, methodOrder, type Lang, type MethodCode } from '../../lib/codes.ts';
 import { getSiteData } from '../../lib/site-data.ts';
 import { langParam, withBase } from '../../lib/lang.ts';
 import { t } from '../../i18n/strings.ts';
@@ -17,8 +17,10 @@ const { cafes, chains, stations, lastUpdated } = await getSiteData();
 const chainById = new Map(chains.map((c) => [c.id, c]));
 const stationById = new Map(stations.map((s) => [s.id, s]));
 // Closed and moved cafes are handled in a later plan; the list shows active ones.
+// Only cafes with an espresso machine are listed (founder decision 2026-12-10): a cafe with
+// none stays in the database, and its own page still works, but the list and map skip it.
 const listed = cafes
-  .filter((c) => c.status === 'active')
+  .filter((c) => c.status === 'active' && c.methods.some((m) => hasMachine(m.code)))
   .sort((a, b) => a.stationId.localeCompare(b.stationId) || a.id.localeCompare(b.id));
 const hrefOf = (cafe: { id: string }) => withBase(base, `${lang}/cafe/${cafe.id}/`);
 // Embedded as JSON in a script tag; jsonForScript escapes "<" and friends so a cafe name can't close the tag.
@@ -113,13 +115,6 @@ const headlineEm = t(lang, 'headlineEm');
         <h2 id="filter-title">{t(lang, 'filterTitle')}</h2>
         <button type="button" class="tap close" data-close-filter aria-label={t(lang, 'close')}>×</button>
       </div>
-      <fieldset>
-        <legend>{t(lang, 'espressoSetup')}</legend>
-        <div class="segmented">
-          <label><input type="radio" name="espresso" value="all" checked /><span>{t(lang, 'filterAll')}</span></label>
-          <label><input type="radio" name="espresso" value="yes" /><span>{t(lang, 'filterYes')}</span></label>
-        </div>
-      </fieldset>
       {filterMethods.length > 0 && (
         <fieldset>
           <legend>{t(lang, 'moreMethods')}</legend>

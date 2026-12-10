@@ -64,11 +64,20 @@ describe('submissions', () => {
       [{ ...validSubmission, espresso: 'espresso_lever' }, /submissions_espresso/],
       [{ ...validSubmission, details: 'x'.repeat(2001) }, /submissions_details_length/],
       [{ ...validSubmission, kind: 'correction' }, /submissions_correction_needs_cafe/],
+      // Online needs the link; at the cafe has none (2026-12-11).
+      [{ ...validSubmission, seen: 'online', source_url: '' }, /submissions_source_url/],
+      [{ ...validSubmission, seen: 'in_person', source_url: 'javascript:alert(1)' }, /submissions_source_url/],
+      [{ ...validSubmission, seen: 'heard it' }, /submissions_seen/],
     ];
     for (const [row, constraint] of cases) {
       const { error } = await submitAs(a, row);
       expect(error?.message, JSON.stringify(row).slice(0, 60)).toMatch(constraint);
     }
+  });
+
+  it('takes a submission seen at the cafe with no link', async () => {
+    const { error } = await submitAs(a, { ...validSubmission, seen: 'in_person', source_url: '' });
+    expect(error).toBeNull();
   });
 
   it('only lets a person submit as themselves, as pending', async () => {

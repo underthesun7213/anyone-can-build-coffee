@@ -67,6 +67,12 @@ describe('account pages', () => {
     expect(submit).toMatch(/name="kind" value="new_cafe"/);
     expect(submit).toMatch(/name="kind" value="correction"/);
     expect(submit).toMatch(/name="source_url"[^>]*required/);
+    // How do you know? The link field shows only for "online" (2026-12-11).
+    expect(submit).toMatch(/name="seen" value="in_person"/);
+    expect(submit).toMatch(/name="seen" value="online"/);
+    expect(submit).toMatch(/data-for-seen="online"[^>]*hidden/);
+    expect(submit).toContain('What is wrong?');
+    expect(submit).toContain('Details (what they brew, anything else)');
   });
 
   it('explain what is stored, why, how long and how to delete it (APPI)', () => {
@@ -78,6 +84,11 @@ describe('account pages', () => {
     for (const s of ['メールアドレス', '保存したカフェ', 'シドニーリージョン', 'アカウントを削除するまで', 'アカウントを削除']) {
       expect(ja, s).toContain(s);
     }
+  });
+
+  it('has a way back to the list, like the cafe page (2026-12-11)', () => {
+    expect(page('en/about/index.html')).toMatch(/<a class="tap back"[^>]*href="\/en\/"[^>]*>← Back to the list<\/a>/);
+    expect(page('ja/about/index.html')).toMatch(/<a class="tap back"[^>]*href="\/ja\/"[^>]*>← 一覧に戻る<\/a>/);
   });
 });
 

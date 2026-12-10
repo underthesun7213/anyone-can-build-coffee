@@ -1,7 +1,7 @@
 // Done when 5 (docs/plans/05-accounts.md): the form's input checks match the database's.
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { checkSubmission, ESPRESSO_VALUES, LIMITS, toSubmissionRow } from '../../src/lib/submission.ts';
+import { checkSubmission, ESPRESSO_VALUES, LIMITS, SEEN_VALUES, toSubmissionRow } from '../../src/lib/submission.ts';
 
 const ok = {
   kind: 'new_cafe',
@@ -9,6 +9,7 @@ const ok = {
   location: 'Shibuya',
   espresso: 'espresso_semi',
   details: '',
+  seen: 'online',
   source_url: 'https://example.com/cafe',
 };
 
@@ -34,6 +35,16 @@ describe('submission checks', () => {
     });
   });
 
+  // Founder, 2026-12-11: someone who saw it at the cafe has no link; online needs the page they saw.
+  it('asks how they know: at the cafe needs no link, online needs one', () => {
+    expect(checkSubmission({ ...ok, seen: '' })).toEqual({ seen: 'required' });
+    expect(checkSubmission({ ...ok, seen: 'heard it' })).toEqual({ seen: 'invalid' });
+    expect(checkSubmission({ ...ok, seen: 'in_person', source_url: '' })).toEqual({});
+    expect(checkSubmission({ ...ok, seen: 'online', source_url: '' })).toEqual({ source_url: 'required' });
+    // A link left in the hidden field is dropped, not sent.
+    expect(toSubmissionRow({ ...ok, seen: 'in_person', source_url: 'https://example.com/x' }).source_url).toBe('');
+  });
+
   it('only takes http(s) source links', () => {
     for (const url of ['javascript:alert(1)', 'ftp://example.com/', 'https://exa mple.com', 'example.com']) {
       expect(checkSubmission({ ...ok, source_url: url }).source_url, url).toBe('invalid');
@@ -49,6 +60,7 @@ describe('submission checks', () => {
       location: 'Shibuya',
       espresso: null,
       details: '',
+      seen: 'online',
       source_url: 'https://example.com/cafe',
     });
   });
@@ -61,6 +73,7 @@ describe('submission checks', () => {
     expect(sql).toContain(`char_length(details) <= ${LIMITS.details}`);
     expect(sql).toContain(`char_length(source_url) <= ${LIMITS.sourceUrl}`);
     expect(sql).toContain(`kind in ('new_cafe', 'correction')`);
+    expect(sql).toContain(`seen in (${SEEN_VALUES.map((v) => `'${v}'`).join(', ')})`);
     expect(sql).toContain(`espresso in (${ESPRESSO_VALUES.map((v) => `'${v}'`).join(', ')})`);
     // Every table the site writes to has RLS on.
     for (const table of ['admins', 'saved_cafes', 'submissions']) {

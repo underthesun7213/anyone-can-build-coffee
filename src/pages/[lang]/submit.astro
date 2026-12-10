@@ -70,12 +70,19 @@ const cafes = cafeIndex(siteData, lang, base);
       </div>
 
       <div class="field">
-        <label for="f-details">{t(lang, 'fieldDetails')}</label>
+        <label for="f-details"><span data-for-kind="new_cafe">{t(lang, 'fieldDetailsNew')}</span><span data-for-kind="correction" hidden>{t(lang, 'fieldDetailsCorrection')}</span></label>
         <textarea id="f-details" name="details" maxlength={LIMITS.details} rows="4"></textarea>
         <p class="field-error" data-error-for="details"></p>
       </div>
 
-      <div class="field">
+      <fieldset class="field" data-seen-field>
+        <legend>{t(lang, 'seenLabel')}</legend>
+        <label class="choice"><input type="radio" name="seen" value="in_person" /> {t(lang, 'seenInPerson')}</label>
+        <label class="choice"><input type="radio" name="seen" value="online" /> {t(lang, 'seenOnline')}</label>
+        <p class="field-error" data-error-for="seen"></p>
+      </fieldset>
+
+      <div class="field" data-for-seen="online" hidden>
         <label for="f-source">{t(lang, 'fieldSource')}</label>
         <input id="f-source" name="source_url" type="url" required maxlength={LIMITS.sourceUrl} inputmode="url" aria-describedby="f-source-help" />
         <p id="f-source-help" class="muted small">{t(lang, 'fieldSourceHelp')}</p>

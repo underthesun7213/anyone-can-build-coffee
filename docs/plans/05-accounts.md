@@ -54,7 +54,7 @@ Status: decided, ready to build · Decision record: [ADR-0008](../adr/0008-supab
 2. When a person taps "Sign in with Google" on the live site, they come back signed in. The header shows that they're signed in and offers "Sign out".
 3. When a signed-in person taps Save on a cafe page, the cafe appears on My list, and it's still there after signing in on another device. Unsave removes it.
 4. When user B asks the database for user A's saved cafes or submissions, B gets nothing. B also can't add, change or delete rows as A. This is shown by tests against a local Supabase in CI.
-5. When a signed-in person sends the submission form, they choose "new cafe" or "correction". A source link (http or https), a cafe name, and a station or address are required. The form says what's missing, and the database rejects a bad row even when the form is bypassed (tested).
+5. When a signed-in person sends the submission form, they choose "new cafe" or "correction". A source link (http or https), a cafe name, and a station or address are required. *(2026-12-11, PRD §21 decision 7: they also say how they know. "I saw it online" needs the link; "I saw it at the cafe" needs none.)* The form says what's missing, and the database rejects a bad row even when the form is bypassed (tested).
 6. When a submission is still pending, its sender can edit or delete it. Once it's accepted or rejected, they can't. Nobody but an admin can change a submission's status (tested).
 7. When a person taps "Delete my account", their saved cafes, submissions and login are removed.
 8. When the repository is searched, no key is found. The URL and the public key reach the built site only from repository secrets at build time, and the service role key appears nowhere in the site (tested).

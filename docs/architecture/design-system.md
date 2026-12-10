@@ -31,6 +31,7 @@
 | `--status-none-text` | No-machine pill text, sample notice | `#3c4043` | `#e8eaed` |
 | `--pin-machine` | "Espresso machine" map pin | `#286149` | `#2f7a59` |
 | `--pin-none` | No-machine map pin | `#5f6368` | `#686c71` |
+| `--danger` | Deleting the account (text and border) | `#b3261e` | `#f2b8b5` |
 | `--pin-text` | Icon on a pin | `#ffffff` | `#ffffff` |
 | `--gsi-bg` | "Sign in with Google" button fill (Google's Light / Dark style) | `#ffffff` | `#131314` |
 | `--gsi-border` | Google button border | `#747775` | `#8e918f` |
@@ -50,6 +51,7 @@ WCAG 2.x 상대 휘도로 계산했다(`tokens.css`의 값에서 직접). 글자
 | `--text-muted` on `--surface` | Secondary text on the status block | 4.5:1 | 5.59:1 | 6.15:1 |
 | `--accent` on `--bg` | Links on page | 4.5:1 | 7.25:1 | 8.42:1 |
 | `--accent-text` on `--accent` | Directions button, filter count | 4.5:1 | 7.25:1 | 8.42:1 |
+| `--danger` on `--bg` | Delete my account | 4.5:1 | 6.54:1 | 9.65:1 |
 | `--bg` on `--text` | Selected segment in the filter (inverted) | 4.5:1 | 16.14:1 | 13.68:1 |
 | `--status-machine-text` on `--status-machine-bg` | "Espresso machine" pill, chosen method chip | 4.5:1 | 7.25:1 | 7.54:1 |
 | `--status-none-text` on `--status-none-bg` | No-machine pill, sample notice | 4.5:1 | 8.68:1 | 7.73:1 |

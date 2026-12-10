@@ -43,7 +43,7 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
       </a>
       <nav class="site-nav">
         <a class="nav-link tap" href={withBase(base, `${lang}/my-list/`)}>{t(lang, 'navMyList')}</a>
-        <a class="nav-link tap" href={withBase(base, `${lang}/account/`)} data-account-link data-label-in={t(lang, 'navAccount')}>{t(lang, 'navSignIn')}</a>
+        <a class="nav-link tap" href={withBase(base, `${lang}/account/`)} data-account-link data-label-in={t(lang, 'navAccount')} data-label-out={t(lang, 'navSignIn')}>{t(lang, 'navSignIn')}</a>
         <button type="button" class="theme-toggle tap" aria-pressed="false" aria-label={t(lang, 'themeDark')} title={t(lang, 'themeDark')} data-theme-toggle>
           <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.6.6 0 0 0-.8-.7A9.7 9.7 0 1 0 21.4 15.4a.6.6 0 0 0-.7-.8Z"/></svg>
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -86,6 +86,12 @@ const other: Lang = lang === 'en' ? 'ja' : 'en';
       const link = document.querySelector<HTMLAnchorElement>('[data-account-link]');
       try {
         if (link && hasStoredSession()) link.textContent = link.dataset.labelIn ?? link.textContent;
+        // Signed out: "Sign in" brings you back to this page afterwards (founder, 2026-12-11).
+        else if (link && !location.pathname.endsWith('/account/')) {
+          const url = new URL(link.href);
+          url.searchParams.set('next', location.pathname + location.search);
+          link.href = url.pathname + url.search;
+        }
       } catch {}
     </script>
   </body>

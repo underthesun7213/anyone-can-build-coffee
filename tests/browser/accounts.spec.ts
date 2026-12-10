@@ -16,6 +16,13 @@ test.describe('signed out', () => {
     await expect(page.locator('[data-account-link]')).toHaveText('Sign in');
   });
 
+  test('"Sign in" in the header comes back to the page you were on (2026-12-11)', async ({ page }) => {
+    await page.goto('/en/cafe/sample-roastery/');
+    await expect(page.locator('[data-account-link]')).toHaveAttribute('href', '/en/account/?next=%2Fen%2Fcafe%2Fsample-roastery%2F');
+    await page.goto('/ja/');
+    await expect(page.locator('[data-account-link]')).toHaveAttribute('href', '/ja/account/?next=%2Fja%2F');
+  });
+
   test('My list and the submit form ask to sign in first', async ({ page }) => {
     await page.goto('/en/my-list/');
     await expect(page.locator('[data-my-list]')).toHaveAttribute('data-state', 'signed-out');
@@ -70,6 +77,32 @@ test.describe('signed in', () => {
     await page.locator('[name="source_url"]').fill('https://example.com/menu');
     await page.locator('[data-submit-button]').click();
     await expect(page.locator('[data-submit]')).toHaveAttribute('data-state', 'sent');
+  });
+
+  test('the header says "Account" once the account page knows you are signed in', async ({ page }) => {
+    await page.goto('/en/account/');
+    await expect(page.locator('[data-account]')).toHaveAttribute('data-state', 'signed-in');
+    await expect(page.locator('[data-account-link]')).toHaveText('Account');
+  });
+
+  // Founder, 2026-12-11: one click was too easy. Nothing is deleted in this test.
+  test('deleting the account takes two steps and the email typed in', async ({ page }, info) => {
+    await page.goto('/en/account/');
+    const email = `test-${info.project.name}-${info.title.length}@example.test`;
+    await page.getByRole('button', { name: 'Delete my account' }).click();
+    const panel = page.locator('[data-delete-panel]');
+    await expect(panel).toBeVisible();
+    await expect(panel).toContainText('cannot be undone');
+    await expect(panel.locator('[data-delete-email]')).toHaveText(email);
+    const forever = page.getByRole('button', { name: 'Delete forever' });
+    await expect(forever).toBeDisabled();
+    await page.locator('[data-delete-input]').fill('someone-else@example.test');
+    await expect(forever).toBeDisabled();
+    await page.locator('[data-delete-input]').fill(email.toUpperCase());
+    await expect(forever).toBeEnabled();
+    await page.getByRole('button', { name: 'Keep my account' }).click();
+    await expect(panel).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Delete my account' })).toBeVisible();
   });
 
   test('"Suggest a correction" fills in the cafe', async ({ page }) => {

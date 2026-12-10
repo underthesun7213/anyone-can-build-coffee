@@ -1,7 +1,7 @@
 // Plan 05-accounts: the small pure pieces the account pages rely on.
 import { describe, expect, it } from 'vitest';
 import { safeNext } from '../../src/lib/redirect.ts';
-import { hasStoredSession } from '../../src/lib/session-hint.ts';
+import { hasStoredSession, showSignedIn } from '../../src/lib/session-hint.ts';
 
 const BASE = '/anyone-can-build-coffee/';
 
@@ -29,5 +29,16 @@ describe('session hint', () => {
     expect(hasStoredSession(storage(['lang', 'sb-abcd-auth-token']))).toBe(true);
     expect(hasStoredSession(storage(['lang']))).toBe(false);
     expect(hasStoredSession(storage(['sb-abcd-auth-token-code-verifier']))).toBe(false);
+  });
+});
+
+describe('header link after coming back from Google (found live 2026-12-11)', () => {
+  it('switches between "Account" and "Sign in" when the account page learns the session', () => {
+    const link = { textContent: 'Sign in', dataset: { labelIn: 'Account', labelOut: 'Sign in' } };
+    const doc = { querySelector: () => link } as never;
+    showSignedIn(true, doc);
+    expect(link.textContent).toBe('Account');
+    showSignedIn(false, doc);
+    expect(link.textContent).toBe('Sign in');
   });
 });

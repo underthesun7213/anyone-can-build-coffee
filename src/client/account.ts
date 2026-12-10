@@ -2,6 +2,7 @@
 // this script only draws it. Text from the database is set with textContent, never as HTML.
 
 import { supabase } from '../lib/supabase.ts';
+import { showSignedIn } from '../lib/session-hint.ts';
 import { el, page, safeNext, showState, t } from './common.ts';
 import type { StringKey } from '../i18n/strings.ts';
 
@@ -25,6 +26,9 @@ const STATUS_TEXT: Record<Submission['status'], StringKey> = {
   accepted: 'statusAccepted',
   rejected: 'statusRejected',
 };
+
+// Read before Supabase swaps the code for a session: this load is the way back from Google.
+const backFromGoogle = new URLSearchParams(location.search).has('code');
 
 const root = document.querySelector<HTMLElement>('[data-account]');
 if (root) void init(root);
@@ -52,24 +56,52 @@ async function init(root: HTMLElement) {
     location.reload();
   });
 
-  root.querySelector('[data-delete-account]')?.addEventListener('click', async () => {
-    if (!confirm(t('confirmDeleteAccount'))) return;
+  // Deleting takes two steps: open the panel, then type the account's email to switch on the button.
+  const openDelete = root.querySelector<HTMLButtonElement>('[data-delete-account]')!;
+  const panel = root.querySelector<HTMLElement>('[data-delete-panel]')!;
+  const typed = root.querySelector<HTMLInputElement>('[data-delete-input]')!;
+  const confirmDelete = root.querySelector<HTMLButtonElement>('[data-delete-confirm]')!;
+  let email = '';
+  const setOpen = (open: boolean) => {
+    panel.hidden = !open;
+    openDelete.setAttribute('aria-expanded', String(open));
+    typed.value = '';
+    confirmDelete.disabled = true;
+    (open ? typed : openDelete).focus();
+  };
+  openDelete.addEventListener('click', () => setOpen(true));
+  root.querySelector('[data-delete-keep]')?.addEventListener('click', () => setOpen(false));
+  typed.addEventListener('input', () => {
+    confirmDelete.disabled = !email || typed.value.trim().toLowerCase() !== email.toLowerCase();
+  });
+  confirmDelete.addEventListener('click', async () => {
+    if (confirmDelete.disabled) return;
+    confirmDelete.disabled = true;
     const { error } = await db.rpc('delete_my_account');
-    if (error) return fail(error);
+    if (error) {
+      confirmDelete.disabled = false;
+      return fail(error);
+    }
     await db.auth.signOut({ scope: 'local' });
+    showSignedIn(false);
     showState(root, 'deleted');
   });
 
   const { data, error } = await db.auth.getSession();
   if (error) fail(error);
   const user = data.session?.user;
+  showSignedIn(!!user);
   if (!user) {
     root.querySelector<HTMLElement>('[data-next-note]')!.hidden = !next;
     return showState(root, 'signed-out');
   }
   if (next) return location.replace(next); // came here to sign in on the way to another page
+  // Signed in from the account page itself: go to the cafes rather than stay on this page.
+  if (backFromGoogle) return location.replace(page(''));
 
   root.querySelector('[data-who]')!.textContent = t('signedInAs', { email: user.email ?? '' });
+  email = user.email ?? '';
+  root.querySelector('[data-delete-email]')!.textContent = email;
   showState(root, 'signed-in');
   await Promise.all([drawMine(root, user.id, fail), drawReview(root, fail)]);
 }

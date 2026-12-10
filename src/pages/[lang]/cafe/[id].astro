@@ -63,6 +63,9 @@ const sourceLine = lead
         {sourceUrl ? <a href={sourceUrl}>{sourceLine}</a> : sourceLine}
       </p>
     )}
+    {chain && (
+      <p class="chain-note" data-chain-id={chain.id}>{t(lang, 'chainStore')}: {chain.name[lang]}. {chain.note[lang]}</p>
+    )}
   </section>
 
   <p class="actions">
@@ -80,10 +83,6 @@ const sourceLine = lead
       <h2>{t(lang, 'howTheyBrew')}</h2>
       <MethodList lang={lang} methods={otherList} kind="other" />
     </section>
-  )}
-
-  {chain && (
-    <p class="chain-note" data-chain-id={chain.id}>{t(lang, 'chainStore')}: {chain.name[lang]}. {chain.note[lang]}</p>
   )}
 
   <section class="block">
@@ -147,6 +146,7 @@ const sourceLine = lead
   .block { margin: var(--space-6) 0; }
   .block h2 { margin: 0 0 var(--space-3); }
   .chain-note {
+    margin: var(--space-3) 0 0;
     padding: var(--space-3);
     border-left: 3px solid var(--border);
     color: var(--text-muted);

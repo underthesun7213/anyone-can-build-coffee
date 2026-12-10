@@ -40,9 +40,9 @@
       "name_en": "Doutor Coffee Shop",
       "name_ja": "ドトールコーヒーショップ",
       "site_url": "https://www.doutor.co.jp/dcs/",
-      "note_en": "Main coffee is machine drip. Some stores also serve lattes and other milk drinks made with espresso, but not espresso or Americano.",
-      "note_ja": "メインはマシンドリップ。店舗によってラテなどエスプレッソを使ったミルクドリンクもあるが、エスプレッソやアメリカーノはない。",
-      "checked_at": "2026-11-27"
+      "note_en": "Espresso is on the official menu, and the chain makes its lattes with espresso machines. Some stores don't serve espresso: there, mochas use strong coffee and lattes may be café au lait (drip coffee and milk). The official site doesn't say which stores. \"American coffee\" on the menu is a lighter coffee, not an Americano made from espresso. Main coffee is machine drip.",
+      "note_ja": "公式メニューにエスプレッソがあり、ラテもエスプレッソマシンで作る。ただし一部の店舗にはエスプレッソがなく、カフェ・モカは濃いコーヒー、ラテはカフェ・オレ（ドリップ＋ミルク）の場合がある。どの店舗かは公式サイトに書かれていない。メニューの「アメリカンコーヒー」は軽めのコーヒーで、エスプレッソのアメリカーノではない。メインはマシンドリップ。",
+      "checked_at": "2026-12-10"
     }
   ],
   "cafes": [
@@ -244,11 +244,11 @@
       "id": 10,
       "cafe_id": null,
       "chain_id": "doutor",
-      "method": "espresso_none",
+      "method": "espresso_machine",
       "source_type": "cafe_site",
-      "source_url": "https://www.doutor.co.jp/dcs/menu/",
+      "source_url": "https://www.doutor.co.jp/dcs/menu/detail/20110907154201.html",
       "source_url_2": "https://www.doutor.co.jp/dcs/taste/steam.html",
-      "checked_at": "2026-11-27"
+      "checked_at": "2026-12-10"
     },
     {
       "id": 11,

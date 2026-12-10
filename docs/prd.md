@@ -93,7 +93,7 @@ A cafe can have several methods. Each method has a code, used in the data, filte
   - Does not serve them → `espresso_none`. This applies even if it sells lattes or other milk drinks made with espresso. Mention those in the chain note or cafe note.
 - **Examples:**
   - Tully's Coffee is `espresso_semi`.
-  - Doutor is `espresso_none` + `batch_brew`. Its main coffee is machine drip, and it serves no espresso or Americano. Some stores also sell lattes, which its chain note says ([research/chains-data-a.md](research/chains-data-a.md) §2).
+  - Doutor is `espresso_machine` + `batch_brew` (changed 2026-12-10, §21). Its official menu lists espresso, and it makes lattes on espresso machines. Some stores don't serve espresso, and the official site doesn't say which. The chain note says so, under the badge on each store's page ([research/chains-data-a.md](research/chains-data-a.md) §2).
 - **Curation order:** cafes that make espresso on a machine are researched and added first.
 - `premade` is recorded **only when known**. It appears on the detail page and has no filter.
 - Batch brew hold time is not tracked.
@@ -457,6 +457,7 @@ Unchanged: the founder still reviews correction-form submissions (F5) and runs t
 | # | Decision | What changed |
 |---|---|---|
 | 1 | The main question is "is there an espresso machine?", not semi- vs fully automatic. (2026-12-07/08, [plan 08](plans/08-espresso-machine-or-not.md); evidence in §2) | §1, §4 G2, §5: new code `espresso_machine`; semi and auto stay as a detail on the cafe page. §7 list card and F2: two states and one "Serves espresso" filter. F5: the form asks Yes / No / Not sure. |
-| 2 | "Yes" still means espresso or an Americano is on the menu; a latte alone doesn't count, so Doutor stays `espresso_none`. (2026-12-08) | §5 unchanged. |
+| 2 | "Yes" still means espresso or an Americano is on the menu; a latte alone doesn't count. (2026-12-08) Doutor was kept as `espresso_none` under this rule, but its official menu does list espresso, so it became `espresso_machine` on 2026-12-10 (decision 4). | §5 unchanged. |
 | 3 | Users in two layers: espresso regulars (pain) and people who drink espresso-based drinks such as lattes without thinking about it (finding somewhere new). The site is a guide, not a must-have tool. **Focus on the core first.** (2026-12-10, after the interviews; [research/interviews.md](research/interviews.md)) | §2 evidence, §3. The go rule in §14 stays as it is, now aimed at espresso regulars: the next interviews recruit them. |
+| 4 | Doutor is `espresso_machine`, with a chain note that some stores don't serve espresso. The official menu lists espresso (S/M), but per-store availability isn't published. "American coffee" on its menu is not counted as an Americano. (2026-12-10) | §5 example; chain store pages show the chain note under the badge. Migration `20261210120000_doutor_espresso.sql`. |
 

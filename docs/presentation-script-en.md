@@ -1,20 +1,27 @@
 # Presentation script (English)
 
-Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes: [presentation-script.md](presentation-script.md)
+Status: reworked 2026-12-11 to follow the grading page · 15:00 JST, Fri 11 Dec · at least 5 minutes, then questions · aim for about 8 minutes · Korean source with sources and notes: [presentation-script.md](presentation-script.md)
 
+- **Order, as the grading page sets it:** the four lines → 1. Problem → 2. Research → 3. Demo → 4. Question time. Every line is scored on its own, 1 to 5, so answer each ☐ below clearly at least once.
 - Lines marked **(founder)** are the founder's own words, translated from Korean without changing their meaning. The other lines are Claude's draft from the project documents.
-- About 8 minutes. Times are a guide.
-- *No real person's name or personal data.*
+- **`[founder: …]` is for the founder to write.**
+- *No real person's name or personal data on a slide or in the demo.*
 
 ---
 
-## 1. Title (10 s)
+## 0. The four lines (20 s) — scored: "Open with your four lines"
 
-**Screen:** logo, "Find your real espresso.", espresso-japan.juha.dev
+**(founder, writing page o1–o4, 2026-12-10):**
+1. The problem (o1, the opening of section 1): "…Seeing that most cafes had no espresso machine, I despaired. And whenever I came across a cafe that did have one, I thought: I wish I could have known about this place in advance."
+2. What it costs (o2): "To find espresso, you have to dig through the map one cafe at a time."
+3. The change (o3): "You can simply see only the espresso cafes."
+4. What gets better (o4): "It saves time. You can enjoy coffee from many different cafes that suit your taste."
 
-> This is a map of Shibuya, Omotesando and Harajuku that tells you whether a cafe has an espresso machine.
+o1 is the long opening of section 1. A one-line version for the slide is the founder's to write.
 
-## 2. Problem (90 s)
+---
+
+## 1. Problem (70 s) — scored: ☐ What is the problem? ☐ What are its consequences?
 
 **Screen:** "Before you walk in, can you tell if this cafe has an espresso machine?" → **From web pages: about 20 of 36 cafes (56%), no.**
 
@@ -26,7 +33,13 @@ Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes:
 >
 > You can find out by scrolling through each cafe's photos on Google Maps. But you have to do that for every single cafe. This site does that work in advance.
 
-## 3. Solution (60 s)
+**Say the consequence plainly:** So someone who wants espresso either scrolls through photos for every cafe, or walks into a drip-only cafe and walks out again.
+
+---
+
+## 2. Research (2 min 30 s) — scored: ☐ What did you look at, and why this solution? ☐ How did research shape it? ☐ How did you choose the technologies?
+
+### 2-1. What we looked at, and why this solution (60 s)
 
 **Screen:** one cafe page: the status badge, the source link, the checked date.
 
@@ -37,8 +50,6 @@ Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes:
 > **(founder)** Why espresso-based coffee and not just espresso? Because there are many more kinds of coffee made on an espresso base than espresso itself, and people drink them much more.
 >
 > **(founder)** Cafes without a machine are hidden from the list, not deleted. At this early stage there's no need to delete them as unneeded when we can simply hide them. There's no image data and the set is small, so it costs nothing to keep them.
-
-## 4. Market validation (60 s)
 
 **Screen:** two columns. "We have evidence" / "Not yet".
 
@@ -53,31 +64,7 @@ Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes:
 >
 > **(founder)** Coffee is a matter of taste, and espresso is just one kind of it. I think people probably don't go as far as suffering over it. I myself use a moka pot or a French press to make strong coffee where I can enjoy the coffee oils.
 
-## 5. Market size (40 s)
-
-**Screen:** funnel. 42.68 M → 7.21 M → 6.35 M (about 122,000 a week) · plus about 162,000 residents.
-
-> In 2025, 42.68 million people visited Japan. 7.21 million came from ten countries we define as espresso cultures, and about 6.35 million of them visited Tokyo. That's about 122,000 a week. About 162,000 people from the same ten countries also live in Japan.
->
-> Our first goal is 100 visits a week by month three, less than 0.1% of that. These numbers are a ceiling, not demand.
-
-**Small print on screen:** "Espresso cultures" is our own list: Australia, New Zealand, UK, Ireland, France, Germany, Italy, Spain, USA, Canada. The Tokyo figure covers 8 of them.
-
-## 6. Product and demo (2 min)
-
-**Demo order:** list and map (40 cafes) → Near me / By station → a cafe page (status, source, date) → Google sign-in → save to My list → the submit form → switch EN ↔ JA.
-
-> There are 41 cafes in the database. The one without a machine is hidden from the list, not deleted. Eleven of them were added yesterday: Ask Maps suggested them, and we confirmed each one from its Google Maps photos. The five chains (Tully's, Doutor, Lawson, FamilyMart and 7-Eleven) are answered once for the whole chain. A submission doesn't go live until an admin reviews it.
-
-## 7. Business model (15 s)
-
-> There's no revenue model for now. It's an undergraduate side project; if running costs appear, we'll consider ads then.
-
-## 8. Getting users (30 s)
-
-> Our launch community is Reddit's r/coffeejp. We first posted only a question, with no link, to measure the reaction. The goal is 100 visits a week by month three; below 20 a week, we stop.
-
-## 9. Competition (60 s)
+**Competition (keep it under 30 s):**
 
 **Screen:** left, Ask Maps answers ("Shibuya 6, Omotesando 5, Harajuku 5 · chains 0"); right, our map with 40 cafes on one screen.
 
@@ -89,19 +76,108 @@ Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes:
 >
 > **(founder)** With Ask Maps, you can't browse many cafes on a map at a glance. It's like the difference between a filter and a question in plain language, the same way a chat interface can't replace a map. An answer that gives you recommendations, or part of the results, is not the same as a filter.
 
-## 10. How we built it, and what we learned (60 s)
+**Market size (one line; more only if asked):**
 
-**Screen:** PRD 7 versions, 4 rounds of five-persona review · 13 plans · 103 tests (58 site + 21 database + 24 in real browsers, computer and iPhone engine) · Astro + Cloudflare Workers + Supabase
+**Screen:** funnel. 42.68 M → 7.21 M → 6.35 M (about 122,000 a week) · plus about 162,000 residents.
 
-> We worked in a loop: plan, functional review, founder review, rework, review again, build, review the result. For the map we used Leaflet and OpenStreetMap instead of the Google Maps API, because of cost.
+> In 2025, 42.68 million people visited Japan. 7.21 million came from ten countries we define as espresso cultures, and about 6.35 million of them visited Tokyo. That's about 122,000 a week. About 162,000 people from the same ten countries also live in Japan.
 >
-> **(founder)** Looking back, I should have focused more on online communities and interviews. I would interview people who like coffee from the start. This isn't a survey of how people see coffee, so I think it's fine to choose who to ask that way. Reddit turned out to be much better at commenting than I expected, so I could have gathered many more opinions and much more information from Reddit and other communities.
->
-> **(founder)** Next: expand nationwide, add a page introducing Japan's coffee culture, and add images, which we left out for now because of copyright and similar issues.
+> Our first goal is 100 visits a week by month three, less than 0.1% of that. These numbers are a ceiling, not demand.
+
+**Small print on screen:** "Espresso cultures" is our own list: Australia, New Zealand, UK, Ireland, France, Germany, Italy, Spain, USA, Canada. The Tokyo figure covers 8 of them.
+
+### 2-2. How research changed the solution (50 s)
+
+**Screen:** "At first" on the left, "Now" on the right, one line of evidence each.
+
+| At first | What research or using it showed | Now | Where |
+|---|---|---|---|
+| Semi-automatic, fully automatic, manual, even models | Web pages rarely say; what matters is "can I drink it here?" | **Is there a machine? Only that** | Plan 08, tracker 04 and 08 |
+| "Espresso" had to be on the menu | Most people drink an Americano or a lungo | **Espresso-based coffee counts** (Lawson: yes) | PRD §21 decision 5 |
+| Map as a block mid-page | Ask Maps needs a question every time and gives 5–6 cafes; the difference is browsing | **Map first**, list beside or below | Plan 13, tracker 13 |
+| A filter | With only machine cafes listed, it had nothing to do | **Filter removed** | PRD §21 decision 6 |
+| Tips needed a source link | Someone who saw it at the cafe has no link | **"At the cafe / online"**; online needs the link | PRD §21 decision 7 |
+| Static site (GitHub Pages + CSV) | Sign-in and managing data didn't fit CSV files | **Database + Cloudflare** | Tracker 01, ADR-0009 |
+
+> At first we tried to tell machine types apart. Web pages rarely said, and what people care about is one thing: can I get espresso here? Testing Google's Ask Maps showed the difference isn't accuracy, it's browsing, so the map became the first screen. After launch, using the site myself, I removed the filter and started taking tips from people who saw it in person.
+
+### 2-3. How we chose the technologies (40 s)
+
+| What | Why | Alternative, and why not | Where |
+|---|---|---|---|
+| **Astro**, plain TypeScript, no UI framework | Pages are mostly text and lists; one codebase makes both languages | React and similar: heavy for this size | ADR-0005 |
+| **Leaflet + OpenStreetMap** | Free, no key, just keep the attribution | Google Maps API: cost and key management | ADR-0007, tracker 03 |
+| **Supabase** (Postgres, sign-in, row-level security) | Sign-in, a database and "you only see your own data" in one place, on the free plan | Our own server: too much security work for one person | ADR-0008 |
+| **Cloudflare Workers** | Pages read the database when opened, so an admin's edit shows in 1–2 minutes with no deploy; on our own domain | GitHub Pages: static, so every edit needs a rebuild | ADR-0009, tracker 06 |
+
+> It's run by one person, so there were two rules: it shouldn't cost money, and I shouldn't have to write security myself. Sign-in and permissions go to Supabase's row-level security, and the map is free OpenStreetMap. It began as a static site on GitHub Pages; when sign-in and data management came in, it moved to a database and Cloudflare.
 
 ---
 
-## Likely questions
+## 3. Demo (2 min 30 s) — scored: ☐ Live, at the public address ☐ Key features ☐ What was difficult
+
+**Before:** sign in on the demo device. **Founder's decision (2026-12-11): "It's fine to just show my email."** The founder's own account and email may appear on screen. (Note: the grading page says "Never put a real person's data on a slide or in your demo".) The founder's account is already an admin, so the same account can show the review section. Screenshots as a backup if the Wi-Fi fails.
+
+**Order:**
+1. List and map: 40 cafes with a machine, 3 stations. The map comes first.
+2. A pin → its card; the whole card links to the cafe.
+3. Near me / By station.
+4. A cafe page: status badge, source link, checked date; other brewing methods have sources too.
+5. Save to My list → grey "✓ Saved" → My list.
+6. Send a correction → "How do you know?": at the cafe (no link) / online (link required).
+7. (Optional) Admin review on the account page: accept or reject.
+8. Switch EN ↔ JA.
+
+**Key features, said while showing them:**
+- One answer per cafe, with a source and a checked date.
+- Browse on the map first: the whole area, chains included.
+- Only signed-in people save and send tips, and each sees only their own (row-level security).
+- Two languages, same address structure.
+
+> There are 41 cafes in the database. The one without a machine is hidden from the list, not deleted. Eleven of them were added after Ask Maps suggested them, each confirmed from its Google Maps photos. The five chains (Tully's, Doutor, Lawson, FamilyMart and 7-Eleven) are answered once for the whole chain. A submission doesn't go live until an admin reviews it.
+
+### What was difficult (40 s)
+
+**(founder, 2026-12-11):** "Design. I had to look at a lot of references."
+
+**Examples (Claude's summary, from the tracker and PRs):**
+- Map-first layout, from maps apps (plan 13; tracker 13: a map with empty space around it looks cramped).
+- Map pin card, from Google Maps and Apple Maps: the blue underlined "Details" became a whole-card link with a grey "→" (PR #32).
+- The sign-in button under the sentence, from Airbnb's wishlist (PR #33).
+- "Saved" shown as a light grey pressed state (PR #32).
+
+**Other candidates, if asked:**
+
+1. **Checking the data:** I wanted a step that verifies cafe data automatically, but it wasn't realistic, so I dropped it (tracker 06). Instead every fact carries a source link and a checked date.
+2. **The map:** blocking touch on the map to protect page scrolling was more annoying (tracker 03), and a map that doesn't fill the screen looked cramped (tracker 13). It became the map-first layout.
+3. **Real sign-in:** signing in on the live site found a localhost redirect, a header that still said "Sign in" after Google, no account chooser, and submission dates a day early. The automated tests use a stand-in sign-in, so two signed-in browsers found these, and they were fixed (build report §4).
+
+The founder says the line above in their own words, 30 s.
+
+---
+
+## 4. Question time — scored: ☐ Questions from students and the teacher ☐ At least one technical question
+
+### Technical questions
+
+| Question | Answer |
+|---|---|
+| How can't I see someone else's saved cafes or submissions? | Row-level security in the database. The saved-cafes and submissions tables only let you read and write rows where `user_id = auth.uid()`. The key in the browser is public by design, so the security is RLS, not the key. Only admins read every submission. 21 database tests check this against a real database. |
+| How does sign-in work? | Supabase Auth handles Google sign-in with PKCE: the browser swaps the code Google returns for a session. Only return addresses registered in Supabase are allowed. Google's account chooser always shows. |
+| When an admin edits data, how does it reach the site? | When a page opens, a Cloudflare Worker reads the database and keeps the result for 60 seconds, so edits show within 1–2 minutes with no deploy. |
+| Where is input checked? | Twice. The form says what's missing, and if the form is skipped, CHECK constraints in the database reject it (lengths, http(s) links only, status values). Text from the database goes on the page with textContent, so it can't run as HTML. |
+| Where are the secrets? | Not in the code. Only the Supabase address and public key come in through environment variables; the service-role key is never in the site, and a test checks that. Cloudflare serves HTTPS. |
+| Personal data (APPI)? | Only the Google email and an account id, saved cafes and sent submissions. The About page says what, why, where (Supabase, Sydney region), how long and how to delete; deleting the account takes two steps. |
+| Tests? | 103: 58 site and unit, 21 against a real database, 24 in real browsers (desktop Chrome and an iPhone engine), all run on every pull request. Real Google sign-in and the real database were checked by hand with two browsers. |
+| Does accepting a submission publish it? | No. Accepting records the decision; the admin checks the source and edits the data in the Supabase dashboard. If tips grow, the next step is a compare-and-approve screen (plan 07). |
+
+### Running cost — scored under Overall
+
+> For one person at this size, under a dollar a month. Supabase is on the free plan, Cloudflare Workers within its free allowance, and the map is free OpenStreetMap. The only cost is the domain: the site uses a subdomain of a domain I already rent for my personal website, about 20,000 won a year. The catch: a free Supabase project pauses after a week without activity.
+
+**(founder, 2026-12-11):** "I pay about 20,000 won a year, and the site uses a subdomain. I rented it mainly for my personal website, so it's safe to put it at under a dollar a month (since I'm using one I had already rented)."
+
+### Product and market questions
 
 | Question | Answer |
 |---|---|
@@ -110,3 +186,11 @@ Status: draft for 2026-12-11, 15:00 JST · Korean source with sources and notes:
 | Is it really a painful problem? | Not yet, from the interviews. We confirmed the information is scattered. Next, we'd interview people who drink espresso almost daily. |
 | How do you keep the data right? | Every cafe has a source and a checked date. Submissions go live only after admin review. |
 | When would you stop? | Under 20 visits a week at month three, or if Google Maps or Tabelog adds a machine filter. |
+| How will people find it? | Our launch community is Reddit's r/coffeejp. We first posted only a question, with no link, to measure the reaction. The goal is 100 visits a week by month three; below 20 a week, we stop. |
+| Business model? | None for now. It's an undergraduate side project; if running costs appear, we'll consider ads then. |
+
+### What we learned (if asked)
+
+> **(founder)** Looking back, I should have focused more on online communities and interviews. I would interview people who like coffee from the start. This isn't a survey of how people see coffee, so I think it's fine to choose who to ask that way. Reddit turned out to be much better at commenting than I expected, so I could have gathered many more opinions and much more information from Reddit and other communities.
+>
+> **(founder)** Next: expand nationwide, add a page introducing Japan's coffee culture, and add images, which we left out for now because of copyright and similar issues.

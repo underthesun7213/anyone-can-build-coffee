@@ -20,10 +20,6 @@ export const STRINGS = {
   backToList: { en: 'Back to the list', ja: '一覧に戻る' },
   switchTo: { en: '日本語', ja: 'English' },
   dataUpdated: { en: 'Data last updated {date}', ja: 'データ更新日 {date}' },
-  sampleNotice: {
-    en: 'Sample data — not real cafes yet.',
-    ja: 'サンプルデータです。実在のカフェではありません。',
-  },
   notFoundTitle: { en: 'Page not found', ja: 'ページが見つかりません' },
   // List page (docs/plans/04-ui.md)
   area: { en: 'Shibuya · Omotesando · Harajuku', ja: '渋谷・表参道・原宿' },

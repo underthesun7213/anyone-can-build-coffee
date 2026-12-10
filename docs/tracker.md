@@ -40,6 +40,12 @@ Three lines for each plan: what the change does · one decision that was mine, n
 - **My decision:** Show simply whether you can drink espresso. The kind of machine doesn't matter.
 - **What I did not expect:** It was messy because it tried to split things into several levels of detail. I decided to focus on one thing.
 
+## 13-map-first-layout
+
+- **What it does:** the list page is one screen, like a maps app. On a computer (900 px and wider) the list is a side panel next to the map; on a phone the map takes the top 45% and the list scrolls in its own box below it. The big headline is gone, pins are smaller, and a picked pin stays marked. The map moves with one finger and zooms with the wheel.
+- **My decision:** The map has to be seen first: following other references and so on, so that it feels familiar to users.
+- **What I did not expect:** If the map doesn't fill the screen and there is empty space around it, the map looks cramped.
+
 ## 06-cafes-in-db
 
 - **What it does:** cafe data moved from four CSV files into Supabase tables, with the data rules as database constraints, and the site moved from GitHub Pages to Cloudflare Workers at espresso-japan.juha.dev. Pages read the tables when they are visited, so an admin's change shows within about a minute with no deploy. The old address redirects to the new one. The first real data is in: 5 independent cafes and 19 chain stores around the three stations.
@@ -152,6 +158,24 @@ Three lines for each plan: what the change does · one decision that was mine, n
 
    No code change. Review stays in the account page’s admin section, and the founder’s account was added to `public.admins`. "Accept" only records the decision; the data is edited in the Supabase dashboard, as decided in plan 06 (question 4, answer (a)). Claude’s notes: use the Table Editor rather than the SQL Editor for everyday edits, turn on two-step sign-in for the admin’s Google account and the Supabase account, and build an "accept and publish" screen once submissions are regular or someone else helps review.
 
+16. > 2번으로 해
+
+   *Do option 2.* (Asked whether to fix the site or add a second Google account by hand, after "Continue with Google" kept signing in with the same account.)
+
+   Sign-in always shows Google's account chooser (`prompt=select_account`). [#36](https://github.com/underthesun7213/anyone-can-build-coffee/pull/36)
+
+17. > 1번 내가 했고 2번 3번 4번 5번 해봐 6번 내가 함
+
+   *I did 1; you try 2, 3, 4 and 5; I'll do 6.* (The live end-to-end check: 1 was deleting an account and 6 a real phone in Japanese; 2–5 were accepting a submission, an online tip with a link, editing a pending tip, and coming back to the page after signing in.)
+
+   Claude ran 2–5 on the live site with two signed-in browsers; all passed. The check also found that submission dates showed the UTC day ("Yes, fix it"), fixed in [#37](https://github.com/underthesun7213/anyone-can-build-coffee/pull/37). The steps are in [build-report.md §4](build-report.md#4-numbers).
+
+18. > 테스트 제보 두 줄 지워 gg cafe 지워.
+
+   *Delete the two test submissions. Delete GG cafe.*
+
+   The three submissions were deleted from the live database; no submissions are left.
+
 Still open: whether the course’s "sign-in" requirement needs email sign-in, or whether Google sign-in through Supabase Auth is enough. The founder asked: "교수가 요구한 조건 중에 로그인 기능이라는데 이메일 로그인이어야하나?" (*"One of the professor’s requirements is a sign-in feature. Does it have to be email sign-in?"*)
 
 ## Decisions by SDLC stage
@@ -170,6 +194,8 @@ The most important decision at each stage, and why.
 ## Journal
 
 One entry a week, in my own words: what I did, what I decided, what I'm stuck on.
+
+*The three weeks below were autumn break, so they are left empty (founder, 2026-12-11).*
 
 ### Week of 2026-11-16
 
@@ -193,7 +219,7 @@ Checked against the course rubric on 2026-12-04, against the files on `main` and
 | 2 | Turn on accounts: Supabase project, Google OAuth client (done 2026-12-11: sign-in works on espresso-japan.juha.dev) | Sign-in works on the live site (code and tests done in plan 05) |
 | 5 | Architecture pass: names and dead code | No unused code; names match across data, code, CSS and tests; noted in the design doc |
 | 6 | Brainstorming and the press release (done 2026-12-10) | Both in `docs/` |
-| 7 | Tracker: my two lines for each plan, and the weekly journal (plan lines and SDLC table done 2026-12-10) | Every plan and every week filled in, in my own words |
+| 7 | Tracker: my two lines for each plan, and the weekly journal (plan lines and SDLC table done 2026-12-10; plan 13 added 2026-12-11. Journal: the weeks of 11/16–11/30 were autumn break, so they stay empty; founder: "저널 저거 가을방학이라 ㄱㅊ", "The journal is fine, it was autumn break.") | Every plan and every week filled in, in my own words |
 | 8 | Retrospective, five lines, one per SDLC stage (done 2026-12-10) | `docs/retrospective.md` |
 | 9 | Presentation: the four lines at the top (problem · what it costs · the change · what gets better) | Written and in the deck |
 | 10 | Real cafe data | Reviewed and swapped in for the sample data |

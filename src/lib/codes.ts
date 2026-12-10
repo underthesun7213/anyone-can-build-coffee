@@ -39,7 +39,7 @@ export const SOURCE_LABELS = {
   cafe_site: { en: 'Official website', ja: '公式サイト' },
   cafe_social: { en: "Cafe's post", ja: '店舗の投稿' },
   owner: { en: 'From the cafe', ja: '店舗からの情報' },
-  third_party: { en: 'Article', ja: '記事' },
+  third_party: { en: 'Article or review', ja: '記事・レビュー' },
 } satisfies Record<string, Label>;
 
 export type SourceCode = keyof typeof SOURCE_LABELS;

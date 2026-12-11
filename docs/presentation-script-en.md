@@ -31,7 +31,7 @@ o1 is the long opening of section 1. A one-line version for the slide is the fou
 >
 > Ask Google whether espresso is common in Japan, and its first answer says straight espresso isn't as everyday here as drip coffee. The top results are Reddit threads: "Espresso isn't widely enjoyed in Japan?", and an Italian writing about drinking espresso in Japan.
 >
-> We also looked at 36 independent cafes in the launch area, with AI reading their websites, menus and articles. For about 20 of them, 56%, web pages alone could not tell us whether there is a machine.
+> We also took a quick look at 36 independent cafes in three busy Tokyo areas, Shibuya, Omotesando and Harajuku, with AI reading their websites, menus and articles. For about 20 of them, 56%, web pages alone could not tell us whether there is a machine.
 >
 > You can find out by scrolling through each cafe's photos on Google Maps. But you have to do that for every single cafe. This site does that work in advance.
 

@@ -60,11 +60,11 @@ o1 is the long opening of section 1. A one-line version for the slide is the fou
 | We have evidence | Not yet |
 |---|---|
 | About 20 of 36 cafes: no machine answer from web pages | 0 of 3 interviewees rated the pain 4 or more |
-| Reddit post: 6th of 91 posts in a year for comments | 0 requests for a list or a site |
+| Reddit post: about 4× the comments of a normal post (first 3 days) | 0 requests for a list or a site |
 
 > We confirmed that the information is scattered. We have not confirmed that it really hurts. All three people we interviewed said it wasn't a big problem, or described no problem, and none of them drinks espresso often.
 >
-> On the other hand, a question we posted on r/coffeejp, "Which chains actually serve espresso?", got 13 comments from 11 people in three days. That put it 6th out of 91 posts that year for comments. But it got few upvotes, and nobody asked for a list.
+> On the other hand, a question we posted on r/coffeejp, "Which chains actually serve espresso?", got 13 comments from 11 people in three days. That is about four times the comments a normal post there gets in its first three days, more than 85 of the last 90 posts. But it got few upvotes, and nobody asked for a list.
 >
 > **(founder)** Coffee is a matter of taste, and espresso is just one kind of it. I think people probably don't go as far as suffering over it. I myself use a moka pot or a French press to make strong coffee where I can enjoy the coffee oils.
 

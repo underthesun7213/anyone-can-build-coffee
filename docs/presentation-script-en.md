@@ -198,6 +198,7 @@ The founder says the line above in their own words, 30 s.
 | When would you stop? | Under 20 visits a week at month three, or if Google Maps or Tabelog adds a machine filter. |
 | How will people find it? | Our launch community is Reddit's r/coffeejp. We first posted only a question, with no link, to measure the reaction. The goal is 100 visits a week by month three; below 20 a week, we stop. |
 | Business model? | None for now. It's an undergraduate side project; if running costs appear, we'll consider ads then. |
+| Why Shibuya, Omotesando and Harajuku? | **(Claude draft; replace with the founder's own reason)** One person checks every cafe, so I started small on purpose: three stations you can walk between, with 8 or more independent cafes each (plus 12 Doutor and 7 Tully's stores). It is also one of the busiest parts of Tokyo: JR Shibuya station averages 324,414 boardings a day, 5th of all JR East stations (FY2024; boardings only, not people getting off). Sources: PRD §13, `cafe-data/README.md`, [JR East passengers by station, FY2024](https://www.jreast.co.jp/company/data/passenger/). |
 
 ### What we learned (if asked)
 

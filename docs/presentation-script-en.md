@@ -174,7 +174,7 @@ The founder says the line above in their own words, 30 s.
 | Where is input checked? | Twice. The form says what's missing, and if the form is skipped, CHECK constraints in the database reject it (lengths, http(s) links only, status values). Text from the database goes on the page with textContent, so it can't run as HTML. |
 | Where are the secrets? | Not in the code. Only the Supabase address and public key come in through environment variables; the service-role key is never in the site, and a test checks that. Cloudflare serves HTTPS. |
 | Personal data (APPI)? | Only the Google email and an account id, saved cafes and sent submissions. The About page says what, why, where (Supabase, Sydney region), how long and how to delete; deleting the account takes two steps. |
-| Tests? | 103: 58 site and unit, 21 against a real database, 24 in real browsers (desktop Chrome and an iPhone engine), all run on every pull request. Real Google sign-in and the real database were checked by hand with two browsers. |
+| Tests? (not in the talk; only if asked) | Before building each feature, I wrote down when it counts as done, and every one of those lines got an automated test. They run on every pull request. This is not strict TDD (writing a failing test first). If asked for numbers: 103, with 58 site and unit, 21 against a real database, 24 in real browsers. Real Google sign-in and the real database were checked by hand with two browsers, which found 4 bugs, now fixed. |
 | Does accepting a submission publish it? | No. Accepting records the decision; the admin checks the source and edits the data in the Supabase dashboard. If tips grow, the next step is a compare-and-approve screen (plan 07). |
 
 ### Running cost — scored under Overall

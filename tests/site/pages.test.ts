@@ -82,3 +82,15 @@ describe('old address', () => {
     }
   });
 });
+
+describe('favicon', () => {
+  it('links the icon on every page and ships the files', async () => {
+    const { existsSync } = await import('node:fs');
+    for (const p of ['index.html', 'en/index.html', 'ja/cafe/sample-espresso-bar/index.html']) {
+      expect(page(p)).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml"');
+    }
+    for (const f of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
+      expect(existsSync(`public/${f}`)).toBe(true);
+    }
+  });
+});

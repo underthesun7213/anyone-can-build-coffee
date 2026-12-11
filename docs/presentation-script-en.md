@@ -23,15 +23,19 @@ o1 is the long opening of section 1. A one-line version for the slide is the fou
 
 ## 1. Problem (70 s) — scored: ☐ What is the problem? ☐ What are its consequences?
 
-**Screen:** "Before you walk in, can you tell if this cafe has an espresso machine?" → **From web pages: about 20 of 36 cafes (56%), no.**
+**Screen (slide 3):** a Google search capture, titled "Ask Google: the answer is drip". The search is "is espresso coffee common in japan". The AI Overview opens with "Straight espresso isn't as everyday or mainstream in Japan as drip coffee", and below it is the Reddit thread "Espresso isn't widely enjoyed in Japan?" (91 answers).
 
 > **(founder)** Do you all like coffee? Coffee is a drink of modern life, drunk all over the world. Measured in raw beans, the world uses about twice as much coffee as cocoa, the bean chocolate is made from. With a market that big, people's tastes differ. Personally, I like an Americano: a strong espresso with water, where you can taste the coffee oils. And I don't really like Starbucks, because it only tastes bitter.
 >
 > **(founder)** I have lived in Japan for about a year now, and what I've noticed is that Japan loves very bitter drip coffee. Seeing that most cafes had no espresso machine, I despaired. And whenever I came across a cafe that did have one, I thought: I wish I could have known about this place in advance.
 >
-> So we looked at 36 independent cafes in the launch area, with AI reading their websites, menus and articles. For about 20 of them, 56%, web pages alone could not tell us whether there is a machine.
+> Ask Google whether espresso is common in Japan, and its first answer says straight espresso isn't as everyday here as drip coffee. The top results are Reddit threads: "Espresso isn't widely enjoyed in Japan?", and an Italian writing about drinking espresso in Japan.
+>
+> We also looked at 36 independent cafes in the launch area, with AI reading their websites, menus and articles. For about 20 of them, 56%, web pages alone could not tell us whether there is a machine.
 >
 > You can find out by scrolling through each cafe's photos on Google Maps. But you have to do that for every single cafe. This site does that work in advance.
+
+**If asked:** the same AI Overview also says espresso drinks and specialty espresso bars are easy to find in big cities. That is the point: good places exist, but you don't know which ones. Slide 4 says the same.
 
 **Say the consequence plainly:** So someone who wants espresso either scrolls through photos for every cafe, or walks into a drip-only cafe and walks out again.
 
